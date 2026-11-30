@@ -2684,3 +2684,9 @@ main label:not([class]):has(>input[type=checkbox]){display:inline-flex;align-ite
 .cv-pt,.cv-var{margin:10px 0 0;font-size:14px}.cv-pt b,.cv-var b{display:inline-block;margin-right:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--e1)}
 .tl-ask{margin:12px 0}.tl-askb{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:640px){.rc-own{width:32px;height:32px;left:4px;top:4px}}
+
+/* ---------- Arabic (right to left) ---------- */
+html[lang=ar] body,html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea,html[lang=ar] button{font-family:Poppins,"Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",sans-serif}
+html[lang=ar] *{letter-spacing:0!important}
+html[lang=ar] body{line-height:1.7}
+html[dir=rtl] .chev,html[dir=rtl] [data-flip]{transform:scaleX(-1)}
