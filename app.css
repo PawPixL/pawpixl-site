@@ -2690,3 +2690,22 @@ html[lang=ar] body,html[lang=ar] input,html[lang=ar] select,html[lang=ar] textar
 html[lang=ar] *{letter-spacing:0!important}
 html[lang=ar] body{line-height:1.7}
 html[dir=rtl] .chev,html[dir=rtl] [data-flip]{transform:scaleX(-1)}
+
+/* UX 2.0 M1: Team Lab draft status, Recent drafts, save choice */
+.tl-dstat{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 10px;font-size:13px;color:var(--mut,#a9b6d3)}.tl-dstat span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#6fd39b;margin-right:7px;vertical-align:1px}
+.tl-recent{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tl-recent>div{flex:1 1 100%}
+.tl-ask2{margin-top:10px;padding:12px;border:1px solid var(--line,#33406e);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tl-ask2 p{margin:0;flex:1 1 100%}
+
+/* UX 2.0 M2: tap-to-edit artifact slots, why a picker item is listed */
+.lab-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}.lab-slot{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:76px;padding:8px 4px;border-radius:12px;border:1px solid var(--line,#33406e);background:var(--card,rgba(255,255,255,.04));color:inherit;cursor:pointer}.lab-slot:hover,.lab-slot:focus-visible{border-color:var(--acc,#4cc2f1)}.lab-slot b{font-size:12px}.lab-slot small{font-size:11px;opacity:.75;text-align:center}
+.lab-pc-on{outline:2px solid var(--acc,#4cc2f1);outline-offset:4px;border-radius:10px}
+.lpk-why{display:block;font-style:normal;font-size:11px;font-weight:700;color:#6fd39b;margin-top:2px}
+
+/* UX 2.0 M3: what changed between Build A and Build B, undo, the tool strip */
+.lab-diff{margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line,#33406e)}.lab-diff h4{margin:0 0 6px;font-size:14px}.lab-diff ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lab-diff li{display:flex;gap:8px;align-items:baseline;font-size:13px}.lab-diff li i{font-style:normal;font-weight:800;width:1.2em;text-align:center}.lab-diff small{display:block;font-size:11px;opacity:.7}.lab-diff p{margin:0;font-size:13px;opacity:.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pp-tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line,#33406e);width:max-content;max-width:100%}.pp-tools::-webkit-scrollbar{display:none}.pp-tools a{flex:none;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;color:inherit;text-decoration:none;opacity:.8;min-height:32px;display:flex;align-items:center}.pp-tools a:hover,.pp-tools a:focus-visible{opacity:1;background:rgba(255,255,255,.06)}.pp-tools a[aria-current=page]{opacity:1;background:var(--acc,#4cc2f1);color:#06121c}
+
+/* UX 2.0 M4: phones */
+.pp-tools.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+@media (max-width:640px){.pp-tools a{min-height:40px;padding:8px 14px}.lab-slot{min-height:84px}.lpk-t button{min-height:40px}}
