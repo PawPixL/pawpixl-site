@@ -761,8 +761,8 @@ function mount(root,X){const q=new URLSearchParams(location.search),saved=X.stor
  const blob=()=>new Promise(res=>cv.toBlob(res,'image/png'));
   /* Send to Discord: the exact card on screen goes to the player's own private folder; /build in the PawPixl Discord posts it */
   async function sendDc(btn){if(!last||last.empty||st.kind!=='build'||!X.discord||btn.dataset.busy)return;btn.dataset.busy='1';const old=btn.textContent;btn.textContent='Sending…';
-   try{const s=await X.discord.state();if(s==='out'){say('Sign in to pawpixl.com first, then press Send to Discord again.');return}if(s!=='linked'){say('Connect Discord first: type /link in the PawPixl Discord server and follow its link. Then press Send to Discord again.');return}
-    const bl=await blob();if(!bl)throw new Error('no picture');await X.discord.send(bl,'build-'+X.key(st.c));say('Sent. Type /build '+X.name(st.c)+' in the PawPixl Discord to post this card. Send again any time to update it.');if(X.ev)X.ev('create:discord')}
+   try{const s=await X.discord.state();if(s==='out'){say('Sign in to pawpixl.com first, then press Send to Discord again.');return}if(s!=='linked'){say('Connect Discord first: type /link in Discord and follow its link. Then press Send to Discord again.');return}
+    const bl=await blob();if(!bl)throw new Error('no picture');await X.discord.send(bl,'build-'+X.key(st.c));say('Sent. Type /build '+X.name(st.c)+' in Discord to post this card. Send again any time to update it.');if(X.ev)X.ev('create:discord')}
    catch(e){say('Couldn’t send the card. Check your connection and try again.')}finally{delete btn.dataset.busy;btn.textContent=old}}
  async function download(){if(!last||last.empty)return;const b=await blob();if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pawpixl-'+(last.file||'graphic')+'-'+last.w+'x'+last.h+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('Saved '+a.download+(last.artNote?'. Note: '+last.artNote:''));if(X.ev)X.ev('create:dl:'+st.kind)}
  root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
