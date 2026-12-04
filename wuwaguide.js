@@ -79,8 +79,8 @@ function shape() {
     gameVersion: T.s(10, { pattern: '^\\d+\\.\\d+$' }), status: T.e(STATUS, { desc: 'write draft or reviewed; "published" is set only by the Studio on the copy it publishes, and every import lands as draft' }),
     lastReviewed: T.d({ nullable: true }), author: T.s(60), role: T.s(40), summary: T.s(1200), overview: T.s(1200), rotationNote: T.s(1200),
     pros: T.a(T.s(200)), cons: T.a(T.s(200)), tags: T.a(T.s(30, { suggest: BUILD_TAGS })),
-    card: T.o({ summary: T.s(420), pros: T.a(T.s(90)), cons: T.a(T.s(90)) }, [], { desc: 'optional shorter text for the build card only' }),
-    builds: T.a(T.o({ id: T.s(32, { pattern: LOCAL.source }), name: T.s(40), role: T.s(40), tags: T.a(T.s(30)), default: T.b(), for: T.s(200), weaponNote: T.s(400),
+    card: T.o({ summary: T.s(420), pros: T.a(T.s(90)), cons: T.a(T.s(90)), tagline: T.s(60, { desc: 'the small line above the pills (default: Build with what you have.)' }), hideTagline: T.b({ desc: 'take the small line off the card' }), art: T.o({ x: T.n(-1200, 1200), y: T.n(-1400, 1400), s: T.n(0.3, 3) }, [], { desc: 'where the Resonator art sits on the build card (pixels from its default place, and zoom)' }) }, [], { desc: 'optional shorter text and art placement for the build card only' }),
+    builds: T.a(T.o({ id: T.s(32, { pattern: LOCAL.source }), name: T.s(40), role: T.s(40), tags: T.a(T.s(30)), pillsCustom: T.b({ desc: 'use the pills below on the card instead of the automatic role / build / element pills' }), pills: T.a(T.s(30), { maxItems: 3, desc: 'the card pills for this build, top to bottom (only when pillsCustom is true; empty means no pills)' }), default: T.b(), for: T.s(200), weaponNote: T.s(400),
       weapons: T.a(T.o({ weaponId: T.ref('weapons'), tag: T.s(30), note: T.s(400), refine: T.s(60) }, ['weaponId']), { maxItems: 8, desc: 'card shows 8 positions; must match the Resonator weapon type' }),
       echoBuilds: T.a(E0, { minItems: 1 }), echoMainStats: T.o({ cost4: main(4), cost3: main(3), cost1: main(1) }),
       substatPriorities: T.a(T.e(SUBSTATS)), teamIds: T.a(T.s(32)),
@@ -152,7 +152,7 @@ function validate(g, db, opt) {
   for (const k of ['pros', 'cons']) arr(g[k]).forEach((x, i) => { if (!str(x, 200)) err(`${k}[${i}]`, 'Must be short text'); });
   /* optional shorter text for the card only (the website keeps the full summary, pros and cons) */
   if (g.card != null) { if (typeof g.card !== 'object' || Array.isArray(g.card)) err('card', 'Card text must be an object');
-    else { if (!optStr(g.card.summary, 420)) err('card.summary', 'Card summary: up to 420 characters');
+    else { if (!optStr(g.card.summary, 420)) err('card.summary', 'Card summary: up to 420 characters'); if (g.card.art != null) { const A = g.card.art, num = (v, lo, hi) => v == null || (typeof v === 'number' && isFinite(v) && v >= lo && v <= hi); if (typeof A !== 'object' || Array.isArray(A) || !num(A.x, -1200, 1200) || !num(A.y, -1400, 1400) || !num(A.s, 0.3, 3)) err('card.art', 'Art placement: x and y in pixels, zoom between 0.3 and 3'); }
       for (const k of ['pros', 'cons']) if (g.card[k] != null) { if (!Array.isArray(g.card[k])) err('card.' + k, 'Must be a list'); else { if (g.card[k].length > 5) warn('card.' + k, 'The card shows up to 5 ' + k + '; the rest are left off'); g.card[k].forEach((x, i) => { if (!str(x, 90)) err(`card.${k}[${i}]`, 'Card ' + k + ': up to 90 characters each'); }); } } } }
   arr(g.tags).forEach((t, i) => { if (!str(t, 30)) err(`tags[${i}]`, 'Tag must be short text'); else if (!BUILD_TAGS.includes(t)) warn(`tags[${i}]`, `Custom tag "${t}"`); });
 
@@ -401,7 +401,7 @@ function materials(g, facts, I, goal) {
   /* character EXP for the level goal: game per-level EXP, shown as EXP and as the Premium Resonance Potions it equals */
   if (Lv && Lv.exp) { const total = Lv.exp.filter(x => x.level <= q.level).reduce((a, x) => a + x.exp, 0); const pot = I && [...I.materials.values()].filter(m => m.group === 'exp' && m.exp).sort((a, b) => b.exp - a.exp)[0];
     out.exp = { total, item: pot || null, potions: pot ? Math.ceil(total / pot.exp) : null }; } else out.exp = null;
-  out.goal = q; out.supported = !!Lv || full; out.inherentVerified = !!(Lv && Lv.inherent) || ov.some(o => o.group === 'inherentSkills');
+  out.goal = q; out.supported = !!Lv || full; out.inherentVerified = !!(Lv && Lv.inherent) || ov.some(o => o.group === 'inherentSkills'); out.inherentWeb = !!(facts && facts.inherentSrc && facts.inherentSrc.kind === 'web-crosscheck');
   return out;
 }
 /* one flat list for the card: ascension + Forte (+ verified Inherent), merged by material, ordered like the Genshin card */
