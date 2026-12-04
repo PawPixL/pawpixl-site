@@ -1,0 +1,22 @@
+# Emergency edits and legitimate non-Studio updates: after you have changed a game's files outside the Studio (for example
+# an urgent fix in GitHub), the deploy check stops the deploy and lists the changed files. Look at them, then run this
+# from GitHub > Actions > "Approve changes to a game's files" > Run workflow, choosing the game and saying why.
+# Only people who can write to the repository can run it. It re-seals that one game; the other game is not touched.
+name: Approve changes to a game's files
+on:
+  workflow_dispatch:
+    inputs:
+      game: { description: "Which game's files to approve", type: choice, options: [genshin, wuwa], required: true }
+      reason: { description: "Why these files changed (kept in the seal log)", type: string, required: true }
+permissions: { contents: write }
+jobs:
+  seal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .pawpixl/seal.mjs "${{ inputs.game }}" "${{ inputs.reason }}" .
+      - run: node .pawpixl/verify-games.mjs .
+      - run: |
+          git config user.name "PawPixl seal"; git config user.email "seal@users.noreply.github.com"
+          git add "content/${{ inputs.game }}/manifest.json" "content/${{ inputs.game }}/seal-log.json"
+          git commit -m "Approve ${{ inputs.game }} files: ${{ inputs.reason }}" && git push

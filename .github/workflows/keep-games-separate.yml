@@ -1,0 +1,10 @@
+# Checks on every push that no game's files were changed outside that game's own publish (see .pawpixl/verify-games.mjs).
+# A red cross here means something wrote into a game's folder without its manifest; the Cloudflare build runs the same check.
+name: Games kept separate
+on: [push, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .pawpixl/verify-games.mjs .
