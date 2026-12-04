@@ -2951,3 +2951,67 @@ html[data-game="wuwa"] .ww-back{padding:4px 12px}
 .ww-acql{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ww-acql>li{display:grid;gap:6px}.ww-acql .muted{font-size:13.5px;line-height:1.5}
 .ww-now{color:var(--ok,#3fbf8f);font-weight:700}.ww-acqsrc{font-size:12px;margin:12px 0 0;line-height:1.5}.ww-acqsrc a{color:inherit}
 .mchip.nolink{cursor:default;opacity:.85}
+/* shared PawPixl homepage (scoped to .hm2 so no Genshin page is affected) */
+.hm2 .hm2-hero{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(280px,420px);gap:24px;align-items:center}
+.hm2 .hm2-sched{display:block}.hm2 .hm2-sched>.game{min-height:190px;height:100%}
+.hm2 .hm2-soc{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin:14px 0 6px}.hm2 .hm2-soc .socials{margin:0}.hm2 .hm2-nl{margin:0;flex:0 1 380px;min-width:260px}
+.hm2 .hm2-picks{margin-top:22px}.hm2 .hm2-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hm2 .hm2-g>.game{min-height:230px;height:auto}
+.hm2 .ww-game .chip{background:linear-gradient(90deg,#19c4b0,#46e0b5);color:#04131c}
+@media (max-width:900px){.hm2 .hm2-hero{grid-template-columns:auto minmax(0,1fr)}.hm2 .hm2-sched{grid-column:1/-1}}
+@media (max-width:720px){.hm2 .hm2-hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}.hm2 .hm2-sched{width:100%}.hm2 .hm2-sched>.game{min-height:150px}.hm2 .hm2-g{grid-template-columns:1fr}.hm2 .hm2-g>.game{min-height:170px}.hm2 .hm2-nl{flex:1 1 100%;min-width:0}.hm2 .hm2-soc .socials{justify-content:center;width:100%}}
+/* WuWa landing tiles: Genshin tile frame, WuWa colours; "Coming soon" tiles are not links */
+.ww-hub .tiles{margin-top:14px}.ww-hub .ww-sect{--e0:#19c4b0;--e1:#d8b56a}.ww-hub .ww-sect.soon{opacity:.82;cursor:default}.ww-hub .ww-sect.soon:hover{transform:none}
+.ww-hub .ww-links{margin-top:18px}
+/* shared homepage: the hero reuses the original homepage grid, whose two empty rows added their row gaps as blank space above the social row.
+   Row gaps are dropped and the same spacing is kept between the stacked pieces with margins, so nothing moves except that blank space. */
+.hm2 .hm2-hero{row-gap:0}
+@media (max-width:900px){.hm2 .hm2-hero>.hid,.hm2 .hm2-hero>.hm2-sched{margin-top:24px}}
+@media (max-width:720px){.hm2 .hm2-hero>.hid,.hm2 .hm2-hero>.hm2-sched{margin-top:14px}}
+/* WuWa homepage (/wuwa): the original homepage layout with WuWa content; only these small additions */
+html[data-game="wuwa"] .ww-spot .qst img{object-position:50% 14%}
+html[data-game="wuwa"] .ww-spot .qst.mat img{object-fit:contain;padding:7px;background:#0d1224}
+html[data-game="wuwa"] .ww-spot .qt a{color:var(--e1);font-weight:600}
+html[data-game="wuwa"] .tile .ww-tim{background-position:50% 18%}
+.ww-hpv .ww-pv{margin:14px 0 0}
+html[data-game="wuwa"] .ww-spot a.qn{display:block;color:var(--tx);font-weight:700;text-decoration:none}html[data-game="wuwa"] .ww-spot a.qn:hover{color:var(--e1)}
+html[data-game="wuwa"] .ww-side{flex-direction:column}html[data-game="wuwa"] .ww-sec.soon{cursor:default;opacity:.85}html[data-game="wuwa"] .ww-sec .chip{flex:none}
+html[data-game="wuwa"] .ww-sec.hasbg{position:relative;overflow:hidden;isolation:isolate}html[data-game="wuwa"] .ww-sec.hasbg>.gbg{position:absolute;inset:0;z-index:-1;pointer-events:none}html[data-game="wuwa"] .ww-sec.hasbg>.gbg img{position:absolute;max-width:none}
+html[data-game="wuwa"] .ww-sec.hasbg>.gbg{-webkit-mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.35) 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.35) 30%,#000 62%)}
+html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;background-position:50% 12%}
+.ww-dir [hidden]{display:none!important}
+/* ===== My WuWa Roster / My Teams (WuWa pages only; Genshin roster rules above are unchanged) ===== */
+.ww-ros input[type=number],.ww-teams input[type=text],.ww-teams textarea,#rosEdHost .ww-forte~* input[type=number],#rosEdHost .ros-tal input[type=number]{color-scheme:dark;background:#141a2b;color:inherit;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;font:inherit;font-size:16px;width:100%;box-sizing:border-box}
+.ww-teams textarea{padding:10px 12px;min-height:72px;resize:vertical}
+.ww-ros select,.ww-teams select{border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 10px;font:inherit;font-size:15px}
+.ww-cnt{position:absolute;right:6px;bottom:22px;font:800 12px/1 var(--body);padding:3px 6px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff}
+.ww-copies{margin:18px 0 0;padding:16px;display:grid;gap:12px}
+.ww-copies .ww-ci{width:64px;height:64px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.04)}
+.ww-copy{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 12px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.ww-copy label{display:grid;gap:6px;font-size:13px}
+.ww-copy .ros-fav{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
+.ww-copy>small{align-self:center}
+.ww-copy .ww-subs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ww-copy .ww-subs>small{grid-column:1/-1}
+.ww-copy .ww-subr{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:6px}.ww-copy .ww-subr select{width:100%;min-width:0}
+.ww-copy .mini.del,.ww-tcard .mini.del{min-height:40px;border-radius:999px;border:1px solid rgba(255,180,168,.45);background:transparent;color:#ffcfc6;padding:0 14px;font:600 13px var(--body);cursor:pointer}
+.ww-copies>.btn{justify-self:start}
+.ros-bad{color:#ffcfc6;font-size:13px}
+#rosEdHost .ros-std .row{display:flex;gap:8px;align-items:center}
+#rosEdHost .ros-std .ros-fav{white-space:nowrap;margin:0}
+.ww-teams .ww-tform{display:grid;gap:12px;padding:18px;margin:16px 0}
+.ww-teams .ww-tform label{display:grid;gap:6px;font-size:14px}
+.ww-teams .ww-ed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ww-teams .ww-tform .btn{justify-self:start}
+.ww-tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:12px}
+.ww-tcard{display:grid;gap:10px;padding:16px;align-content:start}
+.ww-tcard .mini{min-height:40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;padding:0 14px;font:600 13px var(--body);cursor:pointer}
+.ww-tps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ww-tp{display:grid;justify-items:center;gap:6px;text-align:center;min-width:0}
+.ww-tp img,.ww-tp:not(:has(img))::before{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:radial-gradient(circle at 50% 38%,var(--e1),color-mix(in srgb,var(--e0) 60%,#0d1120) 70%);border:2px solid color-mix(in srgb,var(--e1) 60%,transparent)}
+.ww-tp:not(:has(img))::before{content:"";display:block}
+.ww-tp b{font:700 13.5px/1.2 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.ww-tp.off img{filter:grayscale(1);opacity:.55}
+.ww-h2{font:400 26px/1.1 'Lilita One',var(--body);color:#fff;margin:0 0 4px}
+.ww-imp-rows{display:grid;gap:4px;max-height:260px;overflow:auto;margin:8px 0}
+.ros-imp{padding:14px 16px;margin:12px 0}.ros-imp.ok{border-color:rgba(31,191,143,.5)}.ros-imp.bad{border-color:rgba(255,180,168,.5)}
+@media (max-width:640px){.ww-teams .ww-ed-grid{grid-template-columns:1fr}.ww-tgrid{grid-template-columns:1fr}.ww-tp img,.ww-tp:not(:has(img))::before{width:72px;height:72px}}

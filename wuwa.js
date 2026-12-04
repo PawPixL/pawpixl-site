@@ -20,28 +20,169 @@ const fmt=iso=>{const d=new Date(iso+'T12:00:00');return isNaN(d)?'':d.toLocaleD
 const ICO={dl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 16 8M8 11.5l8 4.5" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',enl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const headSrc=(id,A)=>A['res/'+id]?B+'art/res/'+id+'.webp':A['res/'+id+'-head']?B+'art/res/'+id+'-head.webp':'';
 const head=(id,A,n,el,cls)=>headSrc(id,A)?'<img class="ww-hd '+(cls||'')+'" src="'+headSrc(id,A)+'" alt="" loading="lazy" style="--a:'+(WEL[el]||'#46e0b5')+'">':'<span class="ww-hd ww-mono '+(cls||'')+'" aria-hidden="true" style="--a:'+(WEL[el]||'#46e0b5')+'">'+esc((n||'?').replace(/^Rover: /,'R')[0])+'</span>';
-const NAV=[['','WuWa'],['builds','Builds'],['weapons','Weapons'],['echoes','Echoes'],['sonata','Sonata'],['materials','Materials'],['sources','Farming']];
-function nav(cur){const n=document.getElementById('nav');if(!n)return;n.innerHTML=NAV.map(([k,t])=>'<a href="/wuwa'+(k?'/'+k:'')+'" data-link'+(cur===k?' aria-current="page"':'')+'>'+t+'</a>').join('')}
+
+/* ---------- WuWa endgame tracker: Tower of Adversity, Whimpering Wastes, Endstate Matrix ----------
+   Same panel and styles as the Genshin endgame tracker, with WuWa's own data and names (ids wwegt*), so the Genshin tracker is untouched.
+   Rules (Kuro's schedule as reported by several guides, checked by the owner in-game before the Studio sends them):
+   - Tower of Adversity (Hazard Zone) and Whimpering Wastes repeat every 28 days at 04:00 server time, from the next reset the owner confirmed.
+   - The Endstate Matrix follows version updates, so it uses the phase dates the owner entered; without them it says the dates aren't announced.
+   - Server time: America UTC-5, Europe UTC+1, Asia / HMT / SEA UTC+8. Nothing is guessed: a mode without confirmed dates says so. */
+const WREG={america:{t:'America',off:-5},europe:{t:'Europe',off:1},asia:{t:'Asia',off:8},hmt:{t:'TW, HK, MO',off:8},sea:{t:'SEA',off:8}};
+const WEGN={tower:'Tower of Adversity',wastes:'Whimpering Wastes',matrix:'Endstate Matrix'},WEGK=['tower','wastes','matrix'];
+const wEg=()=>{const e=wh().endgame;return e&&e.on!==false?e:null};
+const wEgAny=()=>{const e=wEg();return!!e&&WEGK.some(k=>e[k]&&(e[k].next||e[k].end))};
+const wReg=()=>{try{const r=localStorage.getItem('pp-ww-region');if(WREG[r])return r}catch(x){}const o=-new Date().getTimezoneOffset()/60;return o<=-2?'america':o<=4?'europe':'asia'};
+const wUtc=(wall,off)=>{const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/.exec(String(wall||''));return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-off*36e5:NaN};
+const wLeft=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);return d?d+'d '+h+'h':h?h+'h '+mi+'m':mi+'m'};
+function wStatus(k,reg,now){const e=wEg()||{},x=e[k],off=WREG[reg].off;if(!x)return{state:'none'};
+ if(k==='matrix'){const st=wUtc(x.start,off),en=wUtc(x.end,off);if(isNaN(en))return{state:'none'};if(!isNaN(st)&&now<st)return{state:'soon',start:st,end:en,cycle:x.label||''};if(now<en)return{state:'live',start:st,end:en,cycle:x.label||''};return{state:'none'}}
+ const A=wUtc(x.next,off),P=(+x.days||28)*864e5;if(isNaN(A))return{state:'none'};const n=Math.floor((now-A)/P),start=A+n*P,end=start+P;return{state:'live',start,end,cycle:'',every:+x.days||28}}
+function wGuide(k){const re={tower:/tower/i,wastes:/wastes|whiwa/i,matrix:/matrix/i}[k];const x=wwSecs().find(s=>s.status==='live'&&/^\/wuwa\/[a-z0-9\/-]+$/.test(s.href||'')&&(re.test(s.id||'')||re.test(s.title||'')));return x?x.href:''}
+function wRows(){const reg=wReg(),now=Date.now(),when=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),day=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ return WEGK.map(k=>{const st=wStatus(k,reg,now),live=st.state==='live',soon=st.state==='soon',g=wGuide(k);
+  return'<div class="egt-r '+(live?'live':soon?'soon':'none')+'" role="listitem"><b class="egt-n">'+esc(WEGN[k])+'</b><span class="egt-st">'+(live?'Live now':soon?'Coming up':'No dates yet')+'</span>'
+   +'<span class="egt-cy">'+(live||soon?(st.cycle?esc(st.cycle)+' · ':'')+(st.every?'Resets every '+st.every+' days · ':'')+(isNaN(st.start)?'':day(st.start)+' – ')+day(st.end):'Next dates not announced yet')+'</span>'
+   +(live||soon?'<span class="egt-cd"><span>'+(live?(k==='matrix'?'Ends in':'Resets in'):'Starts in')+'</span> <strong>'+wLeft((live?st.end:st.start)-now)+'</strong><small>'+esc(when(live?st.end:st.start))+' your time</small></span>':'<span class="egt-cd"><small>Updates when the dates are confirmed</small></span>')
+   +(g?'<a class="egt-go" href="'+esc(g)+'" data-link>Open guide <span aria-hidden="true">→</span></a>':'<span class="egt-go none">'+(live||soon?'Guide coming soon':'')+'</span>')+'</div>'}).join('')}
+let WEGO=false,WEGT=0;
+function wEgHost(){let b=document.getElementById('wwegt');if(b)return b;const sc=document.createElement('div');sc.className='egt-scrim';sc.id='wwegt-scrim';sc.hidden=true;b=document.createElement('div');b.className='egt egt-nav';b.id='wwegt';b.setAttribute('role','dialog');b.setAttribute('aria-label','WuWa endgame tracker');b.hidden=true;document.body.appendChild(sc);document.body.appendChild(b);
+ sc.addEventListener('click',()=>wEgOpen(false));b.addEventListener('click',e=>{if(e.target.closest('a[data-link]'))wEgOpen(false)});
+ document.addEventListener('pointerdown',e=>{if(WEGO&&!b.contains(e.target)&&!e.target.closest('#wwegt-btn,[data-wwegt-open]'))wEgOpen(false)},true);document.addEventListener('keydown',e=>{if(WEGO&&e.key==='Escape')wEgOpen(false)},true);
+ addEventListener('resize',()=>{if(WEGO)wEgPlace()});return b}
+function wEgPlace(){const box=document.getElementById('wwegt'),btn=document.getElementById('wwegt-btn');if(!box)return;if(innerWidth>820&&btn&&btn.getClientRects().length){const r=btn.getBoundingClientRect(),w=Math.min(500,innerWidth-16);box.style.width=w+'px';box.style.top=Math.round(r.bottom+8)+'px';box.style.left=Math.round(Math.max(8,Math.min(r.left,innerWidth-w-8)))+'px';box.style.maxHeight=Math.max(200,innerHeight-r.bottom-20)+'px'}else box.style.width=box.style.top=box.style.left=box.style.maxHeight=''}
+function wEgDraw(){const box=wEgHost();if(!document.getElementById('wwegt-rows')){box.innerHTML='<div class="egt-hd"><b>Endgame Tracker</b><button type="button" class="egt-x" id="wwegt-x" aria-label="Close the endgame tracker">✕</button></div><div class="egt-rows" id="wwegt-rows" role="list"></div><div class="egt-ft"><label class="egt-rg">Server <select id="wwegt-reg" aria-label="Your server region">'+Object.keys(WREG).map(r=>'<option value="'+r+'">'+WREG[r].t+'</option>').join('')+'</select></label><span>Times are shown in your own time zone.</span></div>';
+  document.getElementById('wwegt-reg').onchange=e=>{try{localStorage.setItem('pp-ww-region',e.target.value)}catch(x){}document.getElementById('wwegt-rows').innerHTML=wRows()};document.getElementById('wwegt-x').onclick=()=>wEgOpen(false)}
+ document.getElementById('wwegt-reg').value=wReg();document.getElementById('wwegt-rows').innerHTML=wRows()}
+function wEgOpen(on){const box=wEgHost(),sc=document.getElementById('wwegt-scrim'),btn=document.getElementById('wwegt-btn');WEGO=!!on;if(WEGO)wEgDraw();box.hidden=!WEGO;if(sc)sc.hidden=!WEGO;if(btn){btn.setAttribute('aria-expanded',WEGO);btn.classList.toggle('open',WEGO)}if(WEGO)wEgPlace();clearInterval(WEGT);if(WEGO)WEGT=setInterval(()=>{const r=document.getElementById('wwegt-rows');if(!WEGO||!r)return clearInterval(WEGT);r.innerHTML=wRows()},30000)}
+function wEgWire(m){wEgOpen(false);const b=document.getElementById('wwegt-btn');if(b)b.onclick=()=>wEgOpen(!WEGO);(m||document).querySelectorAll('[data-wwegt-open]').forEach(x=>x.onclick=()=>wEgOpen(true))}
+
+const NAV=[['','WuWa'],['builds','Builds'],['weapons','Weapons'],['echoes','Echoes'],['sonata','Sonata'],['materials','Materials'],['sources','Farming'],['roster','My Roster']];
+function nav(cur){const n=document.getElementById('nav');if(!n)return;n.innerHTML=NAV.map(([k,t])=>'<a href="/wuwa'+(k?'/'+k:'')+'" data-link'+(cur===k?' aria-current="page"':'')+'>'+t+'</a>').join('')+(wEgAny()?'<button type="button" class="navdd navegt" id="wwegt-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="wwegt">Endgame<span class="navcar" aria-hidden="true">▾</span></button>':'')}
 const pvNote=()=>pv()?'<p class="ww-pv" role="note">Private preview. Wuthering Waves isn’t switched on for visitors yet. <a href="/wuwa?preview=0" data-link>Leave preview</a></p>':'';
 const missing=()=>{nav(null);H.meta('Not found');return'<section class="ww"><h1 class="disp">That page isn’t here</h1><p class="muted">Try the <a href="/wuwa/builds" data-link>Wuthering Waves builds</a>.</p></section>'};
 let PAGE=null;
 
+/* WuWa landing page: same layout as the Genshin game page (section tiles, resource links, recently updated).
+   Character Builds links to every Resonator; the other tiles (up to 3) are set in the Studio (Website › Your page ›
+   Wuthering Waves page sections) and show "Coming soon" until you switch one on. No Build Lab or Team Lab yet. */
+const WWSEC_DEF=[{id:'tower',title:'Tower of Adversity',label:'Tower',desc:'Floor guides and team picks for each Tower cycle.',status:'soon'}];
+const wwSecs=()=>{const s=(H.site&&H.site())||{},L=Array.isArray(s.wuwaSections)?s.wuwaSections:WWSEC_DEF;return L.filter(x=>x&&x.title).slice(0,3)};
 async function hub(){theme();nav('');H.meta('Wuthering Waves','Wuthering Waves Resonator build guides from PawPixl: weapons, Echoes, Sonata sets, teams and rotations.');
- const[G,A]=await Promise.all([guides(),art()]);
- return'<section class="ww">'+pvNote()+'<header class="ww-head"><span class="eyebrow">PawPixl · Wuthering Waves</span><h1 class="disp">Wuthering Waves</h1><p class="ww-tag">WuWa Builds Made Simple</p><p class="muted">Resonator builds written by PawPixl and checked against the current version.</p></header>'+
- '<div class="ww-go"><a class="panel ww-tile" href="/wuwa/builds" data-link><b>Builds</b><span>Weapons, Echoes and teams for each Resonator</span></a><a class="panel ww-tile" href="/wuwa/weapons" data-link><b>Weapons</b><span>Every released weapon by type</span></a><a class="panel ww-tile" href="/wuwa/echoes" data-link><b>Echoes</b><span>Cost and Sonata sets</span></a></div>'+
- (G.length?'<div class="eyebrow ww-h2">Newest guides</div><div class="ww-grid">'+G.slice(0,6).map(g=>gcard(g,A)).join('')+'</div>':'')+'</section>'}
+ const[G,A,R]=await Promise.all([guides(),art(),db('resonators')]);const top=G.slice().sort((a,b)=>String(b.reviewed||'').localeCompare(String(a.reviewed||'')))[0];
+ const pub=G.filter(g=>g.status==='published').length||G.length,bart=top&&A['res/'+top.id+'-art']?'<span class="sart" aria-hidden="true"><img src="'+B+'art/res/'+esc(top.id)+'-art.webp" alt="" decoding="async" onerror="this.parentNode.remove()"></span>':'';
+ const tile=(href,eyebrow,title,desc,foot,art,soon)=>(soon?'<div':'<a href="'+esc(href)+'" data-link')+' class="tile sect ww-sect'+(art?' hasart':'')+(soon?' soon':'')+'"'+(soon?' aria-disabled="true"':'')+'>'+(art||'')+'<div><div class="eyebrow">'+esc(eyebrow)+'</div><div class="disp" style="margin-top:10px">'+esc(title)+'</div><p class="muted" style="margin:8px 0 0;font-size:14px">'+esc(desc)+'</p></div><div class="row" style="margin-top:14px"><small class="muted" style="font-weight:600">'+esc(foot)+'</small><span class="sp"></span>'+(soon?'<span class="chip ghost">Coming soon</span>':'')+'</div>'+(soon?'</div>':'</a>');
+ const secs=wwSecs().map(x=>{const live=x.status==='live'&&/^\/wuwa\/[a-z0-9\/-]+$/.test(x.href||'');return tile(x.href,x.label||x.title,x.title,x.desc||'',live?'Open':'',(b=>b&&!b.off?'<span class="sart" aria-hidden="true"><img src="/'+esc(b.img)+'" alt="" decoding="async" onerror="this.parentNode.remove()"></span>':null)(ownBg(String(x.id||'').replace(/[^a-z0-9-]/gi,'-'))),!live)});
+ return'<section class="ww ww-hub">'+pvNote()+'<div class="shead"><div><div class="eyebrow">Wuthering Waves</div><h1 class="disp" style="font-size:clamp(44px,7vw,80px)">Guides &amp; builds</h1></div></div>'+
+ '<div class="tiles">'+tile('/wuwa/builds','Builds','Character Builds','Weapons, Echoes, Sonata sets, stats and teams for each Resonator.',pub+' of '+R.length+' Resonators',(b=>!b?bart:b.off?'':'<span class="sart" aria-hidden="true"><img src="/'+esc(b.img)+'" alt="" decoding="async" onerror="this.parentNode.remove()"></span>')(ownBg('builds')),false)+secs.join('')+'</div>'+
+ '<nav class="dblinks ww-links" aria-label="Wuthering Waves database">'+[['weapons','Weapons'],['echoes','Echoes'],['sonata','Sonata sets'],['materials','Materials'],['enemies','Enemies and bosses'],['sources','Farming']].map(([k,t2])=>'<a href="/wuwa/'+k+'" data-link><span>'+t2+'</span></a>').join('')+'</nav>'+
+ (G.length?'<div class="shead" style="margin-top:22px"><div><div class="eyebrow">Recently updated</div></div></div><div class="ww-grid">'+G.slice(0,6).map(g=>gcard(g,A)).join('')+'</div>':'')+'</section>'}
 
 const gcard=(g,A)=>'<a class="panel ww-card" href="/wuwa/builds/'+esc(g.id)+'" data-link data-el="'+esc(g.el)+'" style="--a:'+(WEL[g.el]||'#46e0b5')+'">'+head(g.id,A,g.n,g.el)+'<span class="ww-cn">'+esc(g.n)+'</span><span class="ww-cm">'+esc(g.el+' · '+g.wt)+'</span><span class="ww-cr">'+esc(g.role)+'</span>'+(g.status!=='published'?'<span class="chip ghost ww-draft">Draft</span>':'')+'</a>';
 
 let BF={el:'',q:''};
+
+/* ---------- WuWa homepage (/wuwa) ----------
+   Built by the same homepage builder as the original Genshin homepage (app.js pGameHome), with WuWa settings: same hero,
+   search, news, featured cards, stream schedule, recently updated and footer, in the same places and sizes. Content comes only
+   from /content/wuwa/ (the WuWa database, art and guides) and the owner's WuWa homepage settings (site.json "wuwaHome",
+   edited in the Studio: Website › Your page › Wuthering Waves homepage). Nothing is invented: no quotes, no events,
+   and Convene banners appear only after the owner enters them from the official announcement. */
+const WHDEF={tagline:'',bio:'',buildsArt:'',spotlight:true,bannersOn:true,banners:{phases:[]}};
+const wh=()=>{const s=(H.site&&H.site())||{};return Object.assign({},WHDEF,s.wuwaHome||{})};
+const reviewedSort=G=>G.slice().sort((a,b)=>String(b.reviewed||'').localeCompare(String(a.reviewed||'')));
+let HOME=null,SPOFF=0;
+const artBg=(A,id,el)=>A['res/'+id+'-art']?'<span class="gbg" aria-hidden="true" style="opacity:.9" data-fx=".5" data-fy=".28" data-tx=".72" data-ty=".38" data-z="1"><img src="'+B+'art/res/'+esc(id)+'-art.webp" alt="" decoding="async" onload="ppFitBg(this)"></span>':'';
+/* the owner's own button photos, set in the Studio's button photo editor (site.secBg["wuwa:builds"], ["wuwa:<section id>"]).
+   No entry: the automatic picture. {off:true}: a plain button. Same placement fields as the Genshin buttons. */
+const ownBg=k=>{const s=(H.site&&H.site())||{},b=(s.secBg||{})['wuwa:'+k];if(!b)return null;if(b.off)return{off:true};if(!b.img||!/^content\/games\/[a-z0-9._-]+\.(webp|jpg|jpeg|png)$/i.test(b.img))return null;return b};
+const ownBgHTML=b=>'<span class="gbg" aria-hidden="true" style="opacity:'+(+b.op||.55)+'" data-fx="'+(+b.fx||.5)+'" data-fy="'+(+b.fy||.4)+'" data-tx="'+(+b.tx||.7)+'" data-ty="'+(+b.ty||.45)+'" data-z="'+(+b.z||1)+'"><img src="/'+esc(b.img)+'" alt="" decoding="async" onload="ppFitBg(this)"></span>';
+const btnBg=(k,auto)=>{const b=ownBg(k);return b?(b.off?'':ownBgHTML(b)):(auto||'')};
+const ICON_DB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3v18M5 7l7 4 7-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const ICON_FARM='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function findHTML(n){const t=H.tt||(x=>x);return'<div class="hfind"><div class="findc"><span class="hf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><input class="search" id="findc" type="search" placeholder="Search Resonators" aria-label="Find a Resonator’s build" autocomplete="off" enterkeyhint="go"><div class="findr" id="findr"></div></div>'
+ +'<a class="btn go hbrowse" href="/wuwa/builds" data-link><span>'+t('Browse all builds')+'</span>'+(n?' <em>'+n+'</em>':'')+'</a>'
+ +'<nav class="htools" aria-label="Tools"><a class="htool" href="/wuwa/echoes" data-link><b>Echoes</b><small>Sets and main stats</small></a>'+(wEgAny()?'<a class="htool" href="/wuwa/enemies" data-link><b>Bosses</b><small>World and weekly</small></a><button type="button" class="htool" data-wwegt-open><b>Endgame</b><small>Tower, Wastes, Matrix</small></button>':'<a class="htool" href="/wuwa/materials" data-link><b>Materials</b><small>Ascension and Forte</small></a><a class="htool" href="/wuwa/enemies" data-link><b>Bosses</b><small>World and weekly</small></a>')+'</nav></div>'}
+async function home(){
+ const[G,A,R,M,REL]=await Promise.all([guides(),art(),db('resonators'),db('materials'),rel()]);
+ const W=wh(),RG=reviewedSort(G),RM=map(R);HOME={G,A,R,M,REL,W};
+ const host=(H.site&&H.site())||{},gw=(host.games||[]).find(x=>x.id==='wuwa')||{id:'wuwa'};
+ const bid=(W.buildsArt&&RM[W.buildsArt]?W.buildsArt:(RG[0]&&RG[0].id))||'',bel=(RM[bid]||{}).el;
+ const card=(href,chip,title,meta,bg,el,soon)=>{const c=WEL[el]||'#19c4b0';return(soon?'<div':'<a href="'+esc(href)+'" data-link')+' class="game'+(soon?' soon':'')+(bg?' hasbg':'')+'" style="--g0:'+c+';--g1:#d8b56a">'+bg+'<span class="chip'+(soon?' ghost':'')+'">'+esc(chip)+'</span><div class="disp">'+esc(title)+'</div><div class="meta">'+esc(meta)+'</div>'+(soon?'</div>':'</a>')};
+ const cards=[card('/wuwa/builds','Builds','Character Builds',G.length+' Resonator guide'+(G.length===1?'':'s')+' · '+R.length+' Resonators',btnBg('builds',artBg(A,bid,bel)),bel,false)];
+ /* the 1 to 3 WuWa page sections from the Studio (Tower of Adversity first) sit under the stream schedule, in the spot the
+    Genshin homepage uses for its wide tile; each says "Coming soon" until it is switched on with a WuWa page address */
+ const ICON_TOWER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V9l5-5 5 5v12M7 13h10M7 17h10M10 21v-3h4v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+ const side=wwSecs().map(x=>{const live=x.status==='live'&&/^\/wuwa\/[a-z0-9\/-]+$/.test(x.href||'');const sid=String(x.id||'').replace(/[^a-z0-9-]/gi,'-'),bg=sid?btnBg(sid,''):'';return(live?'<a class="labpromo ww-sec'+(bg?' hasbg':'')+'" href="'+esc(x.href)+'" data-link>':'<div class="labpromo ww-sec soon'+(bg?' hasbg':'')+'" aria-disabled="true">')+bg+ICON_TOWER+'<span><b>'+esc(x.title)+'</b><small>'+esc(x.desc||'')+'</small></span>'+(live?'<i aria-hidden="true">→</i></a>':'<span class="chip ghost">Coming soon</span></div>')}).join('');
+ const tiles='<div class="ptiles"><a class="labpromo" href="/wuwa/weapons" data-link>'+ICON_DB+'<span><b>WuWa Database</b><small>Weapons, Echoes, Sonata sets &amp; materials</small></span><i aria-hidden="true">→</i></a><a class="labpromo" href="/wuwa/sources" data-link>'+ICON_FARM+'<span><b>Farming</b><small>Where every ascension and Forte material drops</small></span><i aria-hidden="true">→</i></a></div>';
+ const tile=g=>{const d=g.reviewed?fmt(g.reviewed):'',im=A['res/'+g.id+'-art']?B+'art/res/'+g.id+'-art.webp':'';return'<div class="tilew"><a class="tile" href="/wuwa/builds/'+esc(g.id)+'" data-link><div class="im ww-tim"'+(im?' style="background-image:url(\''+im+'\')"':'')+'><span class="chip">Build</span>'+(g.status!=='published'?'<span class="chip pvc">Preview</span>':'')+'</div><div class="tx"><b>'+esc(g.n)+'</b><small>'+esc(d)+'</small></div></a></div>'};
+ const C={
+  site:()=>{const s=(H.site&&H.site())||{};return Object.assign({},s,{tagline:W.tagline||(H.gTag?H.gTag(gw):'')||'WuWa Builds Made Simple',bio:W.bio?W.bio:String(s.bio||'').replace(/\bTravelers\b/g,'Rovers').replace(/\bTraveler\b/g,'Rover')})},
+  start:()=>{theme();nav('');H.meta('Wuthering Waves','Wuthering Waves Resonator build guides from PawPixl: weapons, Echoes, Sonata sets, teams and rotations.')},
+  /* same Stream Schedule card and upcoming streams in the news bar as Genshin: Ian's schedule is the same for both games */
+  load:()=>H.loadSched?H.loadSched():Promise.resolve(),
+  bnr:()=>W.bannersOn!==false&&((W.banners||{}).phases||[]).length>0,
+  find:()=>findHTML(G.length),
+  q:()=>W.spotlight!==false&&R.length>0,
+  myc:()=>'',
+  news:s=>H.newsBar(s),
+  side:()=>side?'<div class="ptiles ww-side">'+side+'</div>':'',
+  picks:()=>({grow:1,title:'Guides &amp; builds',cards:cards.join(''),tiles}),
+  create:false,
+  feed:()=>'<section><div class="shead"><div><div class="eyebrow">Latest</div><h2 class="disp">Recently updated</h2></div><span class="sp"></span></div>'+(RG.length?'<div class="feed f10">'+RG.slice(0,10).map(tile).join('')+'</div>':'<div class="panel empty"><b>No Resonator guides yet</b>New WuWa guides show up here the moment they’re published.</div>')+'</section>',
+  stats:false};
+ return(pvNote()?'<div class="ww-hpv">'+pvNote()+'</div>':'')+await H.gameHome(C)}
+
+/* Resonator spotlight: the same panel as the Genshin homepage's line of the day, filled only from the WuWa database
+   (name, rarity, attribute, weapon, release version, ascension and Forte materials). One Resonator a day; ↻ shows another. */
+function spotlight(box){if(!box||!HOME)return;const{R,A,M,REL,G}=HOME,MM=map(M),GM=map(G);if(!R.length){box.remove();return}
+ const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),L=R.slice().sort((a,b)=>a.id.localeCompare(b.id)),r=L[((day+SPOFF)%L.length+L.length)%L.length];
+ const mats=Object.entries(REL.matRes||{}).filter(([,v])=>v.some(([rid,k])=>rid===r.id&&k==='a')).map(([mid])=>MM[mid]).filter(Boolean).slice(0,2);
+ const pic=A['res/'+r.id+'-head']?B+'art/res/'+r.id+'-head.webp':A['res/'+r.id]?B+'art/res/'+r.id+'.webp':A['res/'+r.id+'-art']?B+'art/res/'+r.id+'-art.webp':'';
+ const st=(src,cls)=>'<span class="qst ww-qst'+(cls?' '+cls:'')+'">'+(src?'<img src="'+src+'" alt="" loading="lazy">':'<span>'+esc(r.n[0])+'</span>')+'</span>';
+ const g=GM[r.id],href=g?'/wuwa/builds/'+esc(r.id):'/wuwa/builds';
+ const facts=r.r+'★ '+r.el+' · '+r.wt+(r.ver?' · since '+r.ver:'');
+ box.innerHTML='<div class="qotd ww-spot" style="--q0:'+(WEL[r.el]||'#19c4b0')+';--q1:#d8b56a"><div class="qh"><span class="eyebrow">Resonator spotlight</span><button class="qmore" type="button" aria-label="Show another Resonator" title="Another one">↻</button></div>'
+  +'<div class="qrow">'+st(pic)+'<div class="qb"><a class="qn" href="'+href+'" data-link>'+esc(r.n)+(g?' · build guide':'')+'</a><p class="qt">'+esc(facts)+'</p></div></div>'
+  +(mats.length?'<div class="qrow r"><div class="qb"><b class="qn">Ascends with</b><p class="qt">'+mats.map(m=>'<a href="/wuwa/materials/'+esc(m.id)+'" data-link>'+esc(m.n)+'</a>').join(' · ')+'</p></div>'+st(A['mats/'+mats[0].id]?B+'art/mats/'+mats[0].id+'.webp':'','mat')+'</div>':'')+'</div>';
+ box.querySelector('.qmore').onclick=e=>{e.stopPropagation();SPOFF++;spotlight(box)}}
+
+/* Resonator search: same behaviour as the Genshin homepage search (accents and spaces ignored, one or two wrong letters
+   offered as "Did you mean"), over the WuWa Resonator list only. */
+function homeFindWire(m){const i=m.querySelector('#findc'),out=m.querySelector('#findr');if(!i||!out||!HOME)return;const{R,A,G}=HOME,GM=map(G);
+ const nz=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+ const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[];for(let j=0;j<=b.length;j++)p[j]=j;for(let x=1;x<=a.length;x++){const c=[x];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[x-1]===b[j-1]?0:1));p=c}return p[b.length]};
+ const rank=(r,q)=>{const n=nz(r.n);if(n.indexOf(q)===0)return 0;if(n.includes(q))return 1;const lim=q.length>=7?2:q.length>=4?1:0;if(!lim)return 9;let best=9;r.n.toLowerCase().split(/[\s:-]+/).map(nz).concat(n).forEach(t=>{if(!t)return;const d=Math.min(lev(q,t),t.length>q.length?lev(q,t.slice(0,q.length)):9);if(d<best)best=d});return best<=lim?2+best:9};
+ const L0=R.slice().sort((a,b)=>a.n.localeCompare(b.n));
+ const show=()=>{const q=nz(i.value);if(!q){out.innerHTML='';i.setAttribute('aria-expanded','false');return}const SC=L0.map(r=>[rank(r,q),r]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n)),fuzzy=SC.length>0&&SC[0][0]>=2,L=SC.slice(0,8).map(x=>x[1]);i.setAttribute('aria-expanded','true');
+  out.innerHTML=L.length?L.map(r=>{const g=GM[r.id],src=headSrc(r.id,A)||(A['res/'+r.id+'-art']?B+'art/res/'+r.id+'-art.webp':'');return'<a href="/wuwa/builds/'+esc(r.id)+'" data-link class="'+(g?'':'off')+'"><span class="pic"'+(src?' style="background-image:url(\''+src+'\')"':'')+'></span><b>'+esc(r.n)+'</b><small>'+(g&&g.status!=='published'?'<span class="chip pvc">Preview</span> ':'')+(g?'Build guide':'No guide yet')+' · '+esc(r.el+' · '+r.wt)+'</small></a>'}).join(''):'<div class="findn" role="status"><b>No Resonator matches “'+esc(i.value.trim().slice(0,40))+'”.</b><span>Check the spelling, or look through the full list.</span><a class="btn" href="/wuwa/builds" data-link>Browse all builds</a></div>';
+  if(L.length&&fuzzy)out.insertAdjacentHTML('afterbegin','<p class="findh" role="status">Did you mean</p>');
+  out.querySelectorAll('a.off').forEach(a=>a.removeAttribute('href'))};
+ i.setAttribute('role','combobox');i.setAttribute('aria-controls','findr');i.setAttribute('aria-expanded','false');i.setAttribute('aria-autocomplete','list');
+ out.onkeydown=e=>{const L=[...out.querySelectorAll('a[href]')],k=L.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();(L[k+1]||L[0]).focus()}else if(e.key==='ArrowUp'){e.preventDefault();if(k<=0)i.focus();else L[k-1].focus()}else if(e.key==='Escape'){e.preventDefault();out.innerHTML='';i.setAttribute('aria-expanded','false');i.focus()}};
+ i.oninput=show;i.onkeydown=e=>{if(e.key==='ArrowDown'){const a=out.querySelector('a[href]');if(a){e.preventDefault();a.focus()}return}if(e.key==='Escape'&&out.innerHTML){e.preventDefault();out.innerHTML='';i.setAttribute('aria-expanded','false');return}if(e.key==='Enter'){e.preventDefault();const a=out.querySelector('a[href]');if(a)a.click();else if(i.value.trim()){BF.q=i.value.trim();history.pushState(null,'','/wuwa/builds');window.scrollTo(0,0);dispatchEvent(new PopStateEvent('popstate'))}}};
+ if(!window.__wwfcx){window.__wwfcx=1;document.addEventListener('click',e=>{if(!e.target.closest('.findc')){const o=document.getElementById('findr');if(o&&document.documentElement.dataset.game==='wuwa')o.innerHTML=''}})}}
+
+function homeAfter(m){if(!HOME)return;homeFindWire(m);const q=m.querySelector('#qbox');if(q){if(HOME.W.spotlight!==false)spotlight(q);else q.remove()}
+ try{H.wireNews&&H.wireNews()}catch(e){}
+ if(m.querySelector('#bnr')&&H.bnrShow){const{R,A,G}=HOME,ph=((HOME.W.banners||{}).phases||[]).filter(p=>p&&p.confirmed!==false);
+  H.bnrShow({gid:'wuwa',file:{format:'pawpixl-banners/1',v:1,updated:'',phases:ph},
+   R:R.map(r=>({id:r.id,name:r.n,el:'',col:[WEL[r.el]||'#19c4b0',WEL[r.el]||'#46e0b5','#dfe6ff'],icon:(headSrc(r.id,A)||(A['res/'+r.id+'-art']?B+'art/res/'+r.id+'-art.webp':'')).replace(/^\//,'')})),
+   Bd:Object.fromEntries(G.map(g=>[g.id,{pv:g.status!=='published'}]))})}}
+
 async function builds(){theme();nav('builds');H.meta('Wuthering Waves Builds','Wuthering Waves Resonator builds: best weapons, Echoes, Sonata sets, main stats, Forte priority and teams.');
- const[R,G,A]=await Promise.all([db('resonators'),guides(),art()]);const has=new Set(G.map(g=>g.id));
- const rest=R.filter(r=>!has.has(r.id)).sort((a,b)=>a.n.localeCompare(b.n));
- return'<section class="ww">'+pvNote()+'<header class="ww-head"><span class="eyebrow">Resonator directory</span><h1 class="disp">Wuthering Waves builds</h1><p class="muted">'+(G.length?G.length+' guide'+(G.length>1?'s':'')+' so far. More Resonators are on the way.':'The first guides are on the way.')+'</p></header>'+
- '<div class="ww-filters"><label class="ww-search"><span class="sr">Search Resonators</span><input type="search" id="wwq" placeholder="Search Resonators" value="'+esc(BF.q)+'" autocomplete="off"></label><div class="ww-seg" role="group" aria-label="Attribute"><button data-wwel=""'+(BF.el?'':' aria-pressed="true"')+'>All</button>'+ELS.map(e=>'<button data-wwel="'+e+'" style="--a:'+WEL[e]+'"'+(BF.el===e?' aria-pressed="true"':'')+'>'+e+'</button>').join('')+'</div></div>'+
- (G.length?'<div class="ww-grid" id="wwg">'+G.map(g=>gcard(g,A)).join('')+'</div>':'')+
- '<div class="eyebrow ww-h2">Coming later</div><ul class="ww-later" id="wwl">'+rest.map(r=>'<li data-el="'+esc(r.el)+'" data-n="'+esc(r.n.toLowerCase())+'">'+head(r.id,A,r.n,r.el)+'<span>'+esc(r.n)+'</span><small>'+esc((r.el||'')+' · '+(r.wt||''))+'</small></li>').join('')+'</ul><p class="muted ww-none" id="wwnone" hidden>No Resonators match.</p></section>'}
+ /* Same layout and classes as the Genshin character builds page: attribute tabs, search, a group per attribute with
+    "N of N with builds", portrait tiles. A Resonator stays greyed out until their build is published. */
+ const[R,G,A]=await Promise.all([db('resonators'),guides(),art()]);const GM=map(G);
+ const C2={Glacio:['#3aa8ff','#a9dcff'],Fusion:['#ff6a3d','#ffb08a'],Electro:['#a066ff','#d3b6ff'],Aero:['#2fd3a8','#9ff0d8'],Spectro:['#e7c13c','#fff0a8'],Havoc:['#d0457f','#f2a0c4']};
+ const pic=id=>headSrc(id,A)||(A['res/'+id+'-art']?B+'art/res/'+id+'-art.webp':'');
+ const card=r=>{const c=C2[r.el]||['#556','#99a'],g=GM[r.id],src=pic(r.id),isHead=!!headSrc(r.id,A);
+  return(g?'<a href="/wuwa/builds/'+esc(r.id)+'" data-link':'<div title="Build coming soon"')+' class="char'+(g?'':' off')+'" data-el="'+esc(r.el)+'" data-n="'+esc(r.n.toLowerCase())+'" style="--c0:'+c[0]+';--c1:'+c[1]+'"><div class="pic'+(src&&!isHead?' ww-art':'')+'"'+(src?' style="background-image:url(\''+src+'\')"':'')+'>'+(src?'':'<span class="ini">'+esc(r.n.replace(/^Rover: /,'R')[0])+'</span>')+'</div><b>'+esc(r.n)+'</b>'+(g&&g.status!=='published'?'<span class="chip pvc">Draft</span>':'')+(g?'</a>':'</div>')};
+ const L0=R.slice().sort((a,b)=>a.n.localeCompare(b.n));
+ const groups=ELS.map(el=>{const L=L0.filter(r=>r.el===el);if(!L.length)return'';const c=C2[el];return'<div class="elgroup" data-elg="'+el+'" style="--c2:'+c[1]+'"><h2>'+el+' <small>'+L.filter(r=>GM[r.id]).length+' of '+L.length+' with builds</small></h2><div class="chars">'+L.map(card).join('')+'</div></div>'}).join('');
+ return'<section class="ww-dir">'+pvNote()+'<div class="shead"><div><div class="eyebrow">Wuthering Waves</div><h1 class="disp" style="font-size:clamp(40px,6vw,64px)">Character builds</h1><p class="muted" style="margin:6px 0 0">'+G.length+' of '+R.length+' Resonators have a build. Greyed-out Resonators are on the way.</p><div class="anyacct"><b>Builds for every account</b><span>These aren’t just for meta teams or maxed-out accounts. Every build is made for all kinds of players, from free-to-play to whales, with options at every level. Use what you have, and enjoy the characters you love.</span></div></div></div>'
+  +'<div class="etabs" role="group" aria-label="Filter by attribute"><button class="etab" data-wwel="" aria-pressed="'+(!BF.el)+'" style="--c0:#3a4366;--c1:#6d7aa8">All</button>'+ELS.map(e=>'<button class="etab" data-wwel="'+e+'" aria-pressed="'+(BF.el===e)+'" style="--c0:'+C2[e][0]+';--c1:'+C2[e][1]+'"><i></i>'+e+'</button>').join('')+'</div>'
+  +'<div class="row" style="margin-bottom:18px"><input class="search" id="wwq" type="search" placeholder="Search Resonators" value="'+esc(BF.q)+'" aria-label="Search Resonators" autocomplete="off"></div>'
+  +groups+'<p class="muted" id="wwnone" hidden>No Resonators match.</p></section>'}
 
 /* ---------- the guide ---------- */
 const nm=(M,id)=>(M[id]&&M[id].n)||id;
@@ -153,7 +294,9 @@ async function echoes(){theme();nav('echoes');H.meta('Wuthering Waves Echoes','W
  '<ul class="ww-list">'+E.sort((a,b)=>a.n.localeCompare(b.n)).map(e=>'<li><b><a href="/wuwa/echoes/'+esc(e.id)+'" data-link>'+esc(e.n)+'</a></b><small>'+(e.cost?e.cost+'-cost':'cost being checked')+(e.sets&&e.sets.length?' · '+esc(e.sets.map(x=>nm(SN,x)).join(', ')):'')+'</small></li>').join('')+'</ul></section>'}
 
 async function page(parts){const p=parts.slice(1);PAGE=null;
- if(!p.length)return hub();
+ if(!p.length)return home();
+ if((p[0]==='roster'||p[0]==='teams')&&p.length===1)return roster(p[0]);
+ if(p[0]==='guides'&&p.length===1)return hub();
  if(p[0]==='builds'&&p.length===1)return builds();
  if(p[0]==='builds'&&p.length===2)return guide(p[1]);
  if(p[0]==='weapons'&&p.length===1)return weapons();
@@ -285,7 +428,7 @@ const WWMARK=(()=>{const NB=48,KEY=0x57575743,COLS=128,LAY={};
 function loadCard(){return window.PPWuwaCard?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wuwacard.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function after(m){
  m.querySelectorAll('[data-wwf]').forEach(b=>b.onclick=()=>{WF=b.dataset.wwf;m.querySelectorAll('[data-wwf]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));m.querySelectorAll('#wwl li').forEach(li=>li.hidden=!!WF&&li.dataset.wt!==WF)});
- const q=m.querySelector('#wwq');const filt=()=>{const s=BF.q.trim().toLowerCase();let shown=0;m.querySelectorAll('#wwg .ww-card,#wwl li').forEach(e=>{const n=(e.dataset.n||e.textContent).toLowerCase();const ok=(!BF.el||e.dataset.el===BF.el)&&(!s||n.includes(s));e.hidden=!ok;if(ok)shown++});const none=m.querySelector('#wwnone');if(none)none.hidden=shown>0};
+ const q=m.querySelector('#wwq');const filt=()=>{const s=BF.q.trim().toLowerCase();let shown=0;m.querySelectorAll('#wwg .ww-card,#wwl li,.ww-dir .char').forEach(e=>{const n=(e.dataset.n||e.textContent).toLowerCase();const ok=(!BF.el||e.dataset.el===BF.el)&&(!s||n.includes(s));e.hidden=!ok;if(ok)shown++});m.querySelectorAll('.ww-dir .elgroup').forEach(gr=>{gr.hidden=!gr.querySelector('.char:not([hidden])')});const none=m.querySelector('#wwnone');if(none)none.hidden=shown>0};
  if(q){q.oninput=()=>{BF.q=q.value;filt()};m.querySelectorAll('[data-wwel]').forEach(b=>b.onclick=()=>{BF.el=b.dataset.wwel;m.querySelectorAll('[data-wwel]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));filt()});filt()}
  if(PAGE){IMGS=null;IMGS=null;loadCard().then(card).catch(()=>{});
   m.querySelectorAll('[data-wwfmt]').forEach(b=>b.onclick=()=>{PAGE.fmt=b.dataset.wwfmt;m.querySelectorAll('[data-wwfmt]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));card()});
@@ -301,6 +444,12 @@ function cardTabs(m){const T=[...m.querySelectorAll('[data-wwcard]')];if(!T.leng
  T.forEach(b=>{b.onclick=()=>show(b);b.onkeydown=e=>{const i=T.indexOf(b);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=T[(i+(e.key==='ArrowRight'?1:T.length-1))%T.length];n.focus();show(n)}}});
  let x0=null;st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')x0=e.clientX});st.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<60)return;const i=T.findIndex(x=>x.getAttribute('aria-selected')==='true');show(T[(i+(dx<0?1:T.length-1))%T.length])});
  const dl=m.querySelector('#wwdl');if(dl){const old=dl.onclick;dl.onclick=e=>{if(!img.hidden&&img.src){const a=document.createElement('a');a.href=img.src;a.download='PawPixl-'+PAGE.D.guide.slug+'-'+(T.find(x=>x.getAttribute('aria-selected')==='true')||{}).dataset.wwcard+'.webp';document.body.appendChild(a);a.click();a.remove()}else if(old)old(e)}}}
-const _after=after;function after2(m,parts){_after(m,parts);m.querySelectorAll('[data-wwback]').forEach(b=>b.onclick=()=>history.back());try{cardTabs(m)}catch(e){}}
+
+/* My WuWa Roster / My Teams: loaded only on those pages (wuwa-roster-core.js rules + wuwa-roster.js UI). */
+const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc55';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let ROS=null;
+async function roster(k){try{if(!window.PPWuwaRoster)await lsrc('/wuwa-roster-core.js');if(!window.PPWuwaRosterUI)await lsrc('/wuwa-roster.js')}catch(e){nav('roster');return'<section class="ww"><h1 class="disp">My Roster couldn’t load</h1><p class="muted">Check your connection and reload the page.</p></section>'}
+ ROS=k;const ctx={theme,nav,meta:(t,d)=>H.meta(t,d),db,get,guides,art,headSrc,ELS,WEL,B};return k==='teams'?PPWuwaRosterUI.teams(ctx):PPWuwaRosterUI.page(ctx)}
+const _after=after;function after2(m,parts){_after(m,parts);try{wEgWire(m)}catch(e){}if(parts.length===1)try{homeAfter(m)}catch(e){}m.querySelectorAll('[data-wwback]').forEach(b=>b.onclick=()=>history.back());try{cardTabs(m)}catch(e){}if(ROS&&parts[1]===ROS&&window.PPWuwaRosterUI){try{ROS==='teams'?PPWuwaRosterUI.afterTeams(m):PPWuwaRosterUI.after(m)}catch(e){console.error(e)}}ROS=null}
 window.PPWuwa={page,after:after2,elements:ELS};
 })();
