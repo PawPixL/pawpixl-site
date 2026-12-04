@@ -3015,3 +3015,6 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .ww-imp-rows{display:grid;gap:4px;max-height:260px;overflow:auto;margin:8px 0}
 .ros-imp{padding:14px 16px;margin:12px 0}.ros-imp.ok{border-color:rgba(31,191,143,.5)}.ros-imp.bad{border-color:rgba(255,180,168,.5)}
 @media (max-width:640px){.ww-teams .ww-ed-grid{grid-template-columns:1fr}.ww-tgrid{grid-template-columns:1fr}.ww-tp img,.ww-tp:not(:has(img))::before{width:72px;height:72px}}
+
+/* news loop spacing (see tickFit in app.js): hidden when motion is reduced, like the second copy */
+@media (prefers-reduced-motion:reduce){.banner .tsp{display:none!important}}

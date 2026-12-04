@@ -57,7 +57,15 @@ function wEgOpen(on){const box=wEgHost(),sc=document.getElementById('wwegt-scrim
 function wEgWire(m){wEgOpen(false);const b=document.getElementById('wwegt-btn');if(b)b.onclick=()=>wEgOpen(!WEGO);(m||document).querySelectorAll('[data-wwegt-open]').forEach(x=>x.onclick=()=>wEgOpen(true))}
 
 const NAV=[['','WuWa'],['builds','Builds'],['weapons','Weapons'],['echoes','Echoes'],['sonata','Sonata'],['materials','Materials'],['sources','Farming'],['roster','My Roster']];
-function nav(cur){const n=document.getElementById('nav');if(!n)return;n.innerHTML=NAV.map(([k,t])=>'<a href="/wuwa'+(k?'/'+k:'')+'" data-link'+(cur===k?' aria-current="page"':'')+'>'+t+'</a>').join('')+(wEgAny()?'<button type="button" class="navdd navegt" id="wwegt-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="wwegt">Endgame<span class="navcar" aria-hidden="true">▾</span></button>':'')}
+/* the one PawPixl header (app.js nav) with WuWa's destinations: WuWa ▾ (game switcher) | Builds | My Companion ▾ | Endgame ▾ | Shop.
+   Weapons, Echoes, Sonata sets, Materials and Farming live inside the WuWa pages (resNav), as Genshin keeps its resources in its pages. */
+function nav(cur){const eg=true?'<button type="button" class="navdd navegt'+(cur==='endgame'?' on':'')+'" id="wwegt-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="wwegt">Endgame<span class="navcar" aria-hidden="true">▾</span></button>':'';
+ if(H.nav)return H.nav(cur==='builds'?'builds':cur,{eg});const n=document.getElementById('nav');if(n)n.innerHTML='<a href="/wuwa/builds" data-link>Builds</a>'+eg}
+/* the phone menu's Endgame Tracker button (the menu is drawn after the page, so it is wired here once) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mdr [data-wwegt-open]');if(!b)return;const x=document.getElementById('mdrX');if(x)x.click();setTimeout(()=>wEgOpen(true),50)});
+/* resource navigation inside the WuWa pages, in the site's existing tab-row style (the same pp-tools row My Roster uses) */
+const RES=[['weapons','Weapons'],['echoes','Echoes'],['sonata','Sonata sets'],['materials','Materials'],['sources','Farming'],['enemies','Enemies']];
+const resNav=cur=>'<nav class="pp-tools ww-res" aria-label="WuWa database">'+RES.map(([k,t])=>'<a href="/wuwa/'+k+'" data-link'+(cur===k?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav>';
 const pvNote=()=>pv()?'<p class="ww-pv" role="note">Private preview. Wuthering Waves isn’t switched on for visitors yet. <a href="/wuwa?preview=0" data-link>Leave preview</a></p>':'';
 const missing=()=>{nav(null);H.meta('Not found');return'<section class="ww"><h1 class="disp">That page isn’t here</h1><p class="muted">Try the <a href="/wuwa/builds" data-link>Wuthering Waves builds</a>.</p></section>'};
 let PAGE=null;
@@ -244,6 +252,13 @@ function matsHTML(D,G,F){const q=GL()?GL().goalOf(G):{level:90,forte:10,nodes:'a
  const opt=(v,L,f)=>L.map(n=>'<option value="'+n+'"'+(String(n)===String(v)?' selected':'')+'>'+f(n)+'</option>').join('');
  return'<div class="ww-goal" role="group" aria-label="Leveling goal"><label>Level <select data-wwgoal="level">'+opt(q.level,[20,40,50,60,70,80,90],n=>n)+'</select></label><label>Forte <select data-wwgoal="forte">'+opt(q.forte,[1,2,3,4,5,6,7,8,9,10],n=>n)+'</select></label><label>Stat nodes <select data-wwgoal="nodes">'+opt(q.nodes||'all',['all','tier1','none'],n=>({all:'All 8',tier1:'First 4',none:'None'})[n])+'</select></label></div><div id="wwmats">'+matsBody(D,G,F,q)+'</div>'}
 function buildSecs(D,G,b){return sec('why-weapons','Weapons',b.weapons.length,weaponsHTML(D,b))+sec('why-echoes','Echoes',b.echoBuilds.length,echoHTML(D,b))+sec('why-mains','Main stats',3,mainsHTML(b))+sec('why-targets','Stat targets',(b.statTargets||[]).filter(t=>t.enabled!==false).length,targetsHTML(b))}
+/* /wuwa/farm/<id>: the "Materials needed" page the guide links to (the same place Genshin's guide links to /genshin/farm/<id>).
+   The materials list and leveling goal are the guide page's own (matsHTML), from the published guide and game data. */
+async function farm(id){if(!/^[a-z0-9-]{1,40}$/.test(id))return missing();const GI=await guides();const gi=GI.find(g=>g.id===id);if(!gi)return missing();
+ let G,F;try{G=await get('guides/'+id+'.json');F=await get('db/resonators/'+G.resonatorId+'.json')}catch(e){return missing()}if(G.game!=='wuwa'||F.game!=='wuwa')return missing();theme();nav('builds');await loadGuideLib();
+ const[R,W,E,S,MT,A]=await Promise.all([db('resonators'),db('weapons'),db('echoes'),db('sonata'),db('materials'),art()]);const D={guide:G,facts:F,res:map(R),weapons:map(W),echoes:map(E),sonata:map(S),mats:map(MT),art:{files:A}};try{D.upgrade=(await get('db/echo-rules.json')).upgrade||null}catch(e){D.upgrade=null}
+ PAGE={D,cfg:buildOf(G).id,def:buildOf(G).id,cards:[],fmt:'full',farm:true};const name=F.n;H.meta(name+' Materials (Wuthering Waves)','Every ascension and Forte material '+name+' needs in Wuthering Waves, and where to farm it.');
+ return'<section class="ww"><a href="/wuwa/builds/'+esc(id)+'" data-link class="muted" style="font-weight:600;text-decoration:none">← '+esc(name)+' build guide</a><header class="ww-head"><span class="eyebrow">Materials needed</span><h1 class="disp">'+esc(name)+'</h1><p class="muted">Ascension and Forte materials, and where to farm them. Pick a leveling goal to change the totals.</p></header><div class="panel">'+matsHTML(D,G,F)+'</div></section>'}
 async function guide(id){if(!/^[a-z0-9-]{1,40}$/.test(id))return missing();
  const GI=await guides();const gi=GI.find(g=>g.id===id);if(!gi)return missing();
  let G,F;try{G=await get('guides/'+id+'.json');F=await get('db/resonators/'+G.resonatorId+'.json')}catch(e){return missing()}let ED={entries:[]};try{ED=await get('editorial/resonator/'+G.resonatorId+'.json')}catch(e){}const EDP={};(ED.entries||[]).forEach(e=>EDP[e.part]=e);
@@ -293,12 +308,14 @@ async function echoes(){theme();nav('echoes');H.meta('Wuthering Waves Echoes','W
  return'<section class="ww">'+pvNote()+'<header class="ww-head"><span class="eyebrow">Reference</span><h1 class="disp">Echoes and Sonata sets</h1><p class="muted">'+E.length+' Echoes · '+S.length+' Sonata sets.</p></header>'+
  '<ul class="ww-list">'+E.sort((a,b)=>a.n.localeCompare(b.n)).map(e=>'<li><b><a href="/wuwa/echoes/'+esc(e.id)+'" data-link>'+esc(e.n)+'</a></b><small>'+(e.cost?e.cost+'-cost':'cost being checked')+(e.sets&&e.sets.length?' · '+esc(e.sets.map(x=>nm(SN,x)).join(', ')):'')+'</small></li>').join('')+'</ul></section>'}
 
-async function page(parts){const p=parts.slice(1);PAGE=null;
+async function page(parts){const h=await page0(parts),k=({shops:'sources'})[parts[1]]||parts[1];return typeof h==='string'&&RES.some(([x])=>x===k)&&!/That page isn’t here/.test(h)&&!/class="dbtabs"/.test(h)?resNav(k)+h:h}
+async function page0(parts){const p=parts.slice(1);PAGE=null;
  if(!p.length)return home();
  if((p[0]==='roster'||p[0]==='teams')&&p.length===1)return roster(p[0]);
  if(p[0]==='guides'&&p.length===1)return hub();
  if(p[0]==='builds'&&p.length===1)return builds();
  if(p[0]==='builds'&&p.length===2)return guide(p[1]);
+ if(p[0]==='farm'&&p.length===2)return farm(p[1]);
  if(p[0]==='weapons'&&p.length===1)return weapons();
  if(p[0]==='echoes'&&p.length===1)return echoes();
  if(p.length===2&&/^[a-z0-9-]{1,60}$/.test(p[1])){if(p[0]==='weapons')return weapon(p[1]);if(p[0]==='echoes')return echo(p[1]);if(p[0]==='sonata')return sonataPage(p[1]);if(p[0]==='materials')return material(p[1]);if(p[0]==='sources')return source(p[1]);if(p[0]==='enemies')return enemy(p[1]);if(p[0]==='shops')return shop(p[1])}
@@ -451,5 +468,6 @@ let ROS=null;
 async function roster(k){try{if(!window.PPWuwaRoster)await lsrc('/wuwa-roster-core.js');if(!window.PPWuwaRosterUI)await lsrc('/wuwa-roster.js')}catch(e){nav('roster');return'<section class="ww"><h1 class="disp">My Roster couldn’t load</h1><p class="muted">Check your connection and reload the page.</p></section>'}
  ROS=k;const ctx={theme,nav,meta:(t,d)=>H.meta(t,d),db,get,guides,art,headSrc,ELS,WEL,B};return k==='teams'?PPWuwaRosterUI.teams(ctx):PPWuwaRosterUI.page(ctx)}
 const _after=after;function after2(m,parts){_after(m,parts);try{wEgWire(m)}catch(e){}if(parts.length===1)try{homeAfter(m)}catch(e){}m.querySelectorAll('[data-wwback]').forEach(b=>b.onclick=()=>history.back());try{cardTabs(m)}catch(e){}if(ROS&&parts[1]===ROS&&window.PPWuwaRosterUI){try{ROS==='teams'?PPWuwaRosterUI.afterTeams(m):PPWuwaRosterUI.after(m)}catch(e){console.error(e)}}ROS=null}
-window.PPWuwa={page,after:after2,elements:ELS};
+const egBtn=()=>'<button type="button" class="navdd navegt" id="wwegt-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="wwegt">Endgame<span class="navcar" aria-hidden="true">▾</span></button>';
+window.PPWuwa={page,after:after2,elements:ELS,theme,egBtn};
 })();
