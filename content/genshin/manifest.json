@@ -1,7 +1,7 @@
 {
  "v": 1,
  "game": "genshin",
- "at": "2026-12-04T18:34:27.382Z",
+ "at": "2026-12-04T18:35:41.334Z",
  "files": {
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.t.webp": "353b97be0016cbdbf9e6521877334b31e292b71b",
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.webp": "3c029835611f00546f7e9647c565bf3b777f228b",
@@ -5163,6 +5163,7 @@
   "content/genshin/chars/yunjin.webp": "7203acc3aeb98492b3586f5b94eed2efae3c3229",
   "content/genshin/chars/zhongli.webp": "7969ad314b0da3e47bd1697a373e8eee0a9a71a0",
   "content/genshin/chars/zibai.webp": "a200f3d87871a5e9139db6a18f5222a265614071",
+  "content/genshin/config.json": "8b7e1d170a188e0f222f2e49403fccdcc91a763b",
   "content/genshin/db/artifacts.es.json": "aca6aabaf04446e64558332ece8e0a64537b9755",
   "content/genshin/db/artifacts.fr.json": "845101eb5868a6a0d8fbb29ca4d2e51ebfdcc044",
   "content/genshin/db/artifacts.ja.json": "5f24c34ea36e769f7bb8f85de3d38223ff9735db",

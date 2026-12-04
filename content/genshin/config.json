@@ -1,0 +1,85 @@
+{
+ "game": "genshin",
+ "db": {
+  "on": true,
+  "v": "2026-11-07",
+  "src": "genshin-db 5.2.15"
+ },
+ "gsv": "",
+ "gver": "7.2",
+ "kits": {
+  "on": true,
+  "n": 129,
+  "at": "2026-11-16T02:49:20.294Z",
+  "src": "genshin-db 5.2.15"
+ },
+ "teamlab": {
+  "on": true,
+  "arena": false
+ },
+ "endgame": {
+  "on": true
+ },
+ "banners": {
+  "on": true
+ },
+ "voices": {
+  "on": true,
+  "n": 100,
+  "items": 752,
+  "at": "2026-11-16T02:49:20.294Z",
+  "lang": "en"
+ },
+ "secBg": {
+  "genshin:builds": {
+   "fx": 0.5,
+   "fy": 0.4,
+   "tx": 0.703,
+   "ty": 0.36,
+   "z": 1.5,
+   "op": 0.45,
+   "img": "content/games/sec-genshin-builds-mwa35feg.webp"
+  },
+  "genshin:abyss": {
+   "fx": 0.5,
+   "fy": 0.4,
+   "tx": 0.547,
+   "ty": 0.42,
+   "z": 1.2,
+   "op": 0.85,
+   "img": "content/games/sec-genshin-abyss-mw9ycy50.webp"
+  },
+  "genshin:stygian": {
+   "fx": 0.5,
+   "fy": 0.4,
+   "tx": 0.49,
+   "ty": 0.201,
+   "z": 2.3,
+   "op": 0.7,
+   "img": "content/games/sec-genshin-stygian-mw9ydpso.webp"
+  },
+  "genshin:theatre": {
+   "fx": 0.5,
+   "fy": 0.4,
+   "tx": 0.34,
+   "ty": 0.298,
+   "z": 2.15,
+   "op": 0.75,
+   "img": "content/games/sec-genshin-theatre-mw9yfb2r.webp"
+  }
+ },
+ "seoOver": {
+  "/genshin/builds/sangonomiyakokomi": {
+   "title": "Kokomi Build Guide: Find your best build! (7.2) — PawPixl",
+   "desc": "Sangonomiya Kokomi build guide for Genshin Impact 7.2: best weapons (Everlasting Moonglow, A Thousand Floating Dreams)."
+  },
+  "/genshin/builds/travelerelectro": {
+   "title": "Traveler Electro Build Guide: Weapons, Artifacts and Teams",
+   "desc": "Traveler (Electro) build guide for Genshin Impact 7.2: best weapons (Favonius Sword, Skyward Blade), artifacts (Noblesse Oblige), main stats."
+  },
+  "/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026": {
+   "title": "Spiral Abyss Floor 12 Guide 7.2 · Nov 2026 · Nov 16 – Dec 15",
+   "desc": "Spiral Abyss Floor 12 guide for 7.2, Nov 2026, Nov 16 – Dec 15, 2026: bosses, mechanics and recommended teams. Featuring Zibai, Columbina, Linnea, Illuga."
+  }
+ }
+}
