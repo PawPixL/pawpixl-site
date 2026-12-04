@@ -1,7 +1,7 @@
 {
  "v": 1,
  "game": "wuwa",
- "at": "2026-12-04T19:25:26.737Z",
+ "at": "2026-12-04T20:34:36.509Z",
  "files": {
   "content/wuwa/art/echoes/abyssal-gladius.webp": "cbcf5653d3d0a303c173a0c6a0f57c6e07a2b580",
   "content/wuwa/art/echoes/abyssal-mercator.webp": "1e4082108d6f5657fa7fbbb2aed138dbf9bd4ca9",
@@ -782,11 +782,23 @@
   "content/wuwa/editorial/weapon/relativistic-jet.json": "1a788f707a12d0576da05af03ba7c1ad9f88e926",
   "content/wuwa/editorial/weapon/romance-in-farewell.json": "f290c7925689679fba2e54c2d5503de8a3ea6d36",
   "content/wuwa/editorial/weapon/static-mist.json": "4d90780f8567c3fd63b731c712c03fcd82219a77",
-  "content/wuwa/guides/index.json": "11153309aace3e97d0cc70ab4fe3370972b82868",
-  "content/wuwa/guides/lily.json": "04433487006cdf01e2fc79af6a4f89c1d6eced32",
-  "content/wuwa/guides/lily/items-unison.webp": "55e5e194cd8b44abe6a9ec5020c29b02685e0d1c",
-  "content/wuwa/guides/lily/items.webp": "9192f00170b3777bb29fecf0816913a3e20cc903",
-  "content/wuwa/guides/lily/why-unison.webp": "72d00c8523b9cd6fcc7273563b025a0577c2d374",
-  "content/wuwa/guides/lily/why.webp": "cacc8d0583304b13a4682436b3c83794fb9cf810"
+  "content/wuwa/g/lily.json": "1f766f2cf17516e4d13ebeacaac04cd87f98c6d9",
+  "content/wuwa/guides/index.json": "7c8f42d48df634345d5faaab3264c3e087f0eb5e",
+  "content/wuwa/guides/lily.json": "b660e41ae3b1c2c244fa7e99be568e0fb0433d13",
+  "content/wuwa/guides/lily/build-unison.t.webp": "54ad2a5100fb2ea91b2751361025fdcd209b3f3b",
+  "content/wuwa/guides/lily/build-unison.webp": "3cd4329da2d96aa8153c6ff00b28890315a892e3",
+  "content/wuwa/guides/lily/build.t.webp": "af40d2671b199731c1caced19fc4bbe01c567c49",
+  "content/wuwa/guides/lily/build.webp": "fa7e204d2ca0251a310ff135e02841206085757e",
+  "content/wuwa/guides/lily/items-unison.t.webp": "62d5e56dc5de42b75c3a2c0882a04708f42e9e50",
+  "content/wuwa/guides/lily/items-unison.webp": "1a580d71dd37c760c6b323b512c324418071f41e",
+  "content/wuwa/guides/lily/items.t.webp": "e0b885db561696b2448fdd4cc307a7c8693a2657",
+  "content/wuwa/guides/lily/items.webp": "7bcce23d3c16199c881889b9ecfea764eab4f0e6",
+  "content/wuwa/guides/lily/why-unison.t.webp": "fe3608471ac50121d0ea0e85f4a6a80bfeab16f3",
+  "content/wuwa/guides/lily/why-unison.webp": "ea4ec4179dd9fe747b6d73a7433e046196156e67",
+  "content/wuwa/guides/lily/why.t.webp": "901b7d78107c9f00e942bf971f3a76459181bae6",
+  "content/wuwa/guides/lily/why.webp": "c0647faedccaa43416ef837539a3e8874d78be4c",
+  "content/wuwa/index-lite.json": "b5edd385ec37156ef053e24f72eee22477b200c9",
+  "content/wuwa/index-tools.json": "914cf7539b4cbc3c023bb16c5e473c2fb4e1502c",
+  "content/wuwa/index.json": "31a9b0e67aed6cd60f5f3527398ee565f22210f4"
  }
 }
