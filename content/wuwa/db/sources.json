@@ -1,0 +1,1401 @@
+{
+"v": 1,
+"game": "wuwa",
+"source": {
+"kind": "game-data",
+"name": "Arikatsu/WutheringWaves_Data",
+"branch": "3.8",
+"game": "3.8.0",
+"resource": "3.8.9",
+"changelist": "9436312",
+"region": "Global"
+},
+"note": "Names from the game table accesspath; no game descriptions.",
+"kind": "sources",
+"list": [
+{
+"id": "boss-b-1-n-g-o",
+"k": "boss",
+"n": "B.1.N.G.O.",
+"mats": [
+"advanced-resonance-potion",
+"basic-resonance-potion",
+"medium-resonance-potion",
+"premium-energy-core",
+"premium-resonance-potion",
+"shell-credit"
+],
+"loc": [
+"Square · Startorch Academy · Lahai-Roi"
+]
+},
+{
+"id": "boss-bell-borne-geochelone",
+"k": "weekly",
+"n": "Bell-Borne Geochelone",
+"mats": [
+"monument-bell"
+],
+"loc": [
+"Bell-Borne Ravine · Gorges of Spirits · Jinzhou"
+]
+},
+{
+"id": "boss-calamity-effigy",
+"k": "boss",
+"n": "Calamity Effigy",
+"mats": [
+"forged-empyreans-sigh"
+],
+"loc": [
+"Verdant Court · Xuanfang Hold · Mengzhou"
+]
+},
+{
+"id": "boss-crownless",
+"k": "boss",
+"n": "Crownless",
+"mats": [
+"strife-tacet-core"
+],
+"loc": [
+"Stone Pile Plain · Central Plains · Jinzhou",
+"Penitent's End · Ragunna",
+"Figurehead's Shrine · Penitent's End · Ragunna"
+]
+},
+{
+"id": "boss-denia",
+"k": "weekly",
+"n": "Denia",
+"mats": [
+"we-who-question"
+]
+},
+{
+"id": "boss-dragon-of-dirge",
+"k": "boss",
+"n": "Dragon of Dirge",
+"mats": [
+"blazing-bone"
+],
+"loc": [
+"Figurehead's Shrine · Penitent's End · Ragunna"
+]
+},
+{
+"id": "boss-dreamless",
+"k": "weekly",
+"n": "Dreamless",
+"mats": [
+"dreamless-feather"
+]
+},
+{
+"id": "boss-fallacy-of-no-return",
+"k": "boss",
+"n": "Fallacy of No Return",
+"mats": [
+"topological-confinement"
+],
+"loc": [
+"Data Torrent · Tethys' Deep"
+]
+},
+{
+"id": "boss-feilian-beringal",
+"k": "boss",
+"n": "Feilian Beringal",
+"mats": [
+"roaring-rock-fist"
+],
+"loc": [
+"Giant Banyan · Dim Forest · Jinzhou",
+"Figurehead's Shrine · Penitent's End · Ragunna",
+"Penitent's End · Ragunna"
+]
+},
+{
+"id": "boss-fenrico-deliverance-in-the-deep",
+"k": "boss",
+"n": "Fenrico: Deliverance in the Deep",
+"mats": [
+"truth-in-lies"
+]
+},
+{
+"id": "boss-fleurdelys",
+"k": "weekly",
+"n": "Fleurdelys",
+"mats": [
+"when-irises-bloom"
+]
+},
+{
+"id": "boss-gladiators-portrait",
+"k": "boss",
+"n": "Gladiator's Portrait",
+"mats": [
+"advanced-resonance-potion",
+"basic-resonance-potion",
+"medium-resonance-potion",
+"premium-energy-core",
+"premium-resonance-potion",
+"shell-credit"
+],
+"loc": [
+"Montelli Quarter · Ragunna City · Ragunna"
+]
+},
+{
+"id": "boss-hecate",
+"k": "weekly",
+"n": "Hecate",
+"mats": [
+"the-netherworlds-stare"
+]
+},
+{
+"id": "boss-hyvatia",
+"k": "boss",
+"n": "Hyvatia",
+"mats": [
+"suncoveters-reach"
+],
+"loc": [
+"Woodveil Hall: Lower Tier · Tianqu Tree · Mt. Firmament",
+"Stagnant Run · Lahai-Roi",
+"Fangspire Chasm · Lahai-Roi"
+]
+},
+{
+"id": "boss-impermanence-heron",
+"k": "boss",
+"n": "Impermanence Heron",
+"mats": [
+"gold-dissolving-feather"
+],
+"loc": [
+"Camp Overwatch · Desorock Highland · Jinzhou",
+"Penitent's End · Ragunna"
+]
+},
+{
+"id": "boss-inferno-rider",
+"k": "boss",
+"n": "Inferno Rider",
+"mats": [
+"rage-tacet-core"
+],
+"loc": [
+"Sea of Flames · Port City of Guixu · Jinzhou",
+"Giant's Gaze · Lahai-Roi"
+]
+},
+{
+"id": "boss-lady-of-the-sea",
+"k": "boss",
+"n": "Lady of the Sea",
+"mats": [
+"abyssal-husk"
+],
+"loc": [
+"Capitoline Hilltop · Capitoline Hill · Septimont"
+]
+},
+{
+"id": "boss-lampylumen-myriad",
+"k": "boss",
+"n": "Lampylumen Myriad",
+"mats": [
+"sound-keeping-tacet-core"
+],
+"loc": [
+"Dust-Sealed Track · Tiger's Maw · Jinzhou",
+"Penitent's End · Ragunna",
+"Figurehead's Shrine · Penitent's End · Ragunna"
+]
+},
+{
+"id": "boss-lioness-of-glory",
+"k": "boss",
+"n": "Lioness of Glory",
+"mats": [
+"unfading-glory"
+],
+"loc": [
+"Titanbone Expanse · Septimont"
+]
+},
+{
+"id": "boss-lorelei",
+"k": "boss",
+"n": "Lorelei",
+"mats": [
+"cleansing-conch"
+],
+"loc": [
+"Atrium of Reflections · Nimbus Sanctum · Ragunna"
+]
+},
+{
+"id": "boss-mech-abomination",
+"k": "boss",
+"n": "Mech Abomination",
+"mats": [
+"group-abomination-tacet-core"
+],
+"loc": [
+"Court of Savantae Ruins · Whining Aix's Mire · Jinzhou",
+"Fangspire Chasm · Lahai-Roi"
+]
+},
+{
+"id": "boss-mourning-aix",
+"k": "boss",
+"n": "Mourning Aix",
+"mats": [
+"elegy-tacet-core"
+],
+"loc": [
+"Heron Wetland · Whining Aix's Mire · Jinzhou"
+]
+},
+{
+"id": "boss-myriad-snare-rustfire-chassis",
+"k": "boss",
+"n": "Myriad Snare: Rustfire Chassis",
+"mats": [
+"solidaritys-loneflame"
+],
+"loc": [
+"Snare Platform · Western Fang Peaks · Mengzhou"
+]
+},
+{
+"id": "boss-nameless-explorer",
+"k": "boss",
+"n": "Nameless Explorer",
+"mats": [
+"our-choice"
+],
+"loc": [
+"SkyArk Space Station: Blocked Sector · SkyArk Space Station · Starblind Crashsite",
+"Stagnant Run · Lahai-Roi"
+]
+},
+{
+"id": "boss-nightmare-adam-smasher",
+"k": "boss",
+"n": "Nightmare: Adam Smasher",
+"mats": [
+"nightmare-flashdrive"
+],
+"loc": [
+"Etching Plains · Lahai-Roi"
+]
+},
+{
+"id": "boss-reactor-husk",
+"k": "boss",
+"n": "Reactor Husk",
+"mats": [
+"burning-judgment"
+],
+"loc": [
+"Woodveil Hall: Lower Tier · Tianqu Tree · Mt. Firmament",
+"Etching Plains · Lahai-Roi",
+"Giant's Gaze · Lahai-Roi"
+]
+},
+{
+"id": "boss-scar",
+"k": "weekly",
+"n": "Scar",
+"mats": [
+"unending-destruction"
+]
+},
+{
+"id": "boss-sentinel-ju",
+"k": "weekly",
+"n": "Sentinel Jué",
+"mats": [
+"sentinels-dagger"
+]
+},
+{
+"id": "boss-sentry-construct",
+"k": "boss",
+"n": "Sentry Construct",
+"mats": [
+"platinum-core"
+],
+"loc": [
+"Averardo Vault · Ragunna",
+"Stagnant Run · Lahai-Roi"
+]
+},
+{
+"id": "boss-sigillum",
+"k": "weekly",
+"n": "Sigillum",
+"mats": [
+"gold-in-memory"
+]
+},
+{
+"id": "boss-simulation-training",
+"k": "boss",
+"n": "Simulation Training",
+"mats": [
+"advanced-resonance-potion",
+"basic-resonance-potion",
+"medium-resonance-potion",
+"premium-energy-core",
+"premium-resonance-potion",
+"shell-credit"
+],
+"loc": [
+"Jinzhou"
+]
+},
+{
+"id": "boss-sparring-ground",
+"k": "boss",
+"n": "Sparring Ground",
+"mats": [
+"advanced-resonance-potion",
+"basic-resonance-potion",
+"medium-resonance-potion",
+"premium-energy-core",
+"premium-resonance-potion",
+"shell-credit"
+],
+"loc": [
+"Xuanfang Ministry of War · Xuanfang Hold · Mengzhou"
+]
+},
+{
+"id": "boss-suhsin-the-inevitable",
+"k": "weekly",
+"n": "Suhsin the Inevitable",
+"mats": [
+"remnant-of-the-wheel"
+]
+},
+{
+"id": "boss-tempest-mephis",
+"k": "boss",
+"n": "Tempest Mephis",
+"mats": [
+"hidden-thunder-tacet-core"
+],
+"loc": [
+"Central Plains · Jinzhou",
+"Penitent's End · Ragunna",
+"Figurehead's Shrine · Penitent's End · Ragunna"
+]
+},
+{
+"id": "boss-the-false-sovereign",
+"k": "boss",
+"n": "The False Sovereign",
+"mats": [
+"blighted-crown-of-puppet-king"
+],
+"loc": [
+"Earthrend Wedge · Sanguis Plateaus · Septimont"
+]
+},
+{
+"id": "boss-thousand-puppet-pavilion",
+"k": "weekly",
+"n": "Thousand-Puppet Pavilion",
+"mats": [
+"skyward-glazed-heart"
+]
+},
+{
+"id": "boss-threnodian-leviathan",
+"k": "weekly",
+"n": "Threnodian: Leviathan",
+"mats": [
+"curse-of-the-abyss"
+]
+},
+{
+"id": "boss-thundering-mephis",
+"k": "boss",
+"n": "Thundering Mephis",
+"mats": [
+"thundering-tacet-core"
+],
+"loc": [
+"Withering Frontline · Desorock Highland · Jinzhou",
+"Penitent's End · Ragunna",
+"Figurehead's Shrine · Penitent's End · Ragunna"
+]
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots",
+"mats": [
+"afterlife",
+"arithmetic-shell",
+"bamboo-iris",
+"belle-poppy",
+"blade-blossom",
+"bloodleaf-viburnum",
+"bloom-of-hearkening",
+"cloudperch-seed",
+"coriolus",
+"dream-of-stars",
+"edelschnee",
+"firecracker-jewelweed",
+"flowborne-dream",
+"forget-me-not",
+"gemini-spore",
+"golden-fleece",
+"iris",
+"lanternberry",
+"loongs-pearl",
+"luminous-calendula",
+"miasmic-branch",
+"moss-amber",
+"nova",
+"past-reveries",
+"pavo-plum",
+"pecok-flower",
+"redbell",
+"reverie-lily",
+"rimewisp",
+"seaside-cendrelis",
+"sliverglow-bloom",
+"stone-rose",
+"summer-flower",
+"sword-acorus",
+"terraspawn-fungus",
+"violet-coral",
+"wintry-bell"
+]
+},
+{
+"id": "enemy-autopuppets",
+"k": "enemy",
+"n": "Autopuppets",
+"mats": [
+"ff-autopuppet-kernel",
+"hf-autopuppet-kernel",
+"lf-autopuppet-kernel",
+"mf-autopuppet-kernel"
+]
+},
+{
+"id": "enemy-clamorling-tds-in-lahai-roi",
+"k": "enemy",
+"n": "Clamorling TDs in Lahai-Roi",
+"mats": [
+"ff-mech-core",
+"hf-mech-core",
+"lf-mech-core",
+"mf-mech-core"
+]
+},
+{
+"id": "enemy-clamorlings-or-tranquilites",
+"k": "enemy",
+"n": "Clamorlings or Tranquilites",
+"mats": [
+"ff-polygon-core",
+"hf-polygon-core",
+"lf-polygon-core",
+"mf-polygon-core"
+]
+},
+{
+"id": "enemy-exiles",
+"k": "enemy",
+"n": "Exiles",
+"mats": [
+"basic-ring",
+"crude-ring",
+"improved-ring",
+"tailored-ring"
+]
+},
+{
+"id": "enemy-exoswarm",
+"k": "enemy",
+"n": "Exoswarm",
+"mats": [
+"ff-exoswarm-core",
+"hf-exoswarm-core",
+"lf-exoswarm-core",
+"mf-exoswarm-core"
+]
+},
+{
+"id": "enemy-howlers",
+"k": "enemy",
+"n": "Howlers",
+"mats": [
+"ff-howler-core",
+"hf-howler-core",
+"lf-howler-core",
+"mf-howler-core"
+]
+},
+{
+"id": "enemy-roya-outcasts",
+"k": "enemy",
+"n": "Roya Outcasts",
+"mats": [
+"chipped-exoswarm-pendant",
+"fractured-exoswarm-pendant",
+"intact-exoswarm-pendant",
+"worn-exoswarm-pendant"
+]
+},
+{
+"id": "enemy-tacet-discords-influenced-by-the-dark-tide",
+"k": "enemy",
+"n": "Tacet Discords influenced by the Dark Tide",
+"mats": [
+"ff-tidal-residuum",
+"hf-tidal-residuum",
+"lf-tidal-residuum",
+"mf-tidal-residuum"
+]
+},
+{
+"id": "enemy-whisperins",
+"k": "enemy",
+"n": "Whisperins",
+"mats": [
+"ff-whisperin-core",
+"hf-whisperin-core",
+"lf-whisperin-core",
+"mf-whisperin-core"
+]
+},
+{
+"id": "forgery-abyss-of-confession",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Confession",
+"mats": [
+"extracted-phlogiston",
+"flawless-phlogiston",
+"impure-phlogiston",
+"refined-phlogiston"
+],
+"loc": [
+"Nimbus Sanctum · Ragunna"
+]
+},
+{
+"id": "forgery-abyss-of-initiation",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Initiation",
+"mats": [
+"adagio-helix",
+"andante-helix",
+"lento-helix",
+"presto-helix"
+],
+"loc": [
+"Whisperwind Haven · Ragunna"
+]
+},
+{
+"id": "forgery-abyss-of-sacrifice",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Sacrifice",
+"mats": [
+"cadence-blossom",
+"cadence-bud",
+"cadence-leaf",
+"cadence-seed"
+],
+"loc": [
+"Thorncrown Rises · Thessaleo Fells · Ragunna"
+]
+},
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm",
+"mats": [
+"aftertune-combustor",
+"broken-string",
+"broken-wing-polarizer",
+"ff-carved-crystal",
+"ff-waveworn-shard",
+"hf-carved-crystal",
+"hf-waveworn-shard",
+"incomplete-combustor",
+"lf-carved-crystal",
+"lf-waveworn-shard",
+"layered-wing-polarizer",
+"mf-carved-crystal",
+"mf-waveworn-shard",
+"melodic-string",
+"monowing-polarizer",
+"polywing-polarizer",
+"remnant-combustor",
+"reverb-combustor",
+"solidified-string",
+"spliced-string"
+],
+"loc": [
+"Southern Yuan Hills · Mengzhou"
+]
+},
+{
+"id": "forgery-corroded-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Corroded Remnants",
+"mats": [
+"ff-carved-crystal",
+"hf-carved-crystal",
+"lf-carved-crystal",
+"mf-carved-crystal"
+]
+},
+{
+"id": "forgery-eroded-ruins",
+"k": "forgery",
+"n": "Forgery Challenge: Eroded Ruins",
+"mats": [
+"waveworn-residue-210",
+"waveworn-residue-226",
+"waveworn-residue-235",
+"waveworn-residue-239"
+],
+"loc": [
+"Wuming Bay · Jinzhou"
+]
+},
+{
+"id": "forgery-flaming-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Flaming Remnants",
+"mats": [
+"heterized-metallic-drip",
+"inert-metallic-drip",
+"polarized-metallic-drip",
+"reactive-metallic-drip"
+],
+"loc": [
+"Sea of Flames · Port City of Guixu · Jinzhou"
+]
+},
+{
+"id": "forgery-forsaken-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Forsaken Remnants",
+"mats": [
+"broken-wing-polarizer",
+"layered-wing-polarizer",
+"monowing-polarizer",
+"polywing-polarizer"
+]
+},
+{
+"id": "forgery-garden-of-adoration",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Adoration",
+"mats": [
+"waveworn-residue-210",
+"waveworn-residue-226",
+"waveworn-residue-235",
+"waveworn-residue-239"
+],
+"loc": [
+"Fagaceae Peninsula · Ragunna"
+]
+},
+{
+"id": "forgery-garden-of-salvation",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Salvation",
+"mats": [
+"heterized-metallic-drip",
+"inert-metallic-drip",
+"polarized-metallic-drip",
+"reactive-metallic-drip"
+],
+"loc": [
+"Requiem Ravine · Hallowed Reach · Ragunna"
+]
+},
+{
+"id": "forgery-lesson-in-embers",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Embers",
+"mats": [
+"aftertune-combustor",
+"incomplete-combustor",
+"remnant-combustor",
+"reverb-combustor"
+],
+"loc": [
+"Stagnant Run · Lahai-Roi"
+]
+},
+{
+"id": "forgery-lesson-in-sunset",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Sunset",
+"mats": [
+"broken-string",
+"melodic-string",
+"solidified-string",
+"spliced-string"
+],
+"loc": [
+"Etching Plains · Lahai-Roi"
+]
+},
+{
+"id": "forgery-lesson-in-void",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Void",
+"mats": [
+"ff-waveworn-shard",
+"hf-waveworn-shard",
+"lf-waveworn-shard",
+"mf-waveworn-shard"
+],
+"loc": [
+"Bank of Life Floor 1 · Bank of Life · Tethys' Deep"
+]
+},
+{
+"id": "forgery-marigold-woods",
+"k": "forgery",
+"n": "Forgery Challenge: Marigold Woods",
+"mats": [
+"extracted-phlogiston",
+"flawless-phlogiston",
+"impure-phlogiston",
+"refined-phlogiston"
+],
+"loc": [
+"Central Plains · Jinzhou"
+]
+},
+{
+"id": "forgery-misty-forest",
+"k": "forgery",
+"n": "Forgery Challenge: Misty Forest",
+"mats": [
+"adagio-helix",
+"andante-helix",
+"lento-helix",
+"presto-helix"
+],
+"loc": [
+"Forbidden Forest · Dim Forest · Jinzhou"
+]
+},
+{
+"id": "forgery-moonlit-groves",
+"k": "forgery",
+"n": "Forgery Challenge: Moonlit Groves",
+"mats": [
+"cadence-blossom",
+"cadence-bud",
+"cadence-leaf",
+"cadence-seed"
+],
+"loc": [
+"Wuming Bay · Jinzhou"
+]
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection",
+"mats": [
+"afterlife",
+"arithmetic-shell",
+"bamboo-iris",
+"belle-poppy",
+"blade-blossom",
+"bloodleaf-viburnum",
+"bloom-of-hearkening",
+"cloudperch-seed",
+"coriolus",
+"dream-of-stars",
+"edelschnee",
+"firecracker-jewelweed",
+"flowborne-dream",
+"forget-me-not",
+"gemini-spore",
+"golden-fleece",
+"iris",
+"lanternberry",
+"luminous-calendula",
+"miasmic-branch",
+"moss-amber",
+"pecok-flower",
+"redbell",
+"reverie-lily",
+"rimewisp",
+"seaside-cendrelis",
+"sliverglow-bloom",
+"stone-rose",
+"summer-flower",
+"sword-acorus",
+"terraspawn-fungus",
+"violet-coral",
+"wintry-bell"
+]
+},
+{
+"id": "region-ai-variety-store-in-somnoire-night-city",
+"k": "region",
+"n": "AI Variety Store in Somnoire: Night City",
+"mats": [
+"past-reveries"
+]
+},
+{
+"id": "region-bell-borne-ravine",
+"k": "region",
+"n": "Bell-Borne Ravine",
+"mats": [
+"wintry-bell"
+]
+},
+{
+"id": "region-black-shores",
+"k": "region",
+"n": "Black Shores",
+"mats": [
+"nova"
+]
+},
+{
+"id": "region-camp-overwatch",
+"k": "region",
+"n": "Camp Overwatch",
+"mats": [
+"terraspawn-fungus"
+]
+},
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3",
+"mats": [
+"advanced-resonance-potion",
+"basic-resonance-potion",
+"medium-resonance-potion",
+"premium-energy-core",
+"premium-resonance-potion",
+"premium-sealed-tube",
+"premium-tuner",
+"shell-credit"
+]
+},
+{
+"id": "region-forbidden-forest",
+"k": "region",
+"n": "Forbidden Forest",
+"mats": [
+"coriolus"
+]
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge",
+"mats": [
+"basic-ring",
+"crude-ring",
+"fractured-exoswarm-pendant",
+"lf-autopuppet-kernel",
+"lf-exoswarm-core",
+"lf-howler-core",
+"lf-mech-core",
+"lf-polygon-core",
+"lf-tidal-residuum",
+"lf-whisperin-core",
+"mf-autopuppet-kernel",
+"mf-exoswarm-core",
+"mf-howler-core",
+"mf-mech-core",
+"mf-polygon-core",
+"mf-tidal-residuum",
+"mf-whisperin-core",
+"worn-exoswarm-pendant"
+]
+},
+{
+"id": "region-giant-banyan",
+"k": "region",
+"n": "Giant Banyan",
+"mats": [
+"coriolus"
+]
+},
+{
+"id": "region-heron-wetland",
+"k": "region",
+"n": "Heron Wetland",
+"mats": [
+"iris"
+]
+},
+{
+"id": "region-luminous-shore",
+"k": "region",
+"n": "Luminous Shore",
+"mats": [
+"pavo-plum"
+]
+},
+{
+"id": "region-mianloong-chamber",
+"k": "region",
+"n": "Mianloong Chamber",
+"mats": [
+"loongs-pearl"
+]
+},
+{
+"id": "region-mt-firmament",
+"k": "region",
+"n": "Mt. Firmament",
+"mats": [
+"loongs-pearl",
+"pavo-plum"
+]
+},
+{
+"id": "region-norfall-barrens",
+"k": "region",
+"n": "Norfall Barrens",
+"mats": [
+"violet-coral"
+]
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests",
+"mats": [
+"advanced-resonance-potion",
+"basic-resonance-potion",
+"medium-resonance-potion",
+"mysterious-code",
+"premium-energy-core",
+"premium-resonance-potion",
+"shell-credit"
+]
+},
+{
+"id": "region-sea-of-flames",
+"k": "region",
+"n": "Sea of Flames",
+"mats": [
+"belle-poppy"
+]
+},
+{
+"id": "region-simulation-training-store",
+"k": "region",
+"n": "Simulation Training Store",
+"mats": [
+"premium-sealed-tube"
+]
+},
+{
+"id": "region-somnoire-night-city",
+"k": "region",
+"n": "Somnoire: Night City",
+"mats": [
+"past-reveries"
+],
+"loc": [
+"Square · Startorch Academy · Lahai-Roi"
+]
+},
+{
+"id": "region-taoyuan-vale",
+"k": "region",
+"n": "Taoyuan Vale",
+"mats": [
+"pecok-flower"
+]
+},
+{
+"id": "region-tigers-maw-mine",
+"k": "region",
+"n": "Tiger's Maw Mine",
+"mats": [
+"lanternberry"
+]
+},
+{
+"id": "region-withering-frontline",
+"k": "region",
+"n": "Withering Frontline",
+"mats": [
+"terraspawn-fungus"
+]
+},
+{
+"id": "region-wuming-bay",
+"k": "region",
+"n": "Wuming Bay",
+"mats": [
+"violet-coral"
+]
+},
+{
+"id": "shop-casket-delivery",
+"k": "shop",
+"n": "Casket Delivery",
+"mats": [
+"mysterious-code"
+]
+},
+{
+"id": "shop-huaxu-apothecary",
+"k": "shop",
+"n": "Huaxu Apothecary",
+"mats": [
+"blade-blossom",
+"bloom-of-hearkening",
+"cloudperch-seed",
+"flowborne-dream",
+"miasmic-branch",
+"reverie-lily"
+],
+"loc": [
+"Xuanfang Huaxu Academy · Xuanfang Hold · Mengzhou"
+]
+},
+{
+"id": "shop-ku-moneys-shop",
+"k": "shop",
+"n": "KU-Money's Shop",
+"mats": [
+"nova",
+"summer-flower"
+]
+},
+{
+"id": "shop-masked-reverie",
+"k": "shop",
+"n": "Masked Reverie",
+"mats": [
+"lf-polygon-core",
+"lf-tidal-residuum",
+"mf-polygon-core",
+"mf-tidal-residuum"
+],
+"loc": [
+"City Square · Ragunna City · Ragunna"
+]
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit",
+"mats": [
+"arithmetic-shell",
+"dream-of-stars",
+"edelschnee",
+"forget-me-not",
+"gemini-spore",
+"moss-amber",
+"redbell",
+"rimewisp"
+],
+"loc": [
+"Taoyuan Vale · Central Plains · Jinzhou"
+]
+},
+{
+"id": "shop-rosemarys-apothecary",
+"k": "shop",
+"n": "Rosemary's Apothecary",
+"mats": [
+"firecracker-jewelweed",
+"golden-fleece",
+"seaside-cendrelis",
+"sword-acorus"
+],
+"loc": [
+"City Square · Ragunna City · Ragunna"
+]
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy",
+"mats": [
+"belle-poppy",
+"coriolus",
+"iris",
+"lanternberry",
+"loongs-pearl",
+"pavo-plum",
+"pecok-flower",
+"terraspawn-fungus",
+"violet-coral",
+"wintry-bell"
+],
+"loc": [
+"Jinzhou"
+]
+},
+{
+"id": "shop-silver-helmet-store",
+"k": "shop",
+"n": "Silver Helmet Store",
+"mats": [
+"afterlife",
+"bamboo-iris",
+"bloodleaf-viburnum",
+"luminous-calendula",
+"sliverglow-bloom",
+"stone-rose"
+],
+"loc": [
+"Capitoline Hilltop · Capitoline Hill · Septimont"
+]
+},
+{
+"id": "shop-souvenir-store",
+"k": "shop",
+"n": "Souvenir Store",
+"mats": [
+"cadence-seed",
+"impure-phlogiston",
+"inert-metallic-drip",
+"lento-helix",
+"waveworn-residue-210"
+],
+"loc": [
+"Jinzhou",
+"Hongzhen · Mt. Firmament · Jinzhou"
+]
+},
+{
+"id": "shop-the-lost-beyond",
+"k": "shop",
+"n": "The Lost Beyond",
+"mats": [
+"afterlife"
+]
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop",
+"mats": [
+"basic-ring",
+"cadence-seed",
+"crude-ring",
+"impure-phlogiston",
+"inert-metallic-drip",
+"lf-howler-core",
+"lf-whisperin-core",
+"lento-helix",
+"mf-howler-core",
+"mf-whisperin-core",
+"waveworn-residue-210"
+]
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting",
+"mats": [
+"afterlife",
+"bamboo-iris",
+"belle-poppy",
+"bloodleaf-viburnum",
+"coriolus",
+"firecracker-jewelweed",
+"golden-fleece",
+"iris",
+"lanternberry",
+"loongs-pearl",
+"luminous-calendula",
+"nova",
+"pavo-plum",
+"pecok-flower",
+"seaside-cendrelis",
+"sliverglow-bloom",
+"stone-rose",
+"summer-flower",
+"sword-acorus",
+"terraspawn-fungus",
+"violet-coral",
+"wintry-bell"
+]
+},
+{
+"id": "synthesis-constructing",
+"k": "synthesis",
+"n": "Synthesis - Constructing",
+"mats": [
+"premium-tuner"
+]
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion",
+"mats": [
+"adagio-helix",
+"aftertune-combustor",
+"andante-helix",
+"basic-ring",
+"broken-string",
+"broken-wing-polarizer",
+"cadence-blossom",
+"cadence-bud",
+"cadence-leaf",
+"cadence-seed",
+"chipped-exoswarm-pendant",
+"crude-ring",
+"extracted-phlogiston",
+"ff-autopuppet-kernel",
+"ff-carved-crystal",
+"ff-exoswarm-core",
+"ff-howler-core",
+"ff-mech-core",
+"ff-polygon-core",
+"ff-tidal-residuum",
+"ff-waveworn-shard",
+"ff-whisperin-core",
+"flawless-phlogiston",
+"fractured-exoswarm-pendant",
+"hf-autopuppet-kernel",
+"hf-carved-crystal",
+"hf-exoswarm-core",
+"hf-howler-core",
+"hf-mech-core",
+"hf-polygon-core",
+"hf-tidal-residuum",
+"hf-waveworn-shard",
+"hf-whisperin-core",
+"heterized-metallic-drip",
+"improved-ring",
+"impure-phlogiston",
+"incomplete-combustor",
+"inert-metallic-drip",
+"intact-exoswarm-pendant",
+"lf-autopuppet-kernel",
+"lf-carved-crystal",
+"lf-exoswarm-core",
+"lf-howler-core",
+"lf-mech-core",
+"lf-polygon-core",
+"lf-tidal-residuum",
+"lf-waveworn-shard",
+"lf-whisperin-core",
+"layered-wing-polarizer",
+"lento-helix",
+"mf-autopuppet-kernel",
+"mf-carved-crystal",
+"mf-exoswarm-core",
+"mf-howler-core",
+"mf-mech-core",
+"mf-polygon-core",
+"mf-tidal-residuum",
+"mf-waveworn-shard",
+"mf-whisperin-core",
+"melodic-string",
+"monowing-polarizer",
+"polarized-metallic-drip",
+"polywing-polarizer",
+"presto-helix",
+"reactive-metallic-drip",
+"refined-phlogiston",
+"remnant-combustor",
+"reverb-combustor",
+"solidified-string",
+"spliced-string",
+"tailored-ring",
+"waveworn-residue-210",
+"waveworn-residue-226",
+"waveworn-residue-235",
+"waveworn-residue-239",
+"worn-exoswarm-pendant"
+]
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification",
+"mats": [
+"adagio-helix",
+"aftertune-combustor",
+"andante-helix",
+"basic-ring",
+"broken-string",
+"cadence-blossom",
+"cadence-bud",
+"cadence-leaf",
+"chipped-exoswarm-pendant",
+"extracted-phlogiston",
+"ff-autopuppet-kernel",
+"ff-carved-crystal",
+"ff-exoswarm-core",
+"ff-howler-core",
+"ff-mech-core",
+"ff-polygon-core",
+"ff-tidal-residuum",
+"ff-waveworn-shard",
+"ff-whisperin-core",
+"flawless-phlogiston",
+"hf-autopuppet-kernel",
+"hf-carved-crystal",
+"hf-exoswarm-core",
+"hf-howler-core",
+"hf-mech-core",
+"hf-polygon-core",
+"hf-tidal-residuum",
+"hf-waveworn-shard",
+"hf-whisperin-core",
+"heterized-metallic-drip",
+"improved-ring",
+"intact-exoswarm-pendant",
+"layered-wing-polarizer",
+"mf-autopuppet-kernel",
+"mf-carved-crystal",
+"mf-exoswarm-core",
+"mf-howler-core",
+"mf-mech-core",
+"mf-polygon-core",
+"mf-tidal-residuum",
+"mf-waveworn-shard",
+"mf-whisperin-core",
+"melodic-string",
+"monowing-polarizer",
+"polarized-metallic-drip",
+"polywing-polarizer",
+"presto-helix",
+"reactive-metallic-drip",
+"refined-phlogiston",
+"remnant-combustor",
+"reverb-combustor",
+"solidified-string",
+"tailored-ring",
+"waveworn-residue-226",
+"waveworn-residue-235",
+"waveworn-residue-239",
+"worn-exoswarm-pendant"
+]
+}
+]
+}

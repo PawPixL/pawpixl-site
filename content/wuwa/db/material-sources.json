@@ -1,0 +1,3347 @@
+{
+"v": 1,
+"game": "wuwa",
+"source": {
+"kind": "game-data",
+"name": "Arikatsu/WutheringWaves_Data",
+"branch": "3.8",
+"game": "3.8.0",
+"resource": "3.8.9",
+"changelist": "9436312",
+"region": "Global"
+},
+"note": "Names from the game table accesspath; no game descriptions.",
+"kind": "material-sources",
+"list": [
+{
+"id": "afterlife",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-silver-helmet-store",
+"k": "shop",
+"n": "Silver Helmet Store"
+},
+{
+"id": "shop-the-lost-beyond",
+"k": "shop",
+"n": "The Lost Beyond"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "abyssal-husk",
+"sources": [
+{
+"id": "boss-lady-of-the-sea",
+"k": "boss",
+"n": "Lady of the Sea"
+}
+]
+},
+{
+"id": "adagio-helix",
+"sources": [
+{
+"id": "forgery-abyss-of-initiation",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Initiation"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-misty-forest",
+"k": "forgery",
+"n": "Forgery Challenge: Misty Forest"
+}
+]
+},
+{
+"id": "advanced-resonance-potion",
+"sources": [
+{
+"id": "boss-sparring-ground",
+"k": "boss",
+"n": "Sparring Ground"
+},
+{
+"id": "boss-b-1-n-g-o",
+"k": "boss",
+"n": "B.1.N.G.O."
+},
+{
+"id": "boss-gladiators-portrait",
+"k": "boss",
+"n": "Gladiator's Portrait"
+},
+{
+"id": "boss-simulation-training",
+"k": "boss",
+"n": "Simulation Training"
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests"
+},
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+}
+]
+},
+{
+"id": "aftertune-combustor",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-embers",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Embers"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "andante-helix",
+"sources": [
+{
+"id": "forgery-abyss-of-initiation",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Initiation"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-misty-forest",
+"k": "forgery",
+"n": "Forgery Challenge: Misty Forest"
+}
+]
+},
+{
+"id": "arithmetic-shell",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "bamboo-iris",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-silver-helmet-store",
+"k": "shop",
+"n": "Silver Helmet Store"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "basic-resonance-potion",
+"sources": [
+{
+"id": "boss-sparring-ground",
+"k": "boss",
+"n": "Sparring Ground"
+},
+{
+"id": "boss-b-1-n-g-o",
+"k": "boss",
+"n": "B.1.N.G.O."
+},
+{
+"id": "boss-gladiators-portrait",
+"k": "boss",
+"n": "Gladiator's Portrait"
+},
+{
+"id": "boss-simulation-training",
+"k": "boss",
+"n": "Simulation Training"
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests"
+},
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+}
+]
+},
+{
+"id": "basic-ring",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exiles",
+"k": "enemy",
+"n": "Exiles"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "belle-poppy",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-sea-of-flames",
+"k": "region",
+"n": "Sea of Flames"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "blade-blossom",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-huaxu-apothecary",
+"k": "shop",
+"n": "Huaxu Apothecary"
+}
+]
+},
+{
+"id": "blazing-bone",
+"sources": [
+{
+"id": "boss-dragon-of-dirge",
+"k": "boss",
+"n": "Dragon of Dirge"
+}
+]
+},
+{
+"id": "blighted-crown-of-puppet-king",
+"sources": [
+{
+"id": "boss-the-false-sovereign",
+"k": "boss",
+"n": "The False Sovereign"
+}
+]
+},
+{
+"id": "bloodleaf-viburnum",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-silver-helmet-store",
+"k": "shop",
+"n": "Silver Helmet Store"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "bloom-of-hearkening",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-huaxu-apothecary",
+"k": "shop",
+"n": "Huaxu Apothecary"
+}
+]
+},
+{
+"id": "broken-string",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-sunset",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Sunset"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "broken-wing-polarizer",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-forsaken-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Forsaken Remnants"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "burning-judgment",
+"sources": [
+{
+"id": "boss-reactor-husk",
+"k": "boss",
+"n": "Reactor Husk"
+}
+]
+},
+{
+"id": "cadence-blossom",
+"sources": [
+{
+"id": "forgery-abyss-of-sacrifice",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Sacrifice"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-moonlit-groves",
+"k": "forgery",
+"n": "Forgery Challenge: Moonlit Groves"
+}
+]
+},
+{
+"id": "cadence-bud",
+"sources": [
+{
+"id": "forgery-abyss-of-sacrifice",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Sacrifice"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-moonlit-groves",
+"k": "forgery",
+"n": "Forgery Challenge: Moonlit Groves"
+}
+]
+},
+{
+"id": "cadence-leaf",
+"sources": [
+{
+"id": "forgery-abyss-of-sacrifice",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Sacrifice"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-moonlit-groves",
+"k": "forgery",
+"n": "Forgery Challenge: Moonlit Groves"
+}
+]
+},
+{
+"id": "cadence-seed",
+"sources": [
+{
+"id": "forgery-abyss-of-sacrifice",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Sacrifice"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-moonlit-groves",
+"k": "forgery",
+"n": "Forgery Challenge: Moonlit Groves"
+},
+{
+"id": "shop-souvenir-store",
+"k": "shop",
+"n": "Souvenir Store"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "chipped-exoswarm-pendant",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-roya-outcasts",
+"k": "enemy",
+"n": "Roya Outcasts"
+}
+]
+},
+{
+"id": "cleansing-conch",
+"sources": [
+{
+"id": "boss-lorelei",
+"k": "boss",
+"n": "Lorelei"
+}
+]
+},
+{
+"id": "cloudperch-seed",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-huaxu-apothecary",
+"k": "shop",
+"n": "Huaxu Apothecary"
+}
+]
+},
+{
+"id": "coriolus",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "region-giant-banyan",
+"k": "region",
+"n": "Giant Banyan"
+},
+{
+"id": "region-forbidden-forest",
+"k": "region",
+"n": "Forbidden Forest"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "crude-ring",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exiles",
+"k": "enemy",
+"n": "Exiles"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "curse-of-the-abyss",
+"sources": [
+{
+"id": "boss-threnodian-leviathan",
+"k": "boss",
+"n": "Threnodian: Leviathan"
+}
+]
+},
+{
+"id": "dream-of-stars",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "dreamless-feather",
+"sources": [
+{
+"id": "boss-dreamless",
+"k": "boss",
+"n": "Dreamless"
+}
+]
+},
+{
+"id": "edelschnee",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "elegy-tacet-core",
+"sources": [
+{
+"id": "boss-mourning-aix",
+"k": "boss",
+"n": "Mourning Aix"
+}
+]
+},
+{
+"id": "extracted-phlogiston",
+"sources": [
+{
+"id": "forgery-abyss-of-confession",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Confession"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-marigold-woods",
+"k": "forgery",
+"n": "Forgery Challenge: Marigold Woods"
+}
+]
+},
+{
+"id": "ff-autopuppet-kernel",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-autopuppets",
+"k": "enemy",
+"n": "Autopuppets"
+}
+]
+},
+{
+"id": "ff-carved-crystal",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-corroded-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Corroded Remnants"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "ff-exoswarm-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exoswarm",
+"k": "enemy",
+"n": "Exoswarm"
+}
+]
+},
+{
+"id": "ff-howler-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-howlers",
+"k": "enemy",
+"n": "Howlers"
+}
+]
+},
+{
+"id": "ff-mech-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorling-tds-in-lahai-roi",
+"k": "enemy",
+"n": "Clamorling TDs in Lahai-Roi"
+}
+]
+},
+{
+"id": "ff-polygon-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorlings-or-tranquilites",
+"k": "enemy",
+"n": "Clamorlings or Tranquilites"
+}
+]
+},
+{
+"id": "ff-tidal-residuum",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-tacet-discords-influenced-by-the-dark-tide",
+"k": "enemy",
+"n": "Tacet Discords influenced by the Dark Tide"
+}
+]
+},
+{
+"id": "ff-waveworn-shard",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-void",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Void"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "ff-whisperin-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-whisperins",
+"k": "enemy",
+"n": "Whisperins"
+}
+]
+},
+{
+"id": "firecracker-jewelweed",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "shop-rosemarys-apothecary",
+"k": "shop",
+"n": "Rosemary's Apothecary"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "flawless-phlogiston",
+"sources": [
+{
+"id": "forgery-abyss-of-confession",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Confession"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-marigold-woods",
+"k": "forgery",
+"n": "Forgery Challenge: Marigold Woods"
+}
+]
+},
+{
+"id": "flowborne-dream",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-huaxu-apothecary",
+"k": "shop",
+"n": "Huaxu Apothecary"
+}
+]
+},
+{
+"id": "forged-empyreans-sigh",
+"sources": [
+{
+"id": "boss-calamity-effigy",
+"k": "boss",
+"n": "Calamity Effigy"
+}
+]
+},
+{
+"id": "forget-me-not",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "fractured-exoswarm-pendant",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-roya-outcasts",
+"k": "enemy",
+"n": "Roya Outcasts"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+},
+{
+"id": "gemini-spore",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "gold-in-memory",
+"sources": [
+{
+"id": "boss-sigillum",
+"k": "boss",
+"n": "Sigillum"
+}
+]
+},
+{
+"id": "gold-dissolving-feather",
+"sources": [
+{
+"id": "boss-impermanence-heron",
+"k": "boss",
+"n": "Impermanence Heron"
+}
+]
+},
+{
+"id": "golden-fleece",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "shop-rosemarys-apothecary",
+"k": "shop",
+"n": "Rosemary's Apothecary"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "group-abomination-tacet-core",
+"sources": [
+{
+"id": "boss-mech-abomination",
+"k": "boss",
+"n": "Mech Abomination"
+}
+]
+},
+{
+"id": "hf-autopuppet-kernel",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-autopuppets",
+"k": "enemy",
+"n": "Autopuppets"
+}
+]
+},
+{
+"id": "hf-carved-crystal",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-corroded-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Corroded Remnants"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "hf-exoswarm-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exoswarm",
+"k": "enemy",
+"n": "Exoswarm"
+}
+]
+},
+{
+"id": "hf-howler-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-howlers",
+"k": "enemy",
+"n": "Howlers"
+}
+]
+},
+{
+"id": "hf-mech-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorling-tds-in-lahai-roi",
+"k": "enemy",
+"n": "Clamorling TDs in Lahai-Roi"
+}
+]
+},
+{
+"id": "hf-polygon-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorlings-or-tranquilites",
+"k": "enemy",
+"n": "Clamorlings or Tranquilites"
+}
+]
+},
+{
+"id": "hf-tidal-residuum",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-tacet-discords-influenced-by-the-dark-tide",
+"k": "enemy",
+"n": "Tacet Discords influenced by the Dark Tide"
+}
+]
+},
+{
+"id": "hf-waveworn-shard",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-void",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Void"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "hf-whisperin-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-whisperins",
+"k": "enemy",
+"n": "Whisperins"
+}
+]
+},
+{
+"id": "heterized-metallic-drip",
+"sources": [
+{
+"id": "forgery-garden-of-salvation",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Salvation"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-flaming-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Flaming Remnants"
+}
+]
+},
+{
+"id": "hidden-thunder-tacet-core",
+"sources": [
+{
+"id": "boss-tempest-mephis",
+"k": "boss",
+"n": "Tempest Mephis"
+}
+]
+},
+{
+"id": "improved-ring",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exiles",
+"k": "enemy",
+"n": "Exiles"
+}
+]
+},
+{
+"id": "impure-phlogiston",
+"sources": [
+{
+"id": "forgery-abyss-of-confession",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Confession"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-marigold-woods",
+"k": "forgery",
+"n": "Forgery Challenge: Marigold Woods"
+},
+{
+"id": "shop-souvenir-store",
+"k": "shop",
+"n": "Souvenir Store"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "incomplete-combustor",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-embers",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Embers"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "inert-metallic-drip",
+"sources": [
+{
+"id": "forgery-garden-of-salvation",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Salvation"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-flaming-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Flaming Remnants"
+},
+{
+"id": "shop-souvenir-store",
+"k": "shop",
+"n": "Souvenir Store"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "intact-exoswarm-pendant",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-roya-outcasts",
+"k": "enemy",
+"n": "Roya Outcasts"
+}
+]
+},
+{
+"id": "iris",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-heron-wetland",
+"k": "region",
+"n": "Heron Wetland"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "lf-autopuppet-kernel",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-autopuppets",
+"k": "enemy",
+"n": "Autopuppets"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+},
+{
+"id": "lf-carved-crystal",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-corroded-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Corroded Remnants"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "lf-exoswarm-core",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exoswarm",
+"k": "enemy",
+"n": "Exoswarm"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+},
+{
+"id": "lf-howler-core",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-howlers",
+"k": "enemy",
+"n": "Howlers"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "lf-mech-core",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorling-tds-in-lahai-roi",
+"k": "enemy",
+"n": "Clamorling TDs in Lahai-Roi"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+},
+{
+"id": "lf-polygon-core",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorlings-or-tranquilites",
+"k": "enemy",
+"n": "Clamorlings or Tranquilites"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-masked-reverie",
+"k": "shop",
+"n": "Masked Reverie"
+}
+]
+},
+{
+"id": "lf-tidal-residuum",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-tacet-discords-influenced-by-the-dark-tide",
+"k": "enemy",
+"n": "Tacet Discords influenced by the Dark Tide"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-masked-reverie",
+"k": "shop",
+"n": "Masked Reverie"
+}
+]
+},
+{
+"id": "lf-waveworn-shard",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-void",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Void"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "lf-whisperin-core",
+"sources": [
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-whisperins",
+"k": "enemy",
+"n": "Whisperins"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "lanternberry",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-tigers-maw-mine",
+"k": "region",
+"n": "Tiger's Maw Mine"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "layered-wing-polarizer",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-forsaken-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Forsaken Remnants"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "lento-helix",
+"sources": [
+{
+"id": "forgery-abyss-of-initiation",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Initiation"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-misty-forest",
+"k": "forgery",
+"n": "Forgery Challenge: Misty Forest"
+},
+{
+"id": "shop-souvenir-store",
+"k": "shop",
+"n": "Souvenir Store"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "loongs-pearl",
+"sources": [
+{
+"id": "region-mianloong-chamber",
+"k": "region",
+"n": "Mianloong Chamber"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-mt-firmament",
+"k": "region",
+"n": "Mt. Firmament"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "luminous-calendula",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-silver-helmet-store",
+"k": "shop",
+"n": "Silver Helmet Store"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "mf-autopuppet-kernel",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-autopuppets",
+"k": "enemy",
+"n": "Autopuppets"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+},
+{
+"id": "mf-carved-crystal",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-corroded-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Corroded Remnants"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "mf-exoswarm-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exoswarm",
+"k": "enemy",
+"n": "Exoswarm"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+},
+{
+"id": "mf-howler-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-howlers",
+"k": "enemy",
+"n": "Howlers"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "mf-mech-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorling-tds-in-lahai-roi",
+"k": "enemy",
+"n": "Clamorling TDs in Lahai-Roi"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+},
+{
+"id": "mf-polygon-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-clamorlings-or-tranquilites",
+"k": "enemy",
+"n": "Clamorlings or Tranquilites"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-masked-reverie",
+"k": "shop",
+"n": "Masked Reverie"
+}
+]
+},
+{
+"id": "mf-tidal-residuum",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-tacet-discords-influenced-by-the-dark-tide",
+"k": "enemy",
+"n": "Tacet Discords influenced by the Dark Tide"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-masked-reverie",
+"k": "shop",
+"n": "Masked Reverie"
+}
+]
+},
+{
+"id": "mf-waveworn-shard",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-void",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Void"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "mf-whisperin-core",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-whisperins",
+"k": "enemy",
+"n": "Whisperins"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "medium-resonance-potion",
+"sources": [
+{
+"id": "boss-sparring-ground",
+"k": "boss",
+"n": "Sparring Ground"
+},
+{
+"id": "boss-b-1-n-g-o",
+"k": "boss",
+"n": "B.1.N.G.O."
+},
+{
+"id": "boss-gladiators-portrait",
+"k": "boss",
+"n": "Gladiator's Portrait"
+},
+{
+"id": "boss-simulation-training",
+"k": "boss",
+"n": "Simulation Training"
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests"
+},
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+}
+]
+},
+{
+"id": "melodic-string",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-sunset",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Sunset"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "miasmic-branch",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-huaxu-apothecary",
+"k": "shop",
+"n": "Huaxu Apothecary"
+}
+]
+},
+{
+"id": "monowing-polarizer",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-forsaken-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Forsaken Remnants"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "monument-bell",
+"sources": [
+{
+"id": "boss-bell-borne-geochelone",
+"k": "boss",
+"n": "Bell-Borne Geochelone"
+}
+]
+},
+{
+"id": "moss-amber",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "mysterious-code",
+"sources": [
+{
+"id": "shop-casket-delivery",
+"k": "shop",
+"n": "Casket Delivery"
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests"
+}
+]
+},
+{
+"id": "nightmare-flashdrive",
+"sources": [
+{
+"id": "boss-nightmare-adam-smasher",
+"k": "boss",
+"n": "Nightmare: Adam Smasher"
+}
+]
+},
+{
+"id": "nova",
+"sources": [
+{
+"id": "region-black-shores",
+"k": "region",
+"n": "Black Shores"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "shop-ku-moneys-shop",
+"k": "shop",
+"n": "KU-Money's Shop"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "our-choice",
+"sources": [
+{
+"id": "boss-nameless-explorer",
+"k": "boss",
+"n": "Nameless Explorer"
+}
+]
+},
+{
+"id": "past-reveries",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-ai-variety-store-in-somnoire-night-city",
+"k": "region",
+"n": "AI Variety Store in Somnoire: Night City"
+},
+{
+"id": "region-somnoire-night-city",
+"k": "region",
+"n": "Somnoire: Night City"
+}
+]
+},
+{
+"id": "pavo-plum",
+"sources": [
+{
+"id": "region-luminous-shore",
+"k": "region",
+"n": "Luminous Shore"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-mt-firmament",
+"k": "region",
+"n": "Mt. Firmament"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "pecok-flower",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-taoyuan-vale",
+"k": "region",
+"n": "Taoyuan Vale"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "platinum-core",
+"sources": [
+{
+"id": "boss-sentry-construct",
+"k": "boss",
+"n": "Sentry Construct"
+}
+]
+},
+{
+"id": "polarized-metallic-drip",
+"sources": [
+{
+"id": "forgery-garden-of-salvation",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Salvation"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-flaming-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Flaming Remnants"
+}
+]
+},
+{
+"id": "polywing-polarizer",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-forsaken-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Forsaken Remnants"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "premium-energy-core",
+"sources": [
+{
+"id": "boss-sparring-ground",
+"k": "boss",
+"n": "Sparring Ground"
+},
+{
+"id": "boss-b-1-n-g-o",
+"k": "boss",
+"n": "B.1.N.G.O."
+},
+{
+"id": "boss-gladiators-portrait",
+"k": "boss",
+"n": "Gladiator's Portrait"
+},
+{
+"id": "boss-simulation-training",
+"k": "boss",
+"n": "Simulation Training"
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests"
+},
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+}
+]
+},
+{
+"id": "premium-resonance-potion",
+"sources": [
+{
+"id": "boss-sparring-ground",
+"k": "boss",
+"n": "Sparring Ground"
+},
+{
+"id": "boss-b-1-n-g-o",
+"k": "boss",
+"n": "B.1.N.G.O."
+},
+{
+"id": "boss-gladiators-portrait",
+"k": "boss",
+"n": "Gladiator's Portrait"
+},
+{
+"id": "boss-simulation-training",
+"k": "boss",
+"n": "Simulation Training"
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests"
+},
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+}
+]
+},
+{
+"id": "premium-sealed-tube",
+"sources": [
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+},
+{
+"id": "region-simulation-training-store",
+"k": "region",
+"n": "Simulation Training Store"
+}
+]
+},
+{
+"id": "premium-tuner",
+"sources": [
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+},
+{
+"id": "synthesis-constructing",
+"k": "synthesis",
+"n": "Synthesis - Constructing"
+}
+]
+},
+{
+"id": "presto-helix",
+"sources": [
+{
+"id": "forgery-abyss-of-initiation",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Initiation"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-misty-forest",
+"k": "forgery",
+"n": "Forgery Challenge: Misty Forest"
+}
+]
+},
+{
+"id": "rage-tacet-core",
+"sources": [
+{
+"id": "boss-inferno-rider",
+"k": "boss",
+"n": "Inferno Rider"
+}
+]
+},
+{
+"id": "reactive-metallic-drip",
+"sources": [
+{
+"id": "forgery-garden-of-salvation",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Salvation"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-flaming-remnants",
+"k": "forgery",
+"n": "Forgery Challenge: Flaming Remnants"
+}
+]
+},
+{
+"id": "redbell",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "refined-phlogiston",
+"sources": [
+{
+"id": "forgery-abyss-of-confession",
+"k": "forgery",
+"n": "Forgery Challenge: Abyss of Confession"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-marigold-woods",
+"k": "forgery",
+"n": "Forgery Challenge: Marigold Woods"
+}
+]
+},
+{
+"id": "remnant-combustor",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-embers",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Embers"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "remnant-of-the-wheel",
+"sources": [
+{
+"id": "boss-suhsin-the-inevitable",
+"k": "boss",
+"n": "Suhsin the Inevitable"
+}
+]
+},
+{
+"id": "reverb-combustor",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-embers",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Embers"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "reverie-lily",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-huaxu-apothecary",
+"k": "shop",
+"n": "Huaxu Apothecary"
+}
+]
+},
+{
+"id": "rimewisp",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-resonator-nursing-unit",
+"k": "shop",
+"n": "Resonator Nursing Unit"
+}
+]
+},
+{
+"id": "roaring-rock-fist",
+"sources": [
+{
+"id": "boss-feilian-beringal",
+"k": "boss",
+"n": "Feilian Beringal"
+}
+]
+},
+{
+"id": "seaside-cendrelis",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "shop-rosemarys-apothecary",
+"k": "shop",
+"n": "Rosemary's Apothecary"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "sentinels-dagger",
+"sources": [
+{
+"id": "boss-sentinel-ju",
+"k": "boss",
+"n": "Sentinel Jué"
+}
+]
+},
+{
+"id": "shell-credit",
+"sources": [
+{
+"id": "boss-sparring-ground",
+"k": "boss",
+"n": "Sparring Ground"
+},
+{
+"id": "boss-b-1-n-g-o",
+"k": "boss",
+"n": "B.1.N.G.O."
+},
+{
+"id": "boss-gladiators-portrait",
+"k": "boss",
+"n": "Gladiator's Portrait"
+},
+{
+"id": "boss-simulation-training",
+"k": "boss",
+"n": "Simulation Training"
+},
+{
+"id": "region-quests",
+"k": "region",
+"n": "Quests"
+},
+{
+"id": "region-exploring-solaris-3",
+"k": "region",
+"n": "Exploring Solaris-3"
+}
+]
+},
+{
+"id": "skyward-glazed-heart",
+"sources": [
+{
+"id": "boss-thousand-puppet-pavilion",
+"k": "boss",
+"n": "Thousand-Puppet Pavilion"
+}
+]
+},
+{
+"id": "sliverglow-bloom",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-silver-helmet-store",
+"k": "shop",
+"n": "Silver Helmet Store"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "solidaritys-loneflame",
+"sources": [
+{
+"id": "boss-myriad-snare-rustfire-chassis",
+"k": "boss",
+"n": "Myriad Snare: Rustfire Chassis"
+}
+]
+},
+{
+"id": "solidified-string",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-sunset",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Sunset"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "sound-keeping-tacet-core",
+"sources": [
+{
+"id": "boss-lampylumen-myriad",
+"k": "boss",
+"n": "Lampylumen Myriad"
+}
+]
+},
+{
+"id": "spliced-string",
+"sources": [
+{
+"id": "forgery-cloudfall-chasm",
+"k": "forgery",
+"n": "Forgery Challenge: Cloudfall Chasm"
+},
+{
+"id": "forgery-lesson-in-sunset",
+"k": "forgery",
+"n": "Forgery Challenge: Lesson in Sunset"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+}
+]
+},
+{
+"id": "stone-rose",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-silver-helmet-store",
+"k": "shop",
+"n": "Silver Helmet Store"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "strife-tacet-core",
+"sources": [
+{
+"id": "boss-crownless",
+"k": "boss",
+"n": "Crownless"
+}
+]
+},
+{
+"id": "summer-flower",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "shop-ku-moneys-shop",
+"k": "shop",
+"n": "KU-Money's Shop"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "suncoveters-reach",
+"sources": [
+{
+"id": "boss-hyvatia",
+"k": "boss",
+"n": "Hyvatia"
+}
+]
+},
+{
+"id": "sword-acorus",
+"sources": [
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "shop-rosemarys-apothecary",
+"k": "shop",
+"n": "Rosemary's Apothecary"
+},
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "tailored-ring",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-exiles",
+"k": "enemy",
+"n": "Exiles"
+}
+]
+},
+{
+"id": "terraspawn-fungus",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-withering-frontline",
+"k": "region",
+"n": "Withering Frontline"
+},
+{
+"id": "region-camp-overwatch",
+"k": "region",
+"n": "Camp Overwatch"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "the-netherworlds-stare",
+"sources": [
+{
+"id": "boss-hecate",
+"k": "boss",
+"n": "Hecate"
+}
+]
+},
+{
+"id": "thundering-tacet-core",
+"sources": [
+{
+"id": "boss-thundering-mephis",
+"k": "boss",
+"n": "Thundering Mephis"
+}
+]
+},
+{
+"id": "topological-confinement",
+"sources": [
+{
+"id": "boss-fallacy-of-no-return",
+"k": "boss",
+"n": "Fallacy of No Return"
+}
+]
+},
+{
+"id": "truth-in-lies",
+"sources": [
+{
+"id": "boss-fenrico-deliverance-in-the-deep",
+"k": "boss",
+"n": "Fenrico: Deliverance in the Deep"
+}
+]
+},
+{
+"id": "unending-destruction",
+"sources": [
+{
+"id": "boss-scar",
+"k": "boss",
+"n": "Scar"
+}
+]
+},
+{
+"id": "unfading-glory",
+"sources": [
+{
+"id": "boss-lioness-of-glory",
+"k": "boss",
+"n": "Lioness of Glory"
+}
+]
+},
+{
+"id": "violet-coral",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-norfall-barrens",
+"k": "region",
+"n": "Norfall Barrens"
+},
+{
+"id": "region-wuming-bay",
+"k": "region",
+"n": "Wuming Bay"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "waveworn-residue-210",
+"sources": [
+{
+"id": "forgery-garden-of-adoration",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Adoration"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-eroded-ruins",
+"k": "forgery",
+"n": "Forgery Challenge: Eroded Ruins"
+},
+{
+"id": "shop-souvenir-store",
+"k": "shop",
+"n": "Souvenir Store"
+},
+{
+"id": "shop-weapon-shop",
+"k": "shop",
+"n": "Weapon Shop"
+}
+]
+},
+{
+"id": "waveworn-residue-226",
+"sources": [
+{
+"id": "forgery-garden-of-adoration",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Adoration"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-eroded-ruins",
+"k": "forgery",
+"n": "Forgery Challenge: Eroded Ruins"
+}
+]
+},
+{
+"id": "waveworn-residue-235",
+"sources": [
+{
+"id": "forgery-garden-of-adoration",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Adoration"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-eroded-ruins",
+"k": "forgery",
+"n": "Forgery Challenge: Eroded Ruins"
+}
+]
+},
+{
+"id": "waveworn-residue-239",
+"sources": [
+{
+"id": "forgery-garden-of-adoration",
+"k": "forgery",
+"n": "Forgery Challenge: Garden of Adoration"
+},
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "forgery-eroded-ruins",
+"k": "forgery",
+"n": "Forgery Challenge: Eroded Ruins"
+}
+]
+},
+{
+"id": "we-who-question",
+"sources": [
+{
+"id": "boss-denia",
+"k": "boss",
+"n": "Denia"
+}
+]
+},
+{
+"id": "when-irises-bloom",
+"sources": [
+{
+"id": "boss-fleurdelys",
+"k": "boss",
+"n": "Fleurdelys"
+}
+]
+},
+{
+"id": "wintry-bell",
+"sources": [
+{
+"id": "other-overworld-collection",
+"k": "other",
+"n": "Overworld Collection"
+},
+{
+"id": "collect-collection-spots",
+"k": "collect",
+"n": "Collection Spots"
+},
+{
+"id": "region-bell-borne-ravine",
+"k": "region",
+"n": "Bell-Borne Ravine"
+},
+{
+"id": "shop-shifang-pharmacy",
+"k": "shop",
+"n": "Shifang Pharmacy"
+},
+{
+"id": "synthesis-bioprinting",
+"k": "synthesis",
+"n": "Synthesis - Bioprinting"
+}
+]
+},
+{
+"id": "worn-exoswarm-pendant",
+"sources": [
+{
+"id": "synthesis-purification",
+"k": "synthesis",
+"n": "Synthesis - Purification"
+},
+{
+"id": "synthesis-conversion",
+"k": "synthesis",
+"n": "Synthesis - Conversion"
+},
+{
+"id": "enemy-roya-outcasts",
+"k": "enemy",
+"n": "Roya Outcasts"
+},
+{
+"id": "region-forgery-challenge",
+"k": "region",
+"n": "Forgery Challenge"
+}
+]
+}
+]
+}

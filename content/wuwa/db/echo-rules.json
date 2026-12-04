@@ -1,0 +1,123 @@
+{
+ "v": 1,
+ "game": "wuwa",
+ "kind": "echo-rules",
+ "source": {
+  "kind": "game-data",
+  "name": "Arikatsu/WutheringWaves_Data",
+  "branch": "3.8",
+  "game": "3.8.0",
+  "resource": "3.8.9",
+  "changelist": "9436312",
+  "region": "Global"
+ },
+ "mainStats": {
+  "cost1": [
+   "attack_percent",
+   "def_percent",
+   "hp_percent"
+  ],
+  "cost3": [
+   "aero_damage_bonus",
+   "attack_percent",
+   "def_percent",
+   "electro_damage_bonus",
+   "energy_regen",
+   "fusion_damage_bonus",
+   "glacio_damage_bonus",
+   "havoc_damage_bonus",
+   "hp_percent",
+   "spectro_damage_bonus"
+  ],
+  "cost4": [
+   "attack_percent",
+   "crit_damage",
+   "crit_rate",
+   "def_percent",
+   "healing_bonus",
+   "hp_percent"
+  ]
+ },
+ "upgrade": {
+  "weaponExpToMax": {
+   "1": 915680,
+   "2": 1144600,
+   "3": 1373520,
+   "4": 2289200,
+   "5": 2692400
+  },
+  "weaponExpItems": {
+   "basic-energy-core": 1000,
+   "medium-energy-core": 3000,
+   "advanced-energy-core": 8000,
+   "premium-energy-core": 20000
+  },
+  "echoExpToMax": {
+   "2": {
+    "level": 10,
+    "exp": 4125
+   },
+   "3": {
+    "level": 15,
+    "exp": 15840
+   },
+   "4": {
+    "level": 20,
+    "exp": 63280
+   },
+   "5": {
+    "level": 25,
+    "exp": 142600
+   }
+  },
+  "echoExpItems": {
+   "basic-sealed-tube": 500,
+   "medium-sealed-tube": 1000,
+   "advanced-sealed-tube": 2000,
+   "premium-sealed-tube": 5000
+  },
+  "weaponLevelCoinPer1000Exp": 400,
+  "echoLevelCoinPer1000Exp": 100,
+  "echoLevelCoinLegacyPer10000Exp": 4000,
+  "weaponExpToMaxByLevelId": {
+   "1": 915680,
+   "2": 1144600,
+   "3": 1373520,
+   "4": 2289200,
+   "5": 2692400
+  },
+  "echoTuneCoin": {
+   "2": 200,
+   "3": 500,
+   "4": 1000,
+   "5": 2000
+  },
+  "echoTuning": {
+   "2": {
+    "slots": 0,
+    "perSlot": 10,
+    "item": "basic-tuner"
+   },
+   "3": {
+    "slots": 3,
+    "perSlot": 10,
+    "item": "medium-tuner"
+   },
+   "4": {
+    "slots": 4,
+    "perSlot": 10,
+    "item": "advanced-tuner"
+   },
+   "5": {
+    "slots": 5,
+    "perSlot": 10,
+    "item": "premium-tuner"
+   }
+  }
+ },
+ "costs": [
+  1,
+  3,
+  4
+ ]
+}
