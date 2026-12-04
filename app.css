@@ -2806,7 +2806,8 @@ html[data-game="wuwa"]{--bg:#050e1a;--glass:rgba(7,22,38,.74);--line:rgba(150,23
 html[data-game="wuwa"] .chip{color:#04131c}
 html[data-game="wuwa"] .chip.ghost{color:var(--e2);background:rgba(5,16,28,.85)}
 html[data-game="wuwa"] .btn.go{color:#04131c}
-html[data-game="wuwa"] .logo{background:linear-gradient(90deg,var(--e0),var(--e1));color:#04131c}
+/* PAWPIXL badge: the same mint as the Genshin header (Genshin palette), only its colours are pinned here */
+html[data-game="wuwa"] .logo{--e0:#18c9a0;--e1:#8ff5d6;background:linear-gradient(90deg,var(--e0),var(--e1));color:#fff}
 /* ---- WuWa guide page (same layout rhythm as the Genshin build page: card left, details right) ---- */
 .ww-guide>.muted{display:inline-block;margin:6px 0 10px}
 .ww-stage{display:grid;place-items:center;background:#04101c}
@@ -3018,3 +3019,6 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 
 /* news loop spacing (see tickFit in app.js): hidden when motion is reduced, like the second copy */
 @media (prefers-reduced-motion:reduce){.banner .tsp{display:none!important}}
+
+/* WuWa: build dropdown above the guide viewer */
+.wwbsel{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}.wwbsel span{font:700 13px var(--body);color:var(--mut)}.wwbsel select.lang{max-width:100%;min-width:240px;height:42px}
