@@ -58,7 +58,8 @@ function damage(S, tot, levels, opt) {
   const dmOf = t => defMult(lv, eLv, (opt.defIgnore || 0) + (tot.defig_all || 0) + (tot['defig_' + t.t] || 0)), rmOf = t => resMult(res0 - (tot['resig_' + String(t.el).toLowerCase()] || 0)), ampOf = t => 1 + ((opt.amplify || 0) + (tot.amp_all || 0) + (tot['amp_' + t.t] || 0) + (tot['amp_' + String(t.el).toLowerCase()] || 0)) / 100;
   return (S || []).map(sk => { const L = sk.max > 1 ? skillLevel(levels, sk.kind) : 1;
     return { id: sk.id, n: sk.n, kind: sk.kind, level: L, rows: sk.rows.map(r => { let non = 0, heal = 0, isHeal = false, hits = 0, unclear = false; const types = new Set();
-      r.terms.forEach(t => { const stat = tot[t.stat] || 0, rate = (t.rate[L - 1] || 0) / 10000;
+      const lm = 1 + (((opt.lineMult || {})[sk.id + '|' + r.n]) || 0) / 100;
+      r.terms.forEach(t => { const stat = tot[t.stat] || 0, rate = (t.rate[L - 1] || 0) / 10000 * (t.heal ? 1 : lm);
         if (t.heal) { isHeal = true; heal += ((t.flat ? t.flat[L - 1] : 0) + stat * rate) * (1 + (tot.healing_bonus || 0) / 100) * t.x; return; }
         const bonus = 1 + ((tot[ELKEY[t.el]] || 0) + (tot[TYPEKEY[t.t]] || 0) + (tot.all_damage_bonus || 0) + (opt.allBonus || 0)) / 100; non += stat * rate * bonus * ampOf(t) * dmOf(t) * rmOf(t) * t.x; hits += t.x; types.add(t.t); if (t.t === 'unclear') unclear = true; });
       return isHeal ? { n: r.n, heal } : { n: r.n, non, crit: non * cd, avg: non * (1 + cr * (cd - 1)), hits, type: [...types].join('/'), unclear }; }) }; });
@@ -92,14 +93,32 @@ function weaponEffects(WP, id, rank, sw) {
     list.push(o); });
   return { add, list, known: true, partial: !!W.partial, none: !!W.none };
 }
+/* ---------- Inherent Skills and Resonance Chain ----------
+   KIT = lab-kit.json. chain = nodes unlocked (0-6), inh = Inherent Skills unlocked (0-2); sw = { 'k:c4:0': stacks }.
+   Only the parts the data could be read with certainty are in KIT; a node says so when part (or all) of it is not counted.
+   "lines" effects raise the DMG Multiplier of named skill lines; they come back in lineMult for damage(). */
+function kitEffects(KIT, id, chain, inh, sw) {
+  const add = {}, list = [], lineMult = {}, K = KIT && KIT.resonators && KIT.resonators[id]; if (!K) return { add, list, lineMult, known: false };
+  const N = []; for (let i = 1; i <= Math.min(2, inh || 0); i++) if (K.inherent[i]) N.push(['i' + i, 'Inherent Skill', K.inherent[i]]); for (let i = 1; i <= Math.min(6, chain || 0); i++) if (K.chain[i]) N.push(['c' + i, 'S' + i, K.chain[i]]);
+  N.forEach(([src, tag, nd]) => { const head = { src, tag, node: nd.n };
+    if (!nd.effects.length) { list.push(Object.assign({ note: nd.none ? 'none' : 'nostat' }, head)); return; }
+    nd.effects.forEach((e, j) => { const key = 'k:' + src + ':' + j, o = Object.assign({ key, label: e.label, mods: e.mods || null, lines: e.lines || null, pct: e.pct || 0, stacks: e.stacks, scope: e.scope }, head);
+      const put = n => { if (e.mods) Object.keys(e.mods).forEach(k => { add[k] = (add[k] || 0) + e.mods[k] * n; }); if (e.lines) e.lines.forEach(L => { const k = L[0] + '|' + L[1]; lineMult[k] = (lineMult[k] || 0) + e.pct * n; }); };
+      if (e.scope === 'other') { o.state = 'other'; o.fixed = true; }
+      else if (e.always) { put(1); o.state = 'on'; o.fixed = true; }
+      else { const n = Math.max(0, Math.min(e.stacks || 1, +((sw || {})[key]) || 0)); o.on = n; if (n) put(n); o.state = n ? 'on' : 'off'; }
+      list.push(o); });
+    if (nd.partial) list.push(Object.assign({ note: 'partial' }, head)); });
+  return { add, list, lineMult, known: true };
+}
 /* the sheet with the sets in: worked out twice, because two effects depend on the build's own Energy Regen */
-function sheetWithSets(D, SON, b, WP) {
+function sheetWithSets(D, SON, b, WP, KIT) {
   const merge = (a, c) => { const o = Object.assign({}, a || {}); Object.keys(c).forEach(k => { o[k] = (o[k] || 0) + c[k]; }); return o; };
-  const wf = b.weapon && b.weapon.id ? weaponEffects(WP, b.weapon.id, b.weapon.r, b.sw) : { add: {}, list: [], known: false }, ex0 = merge(b.extra, wf.add);
+  const wf = b.weapon && b.weapon.id ? weaponEffects(WP, b.weapon.id, b.weapon.r, b.sw) : { add: {}, list: [], known: false }, kf = kitEffects(KIT, b.id, b.chain, b.inh, b.sw), ex0 = merge(merge(b.extra, wf.add), kf.add);
   const first = sheet(D, Object.assign({}, b, { extra: merge(ex0, setEffects(SON, b.sets, b.sw, null).add) })); if (!first.ok) return first;
-  const fx = setEffects(SON, b.sets, b.sw, first.total), out = sheet(D, Object.assign({}, b, { extra: merge(ex0, fx.add) })); out.sets = fx.list; out.weapon = wf; return out;
+  const fx = setEffects(SON, b.sets, b.sw, first.total), out = sheet(D, Object.assign({}, b, { extra: merge(ex0, fx.add) })); out.sets = fx.list; out.weapon = wf; out.kit = kf; return out;
 }
 /* how the game shows a stat: whole numbers and one-decimal percentages, rounded down */
 const show = (stat, v) => BASE3.includes(stat) ? String(Math.floor(v + 1e-6)) : (Math.floor(v * 10 + 1e-6) / 10).toFixed(1) + '%';
-return { CAPS, rankFor, baseAt, weaponAt, echoMain, echoFixed, treeBonus, sheet, setEffects, weaponEffects, sheetWithSets, show, enemyDef, defMult, resMult, skillLevel, damage, ELKEY, TYPEKEY };
+return { CAPS, rankFor, baseAt, weaponAt, echoMain, echoFixed, treeBonus, sheet, setEffects, weaponEffects, kitEffects, sheetWithSets, show, enemyDef, defMult, resMult, skillLevel, damage, ELKEY, TYPEKEY };
 });

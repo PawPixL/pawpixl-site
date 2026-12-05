@@ -503,7 +503,7 @@ function cardTabs(m){const T=[...m.querySelectorAll('[data-wwcard]')];if(!T.leng
  const dl=m.querySelector('#wwdl');if(dl){const old=dl.onclick;dl.onclick=e=>{if(!img.hidden&&img.src){const a=document.createElement('a');a.href=img.src;a.download='PawPixl-'+PAGE.D.guide.slug+'-'+(T.find(x=>x.getAttribute('aria-selected')==='true')||{}).dataset.wwcard+'.webp';document.body.appendChild(a);a.click();a.remove()}else if(old)old(e)}}}
 
 /* My WuWa Roster / My Teams: loaded only on those pages (wuwa-roster-core.js rules + wuwa-roster.js UI). */
-const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc5635';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc5641';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 let ROS=null;
 /* WuWa Build Lab launch switch. false: not linked anywhere, and its address is 'not here' unless this browser opened /wuwa/buildlab?preview=1 (the owner's private look). Set to true to launch. */
 const WUWA_LAB_LIVE=false;
