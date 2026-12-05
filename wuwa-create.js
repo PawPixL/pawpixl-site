@@ -365,7 +365,7 @@ async function render(cv) {
 }
 
 /* ---------- the page ---------- */
-const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a><a href="/wuwa/create" data-link aria-current="page">Graphics</a><a href="/wuwa/planner" data-link>Planner</a></nav>';
+const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a><a href="/wuwa/create" data-link aria-current="page">Graphics</a><a href="/wuwa/planner" data-link>Planner</a>' + (window.PPWuwaLabOn && window.PPWuwaLabOn() ? '<a href="/wuwa/buildlab" data-link>Build Lab</a>' : '') + '</nav>';
 async function page(ctx) {
   C = ctx; LANG = (C.lang && C.lang()) || 'en'; if (!CTI[LANG]) LANG = 'en';
   const [R, W, E, S, rules, A, names] = await Promise.all([C.db('resonators'), C.db('weapons'), C.db('echoes'), C.db('sonata'), C.get('db/echo-rules.json').catch(() => ({})), C.art(), LANG !== 'en' && LANG !== 'ar' ? C.get('db/names.' + LANG + '.json').catch(() => null) : null]);

@@ -3084,3 +3084,27 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
  .hm2 .hm2-hero>.avatar{margin-top:10px}
  .hm2 .hm2-hero>.hid{align-self:start}
 }
+/* WuWa Build Lab (Beta): the Farming Planner's look, plus a stats strip and the skill damage rows */
+.ww-lab .wl-beta{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;font:800 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;background:color-mix(in srgb,var(--e1) 22%,transparent);color:var(--e1);border:1px solid var(--e1)}
+.ww-lab .cform input[type=number]{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:#141a2b;color:#fff;padding:0 10px;font:600 14px var(--body)}
+.ww-lab .cform.wl-n{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.ww-lab .cform.wl-5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.ww-lab .wl-echo{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr));gap:10px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}.ww-lab .wl-echo:first-of-type{border-top:0}
+.ww-lab .wl-echo>b{align-self:center;font-size:13px;opacity:.85}.ww-lab .wl-echo label{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:600;font-size:12px}.ww-lab .wl-echo select{width:100%}
+.ww-lab .wl-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ww-lab .wl-stat{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:2px}
+.ww-lab .wl-stat span{font:700 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.7}.ww-lab .wl-stat b{font-size:22px}.ww-lab .wl-stat small{font-size:11.5px;opacity:.6}
+.ww-lab .wl-skill{margin-top:16px}.ww-lab .wl-skill h3{margin:0 0 6px;font:800 16px/1.3 var(--body);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ww-lab .wl-skill h3 small{font:600 12px var(--body);opacity:.65}
+.ww-lab .wl-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 92px;gap:8px;padding:7px 10px;border-radius:8px;font-size:13.5px;align-items:center}.ww-lab .wl-row:nth-child(even){background:rgba(255,255,255,.035)}
+.ww-lab .wl-row>span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.ww-lab .wl-hd{font:700 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.ww-lab .wl-row i{font-style:normal;font-size:11.5px;opacity:.6}.ww-lab .wl-row em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:999px;border:1px solid var(--line);opacity:.75;margin-left:4px}
+.ww-lab .wl-row .wl-span{grid-column:2/-1;color:#7fe0a8;font-weight:700}
+.ww-lab .wl-notes ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6}.ww-lab .wl-notes li{margin:2px 0}
+@media(max-width:560px){.ww-lab .wl-echo{grid-template-columns:1fr 1fr 1fr}.ww-lab .wl-echo>b{grid-column:1/-1}.ww-lab .wl-row{grid-template-columns:minmax(0,1fr) 64px 64px 68px;font-size:12.5px;padding:7px 6px}}
+.ww-lab .wl-set{grid-template-columns:70px minmax(0,2fr) minmax(0,1fr)}
+.ww-lab .wl-seth{margin:14px 0 4px;font:800 13px/1.3 var(--body);color:var(--e2)}
+.ww-lab .wl-fx{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-top:6px;font-size:13.5px}
+.ww-lab .wl-fx>span:first-child{min-width:0}.ww-lab .wl-fx small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}.ww-lab .wl-fx i{font-style:normal;font-size:11px;opacity:.65;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:4px}
+.ww-lab .wl-fx select{width:auto;min-width:110px}.ww-lab .wl-fxo{opacity:.6}.ww-lab .wl-fxn{border-style:dashed;font-size:12.5px}
+.ww-lab .wl-tag{flex:none;font:700 11px/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line);opacity:.8;white-space:nowrap}.ww-lab .wl-tag.on{border-color:var(--e1);color:var(--e1);opacity:1}
+.ww-lab .wl-sw{display:inline-flex;gap:8px;align-items:center;flex:none;cursor:pointer;font-weight:700;margin:0}.ww-lab .wl-sw input{width:20px;height:20px;accent-color:var(--e1)}
+@media(max-width:560px){.ww-lab .wl-set{grid-template-columns:1fr 1fr}.ww-lab .wl-fx{flex-wrap:wrap}}

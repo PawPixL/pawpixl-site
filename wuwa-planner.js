@@ -54,7 +54,7 @@ const clean = n => String(n || '').replace(/^"|"$/g, '');
 function roster() { try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); return (j && j.resonators) || {}; } catch (e) { return {}; } }
 function load() { let s = {}; try { s = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {} return { sel: s.sel && typeof s.sel === 'object' ? s.sel : {}, have: s.have && typeof s.have === 'object' ? s.have : {} }; }
 function save() { try { localStorage.setItem(PKEY, JSON.stringify(ST)); } catch (e) {} }
-const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a><a href="/wuwa/create" data-link>Graphics</a><a href="/wuwa/planner" data-link aria-current="page">Planner</a></nav>';
+const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a><a href="/wuwa/create" data-link>Graphics</a><a href="/wuwa/planner" data-link aria-current="page">Planner</a>' + (window.PPWuwaLabOn && window.PPWuwaLabOn() ? '<a href="/wuwa/buildlab" data-link>Build Lab</a>' : '') + '</nav>';
 const head = id => { const u = C.headSrc(id, D.A); return u ? '<img src="' + esc(u) + '" alt="" loading="lazy">' : '<span class="wp-ph">' + esc((D.RX[id] || { n: '?' }).n[0]) + '</span>'; };
 const mpic = id => D.A['mats/' + id] ? '<img src="' + esc(C.B + 'art/mats/' + id + '.webp') + '" alt="" loading="lazy">' : '<span class="wp-ph">' + esc(clean((D.MX[id] || { n: '?' }).n)[0]) + '</span>';
 const goalOf = id => Object.assign({ level: 90, forte: 10, nodes: true, weapon: '', echoes: false }, ST.sel[id] || {});
