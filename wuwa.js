@@ -130,6 +130,8 @@ async function home(){
   start:()=>{theme();nav('');H.meta('Wuthering Waves','Wuthering Waves Resonator build guides from PawPixl: weapons, Echoes, Sonata sets, teams and rotations.')},
   /* same Stream Schedule card and upcoming streams in the news bar as Genshin: Ian's schedule is the same for both games */
   load:()=>H.loadSched?H.loadSched():Promise.resolve(),
+  /* the Stream Schedule button can carry its own WuWa photo (Studio > Website > Button photos); it links to the same schedule */
+  schedBg:()=>ownBg('sched-btn')||null,
   bnr:()=>W.bannersOn!==false&&((W.banners||{}).phases||[]).length>0,
   find:()=>findHTML(G.length),
   q:()=>W.spotlight!==false&&R.length>0,
@@ -504,7 +506,7 @@ function cardTabs(m){const T=[...m.querySelectorAll('[data-wwcard]')];if(!T.leng
 const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc5616';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 let ROS=null;
 async function roster(k){try{if(!window.PPWuwaRoster)await lsrc('/wuwa-roster-core.js');if(k==='create'){if(!window.PPWuwaCreate)await lsrc('/wuwa-create.js')}else if(!window.PPWuwaRosterUI)await lsrc('/wuwa-roster.js')}catch(e){nav('roster');return'<section class="ww"><h1 class="disp">My Roster couldn’t load</h1><p class="muted">Check your connection and reload the page.</p></section>'}
- ROS=k;const ctx={theme,nav,meta:(t,d)=>H.meta(t,d),db,get,guides,art,headSrc,ELS,WEL,B};return k==='create'?PPWuwaCreate.page(ctx):k==='teams'?PPWuwaRosterUI.teams(ctx):PPWuwaRosterUI.page(ctx)}
+ ROS=k;const ctx={theme,nav,meta:(t,d)=>H.meta(t,d),db,get,guides,art,headSrc,ELS,WEL,B,lang:()=>(H.lang?H.lang():'en'),discord:H.wuwaDiscord||null,account:H.wuwaAccount||null};return k==='create'?PPWuwaCreate.page(ctx):k==='teams'?PPWuwaRosterUI.teams(ctx):PPWuwaRosterUI.page(ctx)}
 const _after=after;function after2(m,parts){_after(m,parts);try{wEgWire(m)}catch(e){}if(parts.length===1)try{homeAfter(m)}catch(e){}m.querySelectorAll('[data-wwback]').forEach(b=>b.onclick=()=>history.back());try{cardTabs(m)}catch(e){}if(ROS==='create'&&parts[1]===ROS&&window.PPWuwaCreate){try{PPWuwaCreate.after(m)}catch(e){console.error(e)}}else if(ROS&&parts[1]===ROS&&window.PPWuwaRosterUI){try{ROS==='teams'?PPWuwaRosterUI.afterTeams(m):PPWuwaRosterUI.after(m)}catch(e){console.error(e)}}ROS=null}
 const egBtn=()=>'<button type="button" class="navdd navegt" id="wwegt-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="wwegt">Endgame<span class="navcar" aria-hidden="true">▾</span></button>';
 window.PPWuwa={page,after:after2,elements:ELS,theme,egBtn};

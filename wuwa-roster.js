@@ -14,7 +14,63 @@ const WTS = ['Broadblade', 'Sword', 'Pistols', 'Gauntlets', 'Rectifier'];
 const OWNL = { own: 'Owned', not: 'Not owned', unk: 'Not marked' }, OWNI = { own: '✓', not: '✕', unk: '?' };
 function load() { try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); return j ? RC.clean(j, X) : RC.blank(); } catch (e) { return RC.blank(); } }
 let SAVET = 0;
-function save(msg) { DOC = RC.clean(DOC, X); DOC.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(DOC)); said(msg || 'Saved on this device ✓'); } catch (e) { said('Couldn’t save on this device (storage full or blocked).', true); } }
+function save(msg) { DOC = RC.clean(DOC, X); DOC.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(DOC)); said(msg || 'Saved on this device ✓'); } catch (e) { said('Couldn’t save on this device (storage full or blocked).', true); }
+  if (SYNC === 'on') { const m = mark(); setMark(m && m.u === UID ? m.at : '', true); clearTimeout(UPT); UPT = setTimeout(push, 1500); } }
+/* ---------- account sync: the roster is always saved on this device first; when the player is signed in it is also kept in
+   their PawPixl account (table wuwa_roster, their own row only). Nothing is ever replaced without the player choosing:
+   if the device and the account hold different rosters and it isn't clear which is newer, both are kept until they pick. ---------- */
+const SYNCK = 'pp.wuwa.roster.sync';
+let ACC = null, UID = null, SYNC = 'off', UPT = 0, REMOTE = null, REDRAW = null;
+const bare = d => { const o = RC.clean(d, X); delete o.updated; return JSON.stringify(o); };
+const isEmpty = d => !Object.keys(d.resonators).length && !d.weapons.length && !d.echoes.length && !d.teams.length && !d.builds.length;
+const mark = () => { try { return JSON.parse(localStorage.getItem(SYNCK) || 'null'); } catch (e) { return null; } };
+const setMark = (at, dirty) => { try { localStorage.setItem(SYNCK, JSON.stringify({ u: UID, at: at || '', dirty: !!dirty })); } catch (e) {} };
+const counts = d => { const o = Object.keys(d.resonators).filter(id => d.resonators[id].own === 'own').length; return o + ' Resonator' + (o === 1 ? '' : 's') + ' owned, ' + d.weapons.length + ' weapon' + (d.weapons.length === 1 ? '' : 's') + ', ' + d.echoes.length + ' Echo' + (d.echoes.length === 1 ? '' : 'es') + ', ' + d.teams.length + ' team' + (d.teams.length === 1 ? '' : 's'); };
+function note(k) {
+  const n = $('rosNote'); if (!n) return;
+  n.innerHTML = SYNC === 'on' ? 'Signed in: your WuWa roster is kept in your PawPixl account and on this device. It stays separate from your Genshin roster.'
+    : k === 'err' ? 'Couldn’t reach your account just now, so changes are saved on this device only. Use <b>Download my data</b> to keep a copy.'
+    : SYNC === 'conflict' ? 'Changes are saved on this device only until you choose below.'
+    : 'Your WuWa roster is kept on this device, separate from your Genshin roster. Free and optional: <a href="/account" data-link>sign in</a> to keep it in your PawPixl account on every device. Use <b>Download my data</b> to keep a copy.';
+  const e = document.querySelector('.ww-ros .ros-h .eyebrow, .ww-teams .ros-h .eyebrow'); if (e) e.textContent = SYNC === 'on' ? 'Saved in your account' : 'Saved on this device';
+}
+async function push() {
+  if (SYNC !== 'on' || !ACC) return;
+  try { const at = await ACC.save(RC.clean(DOC, X)); setMark(at, false); said('Saved to your account ✓'); }
+  catch (e) { said('Saved on this device. Couldn’t reach your account; it will try again on your next change.', true); }
+}
+function adopt(doc, at, msg) {
+  if (!isEmpty(DOC)) { try { localStorage.setItem(UNDO, JSON.stringify({ at: Date.now(), doc: DOC })); } catch (e) {} }
+  DOC = RC.clean(doc, X); try { localStorage.setItem(KEY, JSON.stringify(DOC)); } catch (e) {} SYNC = 'on'; setMark(at, false); REMOTE = null; const b = $('rosSync'); if (b) b.innerHTML = ''; note(); if (REDRAW) REDRAW(); said(msg || 'Loaded from your account ✓');
+}
+function conflictUI() {
+  const b = $('rosSync'); if (!b || !REMOTE) return; let when = ''; try { when = new Date(REMOTE.at).toLocaleString(); } catch (e) {}
+  b.innerHTML = '<div class="panel ros-imp" role="alert"><h3 style="margin:0 0 6px">Two different rosters</h3><p class="muted">This device and your account hold different WuWa rosters. Nothing has been changed. Choose which to keep.</p>'
+    + '<p style="margin:6px 0"><b>This device:</b> ' + esc(counts(DOC)) + '<br><b>Your account:</b> ' + esc(counts(REMOTE.doc)) + (when ? ' <small class="muted">(saved ' + esc(when) + ')</small>' : '') + '</p>'
+    + '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn go" data-wsync="merge">Combine them</button><button type="button" class="btn" data-wsync="local">Keep this device’s roster</button><button type="button" class="btn" data-wsync="remote">Use my account’s roster</button></div>'
+    + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Combine keeps everything on this device and adds whatever is only in your account. Whichever you pick, the other copy can be put back with Undo on this device.</p></div>';
+}
+async function resolve(how) {
+  if (SYNC !== 'conflict' || !REMOTE) return; const R = REMOTE;
+  if (how === 'remote') return adopt(R.doc, R.at, 'Now using your account’s roster ✓');
+  try { localStorage.setItem(UNDO, JSON.stringify({ at: Date.now(), doc: how === 'merge' ? DOC : R.doc })); } catch (e) {}
+  if (how === 'merge') DOC = RC.apply(DOC, R.doc, 'add', null, X);
+  SYNC = 'on'; REMOTE = null; $('rosSync').innerHTML = ''; DOC = RC.clean(DOC, X); try { localStorage.setItem(KEY, JSON.stringify(DOC)); } catch (e) {} note(); if (REDRAW) REDRAW(); await push();
+}
+async function syncStart(redraw) {
+  REDRAW = redraw; ACC = (C && C.account) || null; SYNC = 'off'; REMOTE = null; note(); if (!ACC) return;
+  try { UID = await ACC.user(); } catch (e) { UID = null; } if (!UID) return;
+  let row; try { row = await ACC.load(); } catch (e) { return note('err'); }
+  if (!$('rosNote')) return; const m = mark(), mine = !!m && m.u === UID;
+  if (!row) { SYNC = 'on'; note(); if (!isEmpty(DOC)) await push(); else setMark('', false); return; }
+  const rem = RC.clean(row.data, X);
+  if (bare(rem) === bare(DOC)) { SYNC = 'on'; setMark(row.updated_at, false); return note(); }
+  if (isEmpty(DOC) && !(mine && m.dirty)) return adopt(rem, row.updated_at);
+  if (mine && m.at === row.updated_at) { SYNC = 'on'; note(); return push(); }       /* the account has not changed since this device last saved to it */
+  if (mine && !m.dirty) return adopt(rem, row.updated_at);                              /* changed on another device, nothing unsaved here */
+  SYNC = 'conflict'; REMOTE = { doc: rem, at: row.updated_at }; note(); conflictUI();
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-wsync]'); if (b) resolve(b.dataset.wsync); });
 function said(t, bad) { const s = $('rosSaved'); if (!s) return; s.textContent = t; s.classList.toggle('bad', !!bad); clearTimeout(SAVET); SAVET = setTimeout(() => { if ($('rosSaved')) $('rosSaved').textContent = ''; }, 2600); }
 const art = (p, cls, alt) => D.A[p] ? '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + C.B + 'art/' + p + '.webp" alt="' + esc(alt || '') + '" loading="lazy" onerror="this.remove()">' : '';
 const head = id => C.headSrc(id, D.A) || (D.A['res/' + id + '-art'] ? C.B + 'art/res/' + id + '-art.webp' : '');
@@ -32,7 +88,7 @@ async function page(ctx) {
   const und = (() => { try { return !!localStorage.getItem(UNDO); } catch (e) { return false; } })();
   return tools('roster') + '<section class="ros ww-ros" id="ros" data-mode="edit"><div class="ros-h"><div><div class="eyebrow">Saved on this device</div><h1 class="disp" style="font-size:40px;margin:8px 0 4px">My Roster</h1><p class="muted" id="rosSum"></p></div>'
     + '<div class="ros-tools"><span class="ros-saved" id="rosSaved" role="status" aria-live="polite"></span><a class="btn" href="/wuwa/teams" data-link>My Teams</a><a class="btn" href="/wuwa/create" data-link>Create a graphic</a><button class="btn" type="button" data-wr="imp" title="A PawPixl WuWa roster file">Import</button><button class="btn" type="button" data-wr="help">Help me get my file</button><button class="btn" type="button" data-wr="export">Download my data</button>' + (und ? '<button class="btn" type="button" data-wr="undo" title="Put the roster back the way it was before the last import">Undo last import</button>' : '') + '<input type="file" id="wrFile" accept=".json,application/json" hidden></div></div>'
-    + '<div id="rosImp"></div><p class="ros-note">Your WuWa roster is kept on this device for now, separate from your Genshin roster. Keeping it in your PawPixl account comes in a later update. Use <b>Download my data</b> to keep a copy.</p>'
+    + '<div id="rosSync"></div><div id="rosImp"></div><p class="ros-note" id="rosNote"></p>'
     + '<div class="ros-steps" id="rosSteps"></div>'
     + '<div class="rv" role="tablist" aria-label="Your collection">' + [['res', 'Resonators', 'wrN1'], ['weap', 'Weapons', 'wrN2'], ['echo', 'Echoes', 'wrN3']].map(([k, t, n]) => '<button type="button" role="tab" data-wrv="' + k + '" id="wrv-' + k + '" aria-selected="' + (TAB === k) + '" tabindex="' + (TAB === k ? 0 : -1) + '">' + t + '<b id="' + n + '">0</b></button>').join('') + '</div>'
     + '<div id="wrPanel" role="tabpanel"></div></section><div id="rosEdHost"></div>';
@@ -247,7 +303,7 @@ function wireEd(ed) {
   const f = ed.querySelector('.cv-x'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
 }
 function after(m) {
-  if (!$('ros')) return; panel();
+  if (!$('ros')) return; panel(); syncStart(() => { panel(); });
   m.addEventListener('click', e => {
     const t = e.target.closest('[data-wrv],[data-wid],[data-wown],[data-wr],[data-wimp],[data-wimpx]'); if (!t) return;
     if (t.dataset.wrv) { TAB = t.dataset.wrv; panel(); return; }
@@ -264,7 +320,7 @@ async function teams(ctx) {
   await setup(ctx); C.theme(); C.nav('roster'); C.meta('My WuWa Teams', 'Your saved three-Resonator teams, with PawPixl’s reviewed teams to start from.');
   const rec = await recTeams();
   return tools('teams') + '<section class="ros ww-teams" id="wwTeams"><div class="ros-h"><div><div class="eyebrow">Saved on this device</div><h1 class="disp" style="font-size:40px;margin:8px 0 4px">My Teams</h1><p class="muted">Three different Resonators per team. This organises your teams; it doesn’t calculate damage.</p></div><div class="ros-tools"><span class="ros-saved" id="rosSaved" role="status" aria-live="polite"></span><a class="btn" href="/wuwa/roster" data-link>My Roster</a></div></div>'
-    + '<div id="wtForm"></div><div id="wtList"></div>' + (rec.length ? '<h2 class="ww-h2" style="margin-top:26px">From PawPixl guides</h2><p class="muted">Reviewed teams from the WuWa guides. Save one to start from it.</p><div class="ww-tgrid">' + rec.map(t => tcard(t, true)).join('') + '</div>' : '') + '</section>';
+    + '<div id="rosSync"></div><p class="ros-note" id="rosNote"></p><div id="wtForm"></div><div id="wtList"></div>' + (rec.length ? '<h2 class="ww-h2" style="margin-top:26px">From PawPixl guides</h2><p class="muted">Reviewed teams from the WuWa guides. Save one to start from it.</p><div class="ww-tgrid">' + rec.map(t => tcard(t, true)).join('') + '</div>' : '') + '</section>';
 }
 let REC = [];
 async function recTeams() {
@@ -292,7 +348,7 @@ function tdraw() {
     if (TED) DOC.teams = DOC.teams.map(x => x.uid === TED ? c : x); else DOC.teams.push(c); TED = null; save('Team saved ✓'); tdraw(); };
 }
 function afterTeams(m) {
-  if (!$('wtList')) return; tdraw();
+  if (!$('wtList')) return; tdraw(); syncStart(() => { tdraw(); });
   m.addEventListener('click', e => { const b = e.target.closest('[data-ted],[data-tfav],[data-tdup],[data-tdel],[data-trec],[data-tcancel]'); if (!b) return;
     if (b.dataset.tcancel) { TED = null; return tdraw(); }
     if (b.dataset.ted) { TED = b.dataset.ted; tdraw(); $('wtF').scrollIntoView({ block: 'nearest' }); return; }
