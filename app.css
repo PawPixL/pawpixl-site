@@ -3033,3 +3033,6 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .ww.ww-lib .ww-stat span{color:var(--mut);font-size:12.5px}
 .ww.ww-lib .ww-edl{margin:12px 0 2px}
 .ww.ww-lib .ww-edl:first-child{margin-top:0}
+.ww.ww-lib .ww-rk{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ww.ww-lib .ww-rk button{min-width:44px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:700 13px var(--body);cursor:pointer}
+.ww.ww-lib .ww-rk button[aria-pressed="true"]{background:#19c4b0;border-color:#19c4b0;color:#04131c}
