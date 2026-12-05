@@ -3108,3 +3108,7 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .ww-lab .wl-tag{flex:none;font:700 11px/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line);opacity:.8;white-space:nowrap}.ww-lab .wl-tag.on{border-color:var(--e1);color:var(--e1);opacity:1}
 .ww-lab .wl-sw{display:inline-flex;gap:8px;align-items:center;flex:none;cursor:pointer;font-weight:700;margin:0}.ww-lab .wl-sw input{width:20px;height:20px;accent-color:var(--e1)}
 @media(max-width:560px){.ww-lab .wl-set{grid-template-columns:1fr 1fr}.ww-lab .wl-fx{flex-wrap:wrap}}
+/* WuWa Build Lab in the Genshin Build Lab's shell: only the few things that shell does not already style */
+.ww-lab .lab-ed[hidden]{display:none}.ww-lab .lab-invb[disabled]{opacity:.45;cursor:not-allowed}
+.ww-lab .wl-d{font:700 11px/1 var(--body);font-style:normal;margin-left:4px;white-space:nowrap}.ww-lab .wl-d.up{color:#7fe0a8}.ww-lab .wl-d.dn{color:#ff9d9d}
+.ww-lab .lab-ed .cform{margin-top:10px}.ww-lab .lab-ed select{background-color:#141a2b}
