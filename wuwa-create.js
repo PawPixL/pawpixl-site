@@ -7,6 +7,8 @@
    No damage numbers and no calculated stats: the stat panel shows exactly what the player typed.
    Languages: the page and the picture follow the site language. Official names (Resonators, weapons, Echoes, Sonata,
    stats) come from the published names.<lang>.json files; Arabic keeps the English names. PawPixl's own labels are in CT.
+   Glow-up: save a Resonator as a "before" (kept on this device, pp.wuwa.snaps), improve them, and get a before-and-now picture.
+   It lists only saved facts that changed (levels, Chain, weapon, Echoes, Sonata, typed stats). No damage is claimed.
    Adjust artwork: zoom and drag each Resonator's art; saved per Resonator on this device.
    Send to Discord: the picture goes to the player's own private folder (the same one the Genshin creator uses), under a
    WuWa file name. It stays switched off (DISCORD_READY) until the PawPixl Discord bot can post WuWa cards. */
@@ -15,7 +17,8 @@
 const RC = window.PPWuwaRoster, KEY = 'pp.wuwa.roster', SKEY = 'pp.wuwa.create';
 const DISCORD_READY = false;
 const FMT = { v: [1080, 1920, 'Vertical', '1080 × 1920'], s: [1080, 1080, 'Square', '1080 × 1080'], l: [1920, 1080, 'Landscape', '1920 × 1080'] };
-const KINDS = [['build', 'Build card'], ['team', 'Team card'], ['roster', 'Roster showcase']];
+const KINDS = [['build', 'Build card'], ['team', 'Team card'], ['roster', 'Roster showcase'], ['glow', 'Glow-up']];
+const SNAPK = 'pp.wuwa.snaps';
 const TEAL = '#19d3b5', GOLD = '#f2c45a', INK = '#f3f5fb', MUT = 'rgba(232,236,248,.66)', DIM = 'rgba(232,236,248,.42)';
 const BODY = 'Poppins, "Noto Sans", "Noto Sans JP", "Noto Sans SC", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif', DISP = 'Anton, Poppins, "Noto Sans", system-ui, sans-serif';
 const EL2 = { Glacio: ['#3aa8ff', '#a9dcff'], Fusion: ['#ff6a3d', '#ffb08a'], Electro: ['#a066ff', '#d3b6ff'], Aero: ['#2fd3a8', '#9ff0d8'], Spectro: ['#e7c13c', '#fff0a8'], Havoc: ['#d0457f', '#f2a0c4'] };
@@ -97,6 +100,30 @@ const CT_ROWS = [
  ['Connect Discord first: type /link in Discord and follow its link. Then press Send to Discord again.', 'Connecte d’abord Discord : tape /link dans Discord et suis le lien. Puis appuie de nouveau sur Envoyer sur Discord.', 'Primero conecta Discord: escribe /link en Discord y sigue el enlace. Luego vuelve a pulsar Enviar a Discord.', '先にDiscordを連携してください：Discordで /link と入力し、リンクを開きます。その後もう一度送信してください。', '请先连接 Discord：在 Discord 输入 /link 并打开链接，然后再次发送。', 'اربط Discord أولاً: اكتب /link في Discord واتبع الرابط. ثم اضغط إرسال مجدداً.'],
  ['Sent to your PawPixl Discord folder.', 'Envoyé dans ton dossier Discord PawPixl.', 'Enviado a tu carpeta de Discord de PawPixl.', 'PawPixlのDiscordフォルダに送信しました。', '已发送到你的 PawPixl Discord 文件夹。', 'أُرسلت إلى مجلد Discord الخاص بك في PawPixl.'],
  ['Couldn’t send the card. Check your connection and try again.', 'Impossible d’envoyer la carte. Vérifie ta connexion et réessaie.', 'No se pudo enviar la tarjeta. Revisa tu conexión e inténtalo de nuevo.', 'カードを送信できませんでした。接続を確認してもう一度お試しください。', '无法发送卡片，请检查网络后重试。', 'تعذّر إرسال البطاقة. تحقق من اتصالك وحاول مجدداً.'],
+ /* glow-up */
+ ['Glow-up', 'Progression', 'Progreso', 'ビフォーアフター', '成长对比', 'التطوّر'],
+ ['My glow-up', 'Ma progression', 'Mi progreso', 'マイ成長記録', '我的成长', 'تطوّري'],
+ ['Before and now', 'Avant et maintenant', 'Antes y ahora', 'ビフォー＆ナウ', '之前与现在', 'قبل والآن'],
+ ['Before', 'Avant', 'Antes', '以前', '之前', 'قبل'], ['Now', 'Maintenant', 'Ahora', '現在', '现在', 'الآن'],
+ ['Since {d}', 'Depuis le {d}', 'Desde el {d}', '{d} から', '自 {d} 起', 'منذ {d}'],
+ ['Level', 'Niveau', 'Nivel', 'レベル', '等级', 'المستوى'],
+ ['Resonance Chain', 'Chaîne de résonance', 'Cadena de Resonancia', '共鳴チェーン', '共鸣链', 'سلسلة الرنين'],
+ ['Weapon level', 'Niveau de l’arme', 'Nivel del arma', '武器レベル', '武器等级', 'مستوى السلاح'],
+ ['Weapon rank', 'Rang de l’arme', 'Rango del arma', '武器ランク', '武器谐振', 'رتبة السلاح'],
+ ['Echoes saved', 'Échos enregistrés', 'Ecos guardados', '保存した音骸', '已保存声骸', 'الأصداء المحفوظة'],
+ ['Echo levels', 'Niveaux des Échos', 'Niveles de Ecos', '音骸レベル合計', '声骸等级合计', 'مستويات الأصداء'],
+ ['Echo cost', 'Coût des Échos', 'Coste de Ecos', '音骸コスト', '声骸COST', 'تكلفة الأصداء'],
+ ['None', 'Aucun', 'Ninguno', 'なし', '无', 'لا شيء'],
+ ['{n} more changes', '{n} autres changements', '{n} cambios más', 'ほか{n}件', '另有 {n} 项变化', '{n} تغييرات أخرى'],
+ ['Only what you saved in My Roster. No damage is claimed.', 'Uniquement ce que tu as enregistré. Aucun dégât n’est annoncé.', 'Solo lo que guardaste. No se afirma ningún daño.', '保存した内容のみ。ダメージは表示しません。', '仅显示你保存的内容，不涉及伤害数值。', 'فقط ما حفظته أنت. لا يُذكر أي ضرر.'],
+ ['Nothing has changed since the “before” was saved. Update {n} in My Roster and come back.', 'Rien n’a changé depuis l’enregistrement de l’« avant ». Mets à jour {n} dans Ma collection et reviens.', 'Nada ha cambiado desde que guardaste el «antes». Actualiza a {n} en Mi colección y vuelve.', '「ビフォー」保存後の変更はありません。マイキャラで{n}を更新してからもう一度どうぞ。', '保存“之前”后还没有变化。请在我的角色中更新{n}后再来。', 'لم يتغير شيء منذ حفظ «قبل». حدّث {n} في شخصياتي ثم عُد.'],
+ ['Save a “before” for this Resonator first, then come back after improving the build.', 'Enregistre d’abord un « avant » pour ce Résonateur, puis reviens après avoir amélioré le build.', 'Primero guarda un «antes» de este Resonador y vuelve después de mejorar el build.', '先にこの共鳴者の「ビフォー」を保存し、育成してからもう一度どうぞ。', '请先为该共鸣者保存“之前”，提升配装后再来。', 'احفظ «قبل» لهذه الشخصية أولاً، ثم عُد بعد تحسين التشكيلة.'],
+ ['Save today as “before”', 'Enregistrer aujourd’hui comme « avant »', 'Guardar hoy como «antes»', '今の状態を「ビフォー」に保存', '将当前状态保存为“之前”', 'احفظ اليوم كـ«قبل»'],
+ ['Replace the saved “before”?', 'Remplacer l’« avant » enregistré ?', '¿Reemplazar el «antes» guardado?', '保存済みの「ビフォー」を置き換えますか？', '替换已保存的“之前”？', 'استبدال «قبل» المحفوظ؟'],
+ ['Saved as “before” ✓', 'Enregistré comme « avant » ✓', 'Guardado como «antes» ✓', '「ビフォー」に保存しました ✓', '已保存为“之前” ✓', 'حُفظ كـ«قبل» ✓'],
+ ['“Before” saved on {d}.', '« Avant » enregistré le {d}.', '«Antes» guardado el {d}.', '「ビフォー」保存日：{d}', '“之前”保存于 {d}。', 'حُفظ «قبل» في {d}.'],
+ ['No “before” saved for this Resonator yet.', 'Aucun « avant » enregistré pour ce Résonateur.', 'Aún no hay un «antes» guardado para este Resonador.', 'この共鳴者の「ビフォー」は未保存です。', '尚未为该共鸣者保存“之前”。', 'لا يوجد «قبل» محفوظ لهذه الشخصية بعد.'],
+ ['Kept on this device. Improve the build in My Roster, then come back here.', 'Conservé sur cet appareil. Améliore le build dans Ma collection, puis reviens ici.', 'Se guarda en este dispositivo. Mejora el build en Mi colección y vuelve aquí.', 'この端末に保存されます。マイキャラで育成してから戻ってきてください。', '保存在此设备上。在我的角色中提升配装后再回来。', 'يُحفظ على هذا الجهاز. حسّن التشكيلة في شخصياتي ثم عُد إلى هنا.'],
  ['Sending…', 'Envoi…', 'Enviando…', '送信中…', '发送中…', 'جارٍ الإرسال…']
 ];
 const CTI = { fr: 1, es: 2, ja: 3, zh: 4, ar: 5 }, CT = {}; CT_ROWS.forEach(r => { CT[r[0]] = r; });
@@ -287,6 +314,38 @@ function drawRoster(c, W, H, IM, L) {
   if (pages > 1) { F(c, 600, 20, BODY); c.fillStyle = MUT; c.textAlign = 'right'; c.textBaseline = 'alphabetic'; c.fillText(t('Page {a} of {b}', { a: st.page + 1, b: pages }), W - M, H - M + 18); }
   return { scale: 1, fit: true, pages };
 }
+/* ---------- glow-up: a saved "before" against today ---------- */
+function snaps() { try { const j = JSON.parse(localStorage.getItem(SNAPK) || '{}'); return j && typeof j === 'object' && !Array.isArray(j) ? j : {}; } catch (e) { return {}; } }
+/* the plain facts of one build, with nothing that points into the roster (so a later edit cannot change the "before") */
+function factsOf(B) { const x = B.x, o = { lv: x.lv || null, chain: x.chain || 0, forte: Object.assign({}, x.forte || {}), weapon: B.w ? { id: B.w.id, lv: B.w.lv, rank: B.w.rank } : null, echoes: B.E.map(e => ({ id: e.id, cost: e.cost, lv: e.lv || 0 })), son: B.son.map(q => ({ set: q.set, n: q.pieces[q.pieces.length - 1] })), panel: Object.assign({}, x.panel || {}) }; return JSON.parse(JSON.stringify(o)); }
+function glowRows(a, b) { const R = [], row = (label, x, y) => { if (x !== y) R.push([label, x, y]); }, none = t('None'), wl = w => w ? nWeap(w.id) : none, sn = L => L.length ? L.map(q => nSon(q.set) + ' ' + t('{n}pc', { n: q.n })).join(', ') : none, sum = (L, k) => L.reduce((n, e) => n + (e[k] || 0), 0);
+  row(t('Level'), a.lv ? String(a.lv) : '?', b.lv ? String(b.lv) : '?'); row(t('Resonance Chain'), 'S' + (a.chain || 0), 'S' + (b.chain || 0));
+  RC.FORTE.forEach(k => row(t('Forte') + ' · ' + t(FSHORT[k]), (a.forte || {})[k] ? String(a.forte[k]) : '–', (b.forte || {})[k] ? String(b.forte[k]) : '–'));
+  row(t('Weapon'), wl(a.weapon), wl(b.weapon)); if (a.weapon && b.weapon && a.weapon.id === b.weapon.id) { row(t('Weapon level'), String(a.weapon.lv), String(b.weapon.lv)); row(t('Weapon rank'), String(a.weapon.rank), String(b.weapon.rank)); }
+  row(t('Echoes saved'), String((a.echoes || []).length), String((b.echoes || []).length)); row(t('Echo cost'), sum(a.echoes || [], 'cost') + ' / 12', sum(b.echoes || [], 'cost') + ' / 12'); row(t('Echo levels'), '+' + sum(a.echoes || [], 'lv'), '+' + sum(b.echoes || [], 'lv')); row(t('Sonata'), sn(a.son || []), sn(b.son || []));
+  RC.PANEL.forEach(k => { const x = (a.panel || {})[k], y = (b.panel || {})[k]; if (x != null || y != null) row(nStat(k), x == null ? '–' : fmtV(k, x), y == null ? '–' : fmtV(k, y)); }); return R; }
+function glowTable(c, R, cols, max) {
+  return (w, s) => { const show = R.slice(0, max), more = R.length - show.length, rh = 50 * s, hh = 38 * s, c1 = w * .34, cw = (w - c1) / 2, fh = more > 0 ? 34 * s : 0;
+    return { h: hh + show.length * rh + fh, draw(x, y) { c.textBaseline = 'top'; F(c, 800, 16 * s, BODY); c.textAlign = 'center'; c.save(); try { c.letterSpacing = (2 * s) + 'px'; } catch (e) {} c.fillStyle = MUT; c.fillText(t('Before').toUpperCase(), x + c1 + cw / 2, y); c.fillStyle = cols[1]; c.fillText(t('Now').toUpperCase(), x + c1 + cw * 1.5, y); c.restore();
+      show.forEach((r, i) => { const yy = y + hh + i * rh; if (i % 2 === 0) { rr(c, x - 8 * s, yy - 4 * s, w + 16 * s, rh - 4 * s, 10 * s); c.fillStyle = 'rgba(255,255,255,.045)'; c.fill(); }
+        c.textBaseline = 'middle'; const my = yy + rh / 2 - 4 * s; F(c, 600, 19 * s, BODY); c.fillStyle = MUT; c.textAlign = 'left'; c.fillText(ell(c, r[0], c1 - 12 * s), x + 4 * s, my);
+        const fa = fit(c, r[1], cw - 30 * s, 21 * s, 12 * s, 600); F(c, 600, fa.px, BODY); c.fillStyle = DIM; c.textAlign = 'center'; c.fillText(fa.t, x + c1 + cw / 2, my);
+        F(c, 700, 20 * s, BODY); c.fillStyle = cols[0]; c.fillText('→', x + c1 + cw, my); const fb = fit(c, r[2], cw - 30 * s, 23 * s, 12 * s, 800); F(c, 800, fb.px, BODY); c.fillStyle = INK; c.fillText(fb.t, x + c1 + cw * 1.5, my); });
+      if (more > 0) { F(c, 600, 17 * s, BODY); c.fillStyle = MUT; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(t('{n} more changes', { n: more }), x + w / 2, y + hh + show.length * rh + 6 * s); } } }; };
+}
+const paraBlock = (c, text, color) => (w, s) => { F(c, 500, 22 * s, BODY); const L = wrap(c, text, w, 5); return { h: L.length * 32 * s, draw(x, y) { F(c, 500, 22 * s, BODY); c.fillStyle = color || MUT; c.textAlign = 'left'; c.textBaseline = 'top'; L.forEach((l, i) => c.fillText(l, x, y + i * 32 * s)); } }; };
+function drawGlow(c, W, H, IM, sn) {
+  const B = build(st.c), M = 56, A = B.cols[1]; backdrop(c, W, H, B.cols); brand(c, W, H, M, t('My glow-up') + ' · ' + GAME);
+  const area = { y: M + 72, h: H - 2 * M - 72 - 26 }, R = glowRows(sn.d || {}, factsOf(B)), when = sn.at ? new Date(sn.at).toLocaleDateString(LANG === 'en' ? undefined : LANG, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+  const body = R.length ? glowTable(c, R, B.cols, st.fmt === 'v' ? 18 : 12) : paraBlock(c, t('Nothing has changed since the “before” was saved. Update {n} in My Roster and come back.', { n: B.n }));
+  const pT = panel(c, t('Before and now') + (when ? ' · ' + t('Since {d}', { d: when }) : ''), body, A), foot = line(c, t('Only what you saved in My Roster. No damage is claimed.'));
+  let rep;
+  if (st.fmt === 'v') { /* few changes: a big picture on top and larger text, so the card is never half empty */
+    const k = 1.25, n = R.length ? Math.min(R.length, 18) : 3, used = (44 + 38 + n * 50 + 36 + 34 + 30) * k + (34 + 96 * 1.1 + 34 + 48) * k + 4 * 25 * k, ratio = clamp((area.h - used) / (W - 2 * M), .34, 1.05);
+    rep = ratio > .5 ? compose([{ x: M, w: W - 2 * M, blocks: [artBlock(c, B, IM, ratio), idText(c, B), pT, foot] }], area, k) : compose([{ x: M, w: W - 2 * M, blocks: [heroRow(c, B, IM), pT, foot] }], area); }
+  else { const lw = st.fmt === 's' ? 380 : 520, g = 30; rep = compose([{ x: M, w: lw, blocks: [artBlock(c, B, IM, st.fmt === 's' ? .9 : 1.05), idText(c, B)] }, { x: M + lw + g, w: W - 2 * M - lw - g, blocks: [pT, foot] }], area, st.fmt === 'l' ? 1.3 : 1.15); }
+  rep.changes = R.length; return rep;
+}
 function empty(c, W, H, text) { backdrop(c, W, H, NEUT); brand(c, W, H, 56, GAME); F(c, 600, 30, BODY); c.fillStyle = MUT; c.textAlign = 'center'; c.textBaseline = 'middle'; wrap(c, text, W - 200).forEach((l, i) => c.fillText(l, W / 2, H / 2 + i * 44)); return { empty: true }; }
 
 async function render(cv) {
@@ -294,18 +353,19 @@ async function render(cv) {
   let need = [], kind = st.kind, L = [];
   if (kind === 'build') { if (!st.c || !own(st.c)) kind = 'none-b'; else need = imgsOf(build(st.c)); }
   else if (kind === 'team') { const tm = curTeam(); if (!tm) kind = 'none-t'; else tm.members.forEach(id => { need = need.concat(imgsOf(build(id))); }); }
+  else if (kind === 'glow') { if (!st.c || !own(st.c)) kind = 'none-b'; else if (!snaps()[st.c]) kind = 'none-g'; else need = [artSrc('res/' + st.c + '-art'), headSrc(st.c)]; }
   else { L = rosterList(); if (!L.length) kind = 'none-r'; else need = L.map(r => headSrc(r.id)); }
   try { if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('400 40px Anton'), document.fonts.load('500 20px Poppins'), document.fonts.load('600 20px Poppins'), document.fonts.load('700 20px Poppins'), document.fonts.load('800 20px Poppins')]); } catch (e) {}
   need = [...new Set(need.filter(Boolean))]; const got = await Promise.all(need.map(loadImg)); if (tk !== TOKEN) return null; const IM = new Map(need.map((s, i) => [s, got[i]]));
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); c.textBaseline = 'alphabetic'; c.textAlign = 'left'; SLOTS = [];
   let rep;
-  if (kind === 'build') rep = drawBuild(c, W, H, IM); else if (kind === 'team') rep = drawTeam(c, W, H, IM); else if (kind === 'roster') rep = drawRoster(c, W, H, IM, L);
-  else rep = empty(c, W, H, t(kind === 'none-b' ? 'Choose a Resonator you own.' : kind === 'none-t' ? 'Choose one of your saved teams.' : 'Mark the Resonators you own in My Roster first.'));
+  if (kind === 'build') rep = drawBuild(c, W, H, IM); else if (kind === 'team') rep = drawTeam(c, W, H, IM); else if (kind === 'roster') rep = drawRoster(c, W, H, IM, L); else if (kind === 'glow') rep = drawGlow(c, W, H, IM, snaps()[st.c]);
+  else rep = empty(c, W, H, t(kind === 'none-g' ? 'Save a “before” for this Resonator first, then come back after improving the build.' : kind === 'none-b' ? 'Choose a Resonator you own.' : kind === 'none-t' ? 'Choose one of your saved teams.' : 'Mark the Resonators you own in My Roster first.'));
   rep.kind = kind; rep.cut = CUT.slice(); rep.missing = need.filter((s, i) => !got[i]).length; rep.slots = SLOTS.map(q => q.k); rep.lang = LANG; return (LAST = rep);
 }
 
 /* ---------- the page ---------- */
-const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a><a href="/wuwa/create" data-link aria-current="page">Graphics</a></nav>';
+const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a><a href="/wuwa/create" data-link aria-current="page">Graphics</a><a href="/wuwa/planner" data-link>Planner</a></nav>';
 async function page(ctx) {
   C = ctx; LANG = (C.lang && C.lang()) || 'en'; if (!CTI[LANG]) LANG = 'en';
   const [R, W, E, S, rules, A, names] = await Promise.all([C.db('resonators'), C.db('weapons'), C.db('echoes'), C.db('sonata'), C.get('db/echo-rules.json').catch(() => ({})), C.art(), LANG !== 'en' && LANG !== 'ar' ? C.get('db/names.' + LANG + '.json').catch(() => null) : null]);
@@ -338,6 +398,8 @@ function after(m) {
     let h = '', tg = [];
     if (st.kind === 'build') { h = O.length ? '<div class="eyebrow cg-e">' + T('Resonator') + '</div>' + sel('wcg-c', t('Resonator to show'), O.map(r => [r.id, nRes(r.id)]), st.c) : '<p class="panel" style="padding:14px"><a href="/wuwa/roster" data-link>' + T('Mark the Resonators you own in My Roster first.') + '</a></p>'; tg = [['forte', 'Forte levels'], ['subs', 'Echo substats'], ['panel', 'Stat panel (what you typed)'], ['note', 'Your note']]; }
     else if (st.kind === 'team') { h = DOC.teams.length ? '<div class="eyebrow cg-e">' + T('Team') + '</div>' + sel('wcg-t', t('Team to show'), DOC.teams.map(x => [x.uid, x.name]), st.team) : '<p class="panel" style="padding:14px"><a href="/wuwa/teams" data-link>' + T('Save a team in My Teams first.') + '</a></p>'; tg = [['note', 'Team notes']]; }
+    else if (st.kind === 'glow') { const sn = snaps()[st.c], when = sn && sn.at ? new Date(sn.at).toLocaleDateString(LANG === 'en' ? undefined : LANG, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+      h = O.length ? '<div class="eyebrow cg-e">' + T('Resonator') + '</div>' + sel('wcg-c', t('Resonator to show'), O.map(r => [r.id, nRes(r.id)]), st.c) + '<div class="cg-row" style="margin-top:10px"><button type="button" class="btn" id="wcg-snap">' + T('Save today as “before”') + '</button><a class="btn" href="/wuwa/roster" data-link>' + T('My Roster') + '</a></div><p class="muted cg-note" id="wcg-snapn">' + esc(sn ? t('“Before” saved on {d}.', { d: when }) : t('No “before” saved for this Resonator yet.')) + ' ' + T('Kept on this device. Improve the build in My Roster, then come back here.') + '</p>' : '<p class="panel" style="padding:14px"><a href="/wuwa/roster" data-link>' + T('Mark the Resonators you own in My Roster first.') + '</a></p>'; }
     else { h = '<div class="eyebrow cg-e">' + T('Who to include') + '</div>' + sel('wcg-el', t('Attribute'), [['', t('Every attribute')]].concat(Object.keys(EL2).map(e => [e, nEl(e)])), st.opt.el) + sel('wcg-rar', t('Rarity'), [['', t('Every rarity')], ['5', t('{n}★ only', { n: 5 })], ['4', t('{n}★ only', { n: 4 })]], st.opt.rar); }
     $('wcg-pick').innerHTML = h; $('wcg-tog').innerHTML = tg.map(([k, tx]) => '<label class="cg-ck"><input type="checkbox" data-wcg-opt="' + k + '"' + (st.opt[k] ? ' checked' : '') + '> ' + T(tx) + '</label>').join(''); $('wcg-more').hidden = !tg.length;
   }
@@ -362,7 +424,7 @@ function after(m) {
   const endDrag = () => { if (!drag) return; drag = null; cv.style.cursor = ADJ ? 'grab' : ''; saveState(); };
   cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
   const blob = () => new Promise(res => cv.toBlob(res, 'image/png'));
-  const fname = () => 'PawPixl-WuWa-' + (st.kind === 'build' ? st.c : st.kind === 'team' ? 'team' : 'roster' + (LAST && LAST.pages > 1 ? '-' + (st.page + 1) : '')) + '-' + st.fmt + '.png';
+  const fname = () => 'PawPixl-WuWa-' + (st.kind === 'build' ? st.c : st.kind === 'glow' ? 'glowup-' + st.c : st.kind === 'team' ? 'team' : 'roster' + (LAST && LAST.pages > 1 ? '-' + (st.page + 1) : '')) + '-' + st.fmt + '.png';
   /* Send to Discord: the exact card on screen goes to the player's own private folder, under a WuWa name so it can never replace a Genshin card */
   async function sendDc(btn) { if (!dcOn || !LAST || LAST.empty || st.kind !== 'build' || btn.dataset.busy) return; btn.dataset.busy = '1'; const old = btn.textContent; btn.textContent = t('Sending…');
     try { const s = await C.discord.state(); if (s === 'out') return say(t('Sign in to pawpixl.com first, then press Send to Discord again.')); if (s !== 'linked') return say(t('Connect Discord first: type /link in Discord and follow its link. Then press Send to Discord again.')); const bl = await blob(); if (!bl) throw new Error('no picture'); await C.discord.send(bl, 'wuwa-build-' + st.c); say(t('Sent to your PawPixl Discord folder.')); }
@@ -374,6 +436,8 @@ function after(m) {
     if (b.id === 'wcg-adj') { ADJ = !ADJ; return adjDraw(); }
     if (b.id === 'wcg-adj-x') { ADJ = false; return adjDraw(); }
     if (b.id === 'wcg-adj-r') { delete st.adj[AK]; saveState(); await paint(true); return adjDraw(); }
+    if (b.id === 'wcg-snap') { if (!st.c || !own(st.c)) return; DOC = loadDoc(); const S = snaps(); if (S[st.c] && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = t('Replace the saved “before”?'); return; }
+      S[st.c] = { d: factsOf(build(st.c)), at: Date.now() }; const ks = Object.keys(S); if (ks.length > 200) ks.sort((x, y) => (S[x].at || 0) - (S[y].at || 0)).slice(0, ks.length - 200).forEach(k => delete S[k]); try { localStorage.setItem(SNAPK, JSON.stringify(S)); } catch (x) {} drawPick(); const nb = $('wcg-snap'); if (nb) nb.textContent = t('Saved as “before” ✓'); return paint(); }
     if (b.id === 'wcg-dc') return sendDc(b);
     if (b.id === 'wcg-dl') { if (LAST && LAST.empty) return; const bl = await blob(); if (!bl) return say(t('The picture could not be made. Try again.')); const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return say(t('Saved as {f}', { f: fname() })); }
     if (b.id === 'wcg-copy') { try { const bl = await blob(); await navigator.clipboard.write([new ClipboardItem({ 'image/png': bl })]); say(t('Copied. Paste it wherever you like.')); } catch (x) { say(t('Copying is blocked in this browser. Use Download PNG.')); } } });
@@ -382,5 +446,5 @@ function after(m) {
     if (x.dataset.wcgOpt) st.opt[x.dataset.wcgOpt] = x.checked; else if (x.id === 'wcg-c') st.c = x.value; else if (x.id === 'wcg-t') st.team = x.value; else if (x.id === 'wcg-el') { st.opt.el = x.value; st.page = 0; } else if (x.id === 'wcg-rar') { st.opt.rar = x.value; st.page = 0; } else return; saveState(); paint(); });
   drawPick(); paint(); window.__wcg = { state: st, paint, render: () => render(cv), get last() { return LAST; }, get slots() { return SLOTS; }, saveState };
 }
-window.PPWuwaCreate = { page, after, FMT, _gridPlan: gridPlan, _fmtV: fmtV, _rows: CT_ROWS };
+window.PPWuwaCreate = { page, after, FMT, _glowRows: glowRows, _gridPlan: gridPlan, _fmtV: fmtV, _rows: CT_ROWS };
 })();

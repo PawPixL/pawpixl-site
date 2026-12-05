@@ -93,7 +93,7 @@ async function page(ctx) {
     + '<div class="rv" role="tablist" aria-label="Your collection">' + [['res', 'Resonators', 'wrN1'], ['weap', 'Weapons', 'wrN2'], ['echo', 'Echoes', 'wrN3']].map(([k, t, n]) => '<button type="button" role="tab" data-wrv="' + k + '" id="wrv-' + k + '" aria-selected="' + (TAB === k) + '" tabindex="' + (TAB === k ? 0 : -1) + '">' + t + '<b id="' + n + '">0</b></button>').join('') + '</div>'
     + '<div id="wrPanel" role="tabpanel"></div></section><div id="rosEdHost"></div>';
 }
-const tools = cur => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link' + (cur === 'roster' ? ' aria-current="page"' : '') + '>My Roster</a><a href="/wuwa/teams" data-link' + (cur === 'teams' ? ' aria-current="page"' : '') + '>My Teams</a><a href="/wuwa/create" data-link>Graphics</a></nav>';
+const tools = cur => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link' + (cur === 'roster' ? ' aria-current="page"' : '') + '>My Roster</a><a href="/wuwa/teams" data-link' + (cur === 'teams' ? ' aria-current="page"' : '') + '>My Teams</a><a href="/wuwa/create" data-link>Graphics</a><a href="/wuwa/planner" data-link>Planner</a></nav>';
 function summary() {
   const ids = Object.keys(DOC.resonators), o = ids.filter(id => own(id) === 'own'), ch = o.filter(id => rv(id).chain > 0).length, built = o.filter(id => rv(id).weapon || (rv(id).echoes || []).length).length;
   if ($('rosSum')) $('rosSum').textContent = o.length + ' of ' + D.R.length + ' Resonators owned' + (ch ? ' · ' + ch + ' with Resonance Chains' : '') + (o.length ? ' · ' + built + ' with gear saved' : '');

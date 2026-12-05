@@ -67,7 +67,7 @@ const T = {
 };
 const SOURCE_KINDS = ['game-data', 'official', 'guide', 'testing', 'video', 'community', 'pawpixl'];
 function shape() {
-  const statE = Object.keys(STATS), main = c => T.o({ recommended: T.a(T.e(statE)), alternatives: T.a(T.e(statE)), ordered: T.b(), note: T.s(300) }, [], { desc: c + '-cost Echo main stats (allowed stats per cost come from the game rules, db/echo-rules.json)' });
+  const statE = Object.keys(STATS), main = c => T.o({ recommended: T.a(T.e(statE)), alternatives: T.a(T.e(statE)), ordered: T.b(), note: T.s(300), cardText: T.s(60, { desc: 'your own wording for this line on the card (default: built from recommended and alternatives)' }) }, [], { desc: c + '-cost Echo main stats (allowed stats per cost come from the game rules, db/echo-rules.json)' });
   const echo = full => T.o({ id: T.s(32, { pattern: LOCAL.source }), label: T.s(40), mainEchoId: T.ref('echoes'), mainEchoSlot: T.i(0, 4, { desc: 'index into costLayout (0 = first)' }), mainEchoNote: T.s(300), altMainEchoIds: T.a(T.ref('echoes')),
     sonataSets: T.a(T.o({ sonataId: T.ref('sonata'), pieces: T.i(1, 5), note: T.s(300) }, ['sonataId', 'pieces'])), costLayout: T.a(T.e(COSTS), { maxItems: SLOTS, desc: 'Echo costs in slot order; total at most 12' }),
     costLayoutAlt: T.a(T.e(COSTS), { maxItems: SLOTS, nullable: true }), notes: T.s(600) }, full ? ['id', 'mainEchoId', 'sonataSets', 'costLayout'] : []);
@@ -79,11 +79,11 @@ function shape() {
     gameVersion: T.s(10, { pattern: '^\\d+\\.\\d+$' }), status: T.e(STATUS, { desc: 'write draft or reviewed; "published" is set only by the Studio on the copy it publishes, and every import lands as draft' }),
     lastReviewed: T.d({ nullable: true }), author: T.s(60), role: T.s(40), summary: T.s(1200), overview: T.s(1200), rotationNote: T.s(1200),
     pros: T.a(T.s(200)), cons: T.a(T.s(200)), tags: T.a(T.s(30, { suggest: BUILD_TAGS })),
-    card: T.o({ summary: T.s(420), pros: T.a(T.s(90)), cons: T.a(T.s(90)), tagline: T.s(60, { desc: 'the small line above the pills (default: Build with what you have.)' }), hideTagline: T.b({ desc: 'take the small line off the card' }), art: T.o({ x: T.n(-1200, 1200), y: T.n(-1400, 1400), s: T.n(0.3, 3) }, [], { desc: 'where the Resonator art sits on the build card (pixels from its default place, and zoom)' }) }, [], { desc: 'optional shorter text and art placement for the build card only' }),
+    card: T.o({ bg: T.s(12, { desc: 'background pattern on the build card: classic, motif, rings, tide, shards, rays, stars, grid, aurora, embers, bolts, rift (colours always follow the attribute)' }), tone: T.s(12, { desc: 'background tone: classic, deep, bright, warm, cool, night' }), bgAmt: T.n(0.2, 2, { desc: 'pattern strength, 1 = normal' }), name: T.s(24, { desc: 'a shorter name for the card only (default: the Resonator name)' }), summary: T.s(420), pros: T.a(T.s(90)), cons: T.a(T.s(90)), tagline: T.s(60, { desc: 'the small line above the pills (default: Build with what you have.)' }), hideTagline: T.b({ desc: 'take the small line off the card' }), art: T.o({ x: T.n(-1200, 1200), y: T.n(-1400, 1400), s: T.n(0.3, 3) }, [], { desc: 'where the Resonator art sits on the build card (pixels from its default place, and zoom)' }) }, [], { desc: 'optional shorter text and art placement for the build card only' }),
     builds: T.a(T.o({ id: T.s(32, { pattern: LOCAL.source }), name: T.s(40), role: T.s(40), tags: T.a(T.s(30)), pillsCustom: T.b({ desc: 'use the pills below on the card instead of the automatic role / build / element pills' }), pills: T.a(T.s(30), { maxItems: 3, desc: 'the card pills for this build, top to bottom (only when pillsCustom is true; empty means no pills)' }), default: T.b(), for: T.s(200), weaponNote: T.s(400),
       weapons: T.a(T.o({ weaponId: T.ref('weapons'), tag: T.s(30), note: T.s(400), refine: T.s(60) }, ['weaponId']), { maxItems: 8, desc: 'card shows 8 positions; must match the Resonator weapon type' }),
       echoBuilds: T.a(E0, { minItems: 1 }), echoMainStats: T.o({ cost4: main(4), cost3: main(3), cost1: main(1) }),
-      substatPriorities: T.a(T.e(SUBSTATS)), teamIds: T.a(T.s(32)),
+      substatPriorities: T.a(T.e(SUBSTATS)), substatText: T.s(90, { desc: 'your own wording for the SUBSTATS line on the card (default: the priorities joined with >)' }), teamIds: T.a(T.s(32)),
       statTargets: T.a(T.o({ stat: T.e(TARGET_STATS.concat(['custom'])), label: T.s(40), unit: T.e(['%', '', 'flat']), minimum: T.n(0, 1e6, { nullable: true }), maximum: T.n(0, 1e6, { nullable: true }), exact: T.n(0, 1e6, { nullable: true }), priority: T.e(TARGET_PRIORITY, { nullable: true }), enabled: T.b(), note: T.s(300) }, ['stat']))
     }, ['id', 'name']), { minItems: 1 }),
     recommendedTeams: T.a(T.o({ id: T.s(32, { pattern: LOCAL.source }), title: T.s(50), labels: T.a(T.s(24, { suggest: TEAM_TAGS })), purpose: T.s(60), featuredResonatorId: T.ref('resonators', { desc: 'must equal resonatorId' }), featuredRole: T.s(30),
@@ -127,6 +127,7 @@ function jsonSchema() {
 /* ---------- validation ----------
    validate(guide, db, {publish}) -> {ok, errors:[{path,msg}], warnings:[{path,msg}]}
    errors stop an import or a publish; warnings are shown but allowed in a draft. */
+const BG_OK = ['classic', 'motif', 'rings', 'tide', 'shards', 'rays', 'stars', 'grid', 'aurora', 'embers', 'bolts', 'rift'], TONE_OK = ['classic', 'deep', 'bright', 'warm', 'cool', 'night'];
 function validate(g, db, opt) {
   opt = opt || {}; const I = db && db.resonators instanceof Map ? db : index(db);
   const E = [], W = [], err = (p, m) => E.push({ path: p, msg: m }), warn = (p, m) => W.push({ path: p, msg: m });
@@ -152,7 +153,7 @@ function validate(g, db, opt) {
   for (const k of ['pros', 'cons']) arr(g[k]).forEach((x, i) => { if (!str(x, 200)) err(`${k}[${i}]`, 'Must be short text'); });
   /* optional shorter text for the card only (the website keeps the full summary, pros and cons) */
   if (g.card != null) { if (typeof g.card !== 'object' || Array.isArray(g.card)) err('card', 'Card text must be an object');
-    else { if (!optStr(g.card.summary, 420)) err('card.summary', 'Card summary: up to 420 characters'); if (g.card.art != null) { const A = g.card.art, num = (v, lo, hi) => v == null || (typeof v === 'number' && isFinite(v) && v >= lo && v <= hi); if (typeof A !== 'object' || Array.isArray(A) || !num(A.x, -1200, 1200) || !num(A.y, -1400, 1400) || !num(A.s, 0.3, 3)) err('card.art', 'Art placement: x and y in pixels, zoom between 0.3 and 3'); }
+    else { if (g.card.bg != null && !BG_OK.includes(g.card.bg)) err('card.bg', 'Unknown background style'); if (g.card.tone != null && !TONE_OK.includes(g.card.tone)) err('card.tone', 'Unknown background tone'); if (g.card.bgAmt != null && !(typeof g.card.bgAmt === 'number' && g.card.bgAmt >= .2 && g.card.bgAmt <= 2)) err('card.bgAmt', 'Pattern strength is 0.2 to 2'); if (!optStr(g.card.name, 24)) err('card.name', 'Card name: up to 24 characters'); if (!optStr(g.card.summary, 420)) err('card.summary', 'Card summary: up to 420 characters'); if (g.card.art != null) { const A = g.card.art, num = (v, lo, hi) => v == null || (typeof v === 'number' && isFinite(v) && v >= lo && v <= hi); if (typeof A !== 'object' || Array.isArray(A) || !num(A.x, -1200, 1200) || !num(A.y, -1400, 1400) || !num(A.s, 0.3, 3)) err('card.art', 'Art placement: x and y in pixels, zoom between 0.3 and 3'); }
       for (const k of ['pros', 'cons']) if (g.card[k] != null) { if (!Array.isArray(g.card[k])) err('card.' + k, 'Must be a list'); else { if (g.card[k].length > 5) warn('card.' + k, 'The card shows up to 5 ' + k + '; the rest are left off'); g.card[k].forEach((x, i) => { if (!str(x, 90)) err(`card.${k}[${i}]`, 'Card ' + k + ': up to 90 characters each'); }); } } } }
   arr(g.tags).forEach((t, i) => { if (!str(t, 30)) err(`tags[${i}]`, 'Tag must be short text'); else if (!BUILD_TAGS.includes(t)) warn(`tags[${i}]`, `Custom tag "${t}"`); });
 
@@ -202,7 +203,9 @@ function validate(g, db, opt) {
         if (seen.has(s)) err(`${Q}.${k}[${i}]`, `${statLabel(s)} listed twice`); seen.add(s);
       });
       if (!optStr(grp.note, 300)) err(Q + '.note', 'Note too long');
+      if (!optStr(grp.cardText, 60)) err(Q + '.cardText', 'Card text: up to 60 characters');
     }
+    if (!optStr(b.substatText, 90)) err(P + '.substatText', 'Substat card text: up to 90 characters');
     arr(b.substatPriorities).forEach((s, i) => { if (!SUBSTATS.includes(s)) err(`${P}.substatPriorities[${i}]`, `"${s}" isn't an Echo sub-stat`); });
     if (new Set(arr(b.substatPriorities)).size !== arr(b.substatPriorities).length) err(P + '.substatPriorities', 'A sub-stat is listed twice');
     /* stat targets */

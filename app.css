@@ -3036,3 +3036,40 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .ww.ww-lib .ww-rk{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .ww.ww-lib .ww-rk button{min-width:44px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:700 13px var(--body);cursor:pointer}
 .ww.ww-lib .ww-rk button[aria-pressed="true"]{background:#19c4b0;border-color:#19c4b0;color:#04131c}
+
+/* WuWa Farming Planner (wuwa-planner.js). It reuses the Genshin Farming page's shead, panel, cform, ctot, cgrid and citem;
+   the rules below are only what the planner adds. WuWa-only. */
+.ww-plan .wp-ph{display:inline-grid;place-items:center;background:rgba(127,127,160,.25);font-weight:800}
+.ww-plan .wp-res{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}.ww-plan .wp-res:first-of-type{border-top:0}
+.ww-plan .wp-port{position:relative;flex:none;width:92px;height:92px;padding:0;border-radius:20px;overflow:hidden;border:2px solid var(--e1);background:rgba(255,255,255,.04);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s}
+.ww-plan .wp-port:hover{transform:translateY(-2px)}.ww-plan .wp-port img,.ww-plan .wp-port .wp-ph{width:100%;height:100%;object-fit:cover;font-size:34px}
+.ww-plan .wp-port>span:last-child{position:absolute;left:0;right:0;bottom:0;padding:3px 0;font:800 10.5px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;text-align:center;color:#fff;background:rgba(8,12,26,.78)}
+.ww-plan .wp-body{flex:1;min-width:0}
+.ww-plan .wp-who{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.ww-plan .wp-who>div{flex:1;min-width:0}
+.ww-plan .wp-who b{font-size:18px}.ww-plan .wp-who small{display:block;font-size:12.5px;line-height:1.45}
+.ww-plan .wp-x{background:none;border:0;color:inherit;opacity:.7;font:600 13px var(--body);text-decoration:underline;cursor:pointer;padding:4px}.ww-plan .wp-x:hover{opacity:1}
+.ww-plan .wp-addb{display:flex;align-items:center;gap:14px;width:100%;margin-top:6px;padding:12px;border-radius:16px;border:1.5px dashed var(--line);background:rgba(255,255,255,.02);color:inherit;font:700 15px var(--body);cursor:pointer;transition:border-color .15s,background .15s}
+.ww-plan .wp-addb:hover{border-color:var(--e1);background:rgba(255,255,255,.05)}
+.ww-plan .wp-plus{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--e1) 22%,transparent);color:var(--e1);font-size:30px;font-weight:400;line-height:1}
+.ww-plan .wp-short{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wp-dlg{width:min(720px,94vw);max-height:84vh;padding:18px;border-radius:18px;border:1px solid var(--line);background:#0e1322;color:inherit;overflow:auto}.wp-dlg::backdrop{background:rgba(3,5,12,.72);backdrop-filter:blur(3px)}
+.wp-dlg-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.wp-dlg-h b{flex:1;font-size:18px}.wp-dlg-h input{height:38px;border-radius:10px;border:1px solid var(--line);background:#141a2b;color:#fff;padding:0 12px;width:200px;max-width:40vw}
+.wp-dlg .wp-g{white-space:nowrap;margin:16px 0 8px;font:800 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--e2)}
+.wp-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.wp-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;border:1px solid transparent;background:rgba(255,255,255,.03);color:inherit;font:600 12.5px var(--body);cursor:pointer;text-align:center}
+.wp-opt:hover:not(:disabled){border-color:var(--e1);background:rgba(255,255,255,.07)}.wp-opt:disabled{opacity:.35;cursor:default}.wp-opt[aria-current=true]{border-color:var(--e1)}
+.wp-opt img,.wp-opt .wp-ph{width:60px;height:60px;border-radius:16px;object-fit:cover;display:inline-grid;place-items:center;background:rgba(127,127,160,.25);font-weight:800;font-size:22px}
+.ww-plan .wp-warn{color:#f2c45a}.ww-plan .wp-done{color:#5fe0a8;font-weight:700}
+.ww-plan .wp-g{white-space:nowrap;margin:20px 0 8px;font:800 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--e2)}
+.ww-plan select{height:38px;border-radius:10px;border:1px solid var(--line);background:#141a2b;color:#fff;padding:0 10px;font:600 13.5px var(--body)}
+.ww-plan .cgrid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.ww-plan .wp-item{position:relative}.ww-plan .wp-item>div{flex:1}.ww-plan .wp-item.ok{opacity:.55}.ww-plan .wp-item.ok .cn{color:#5fe0a8}
+.ww-plan .wp-item small{display:flex;align-items:center;gap:8px;min-width:0}.ww-plan .wp-item small>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ww-plan .wp-whos{display:inline-flex;flex:none}.ww-plan .wp-whos img,.ww-plan .wp-whos .wp-ph{width:18px;height:18px;border-radius:50%;object-fit:cover;margin-left:-5px;font-size:10px}.ww-plan .wp-whos :first-child{margin-left:0}
+.ww-plan .wp-have{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;flex:none}
+.ww-plan .wp-have input{width:62px;padding:4px 6px;text-align:right;border-radius:8px;font-size:13px;background:#141a2b;border:1px solid var(--line);color:inherit}
+.ww-plan .wp-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.ww-plan .wp-note{font-size:12.5px;margin:12px 0 0}
+@media(max-width:560px){.ww-plan .wp-port{width:68px;height:68px;border-radius:16px}.ww-plan .wp-res{gap:12px}.ww-plan .wp-have input{width:54px}}
+.ww-plan .wp-body .cform{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.ww-planlink{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0}.ww-planlink span{font-size:12.5px}
