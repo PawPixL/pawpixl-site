@@ -91,7 +91,7 @@ function shape() {
       substitutes: T.a(T.o({ forResonatorId: T.ref('resonators'), resonatorIds: T.a(T.ref('resonators')), note: T.s(300) }, ['forResonatorId', 'resonatorIds'])),
       strengths: T.a(T.s(160)), limitations: T.a(T.s(160)), buffs: T.a(T.s(160)), reviewed: T.b({ desc: 'only reviewed teams are shown or published' }) }, ['id', 'featuredResonatorId', 'teammates']), { maxItems: TEAM_SLOTS }),
     fortePriority: T.o(fp, FORTE.map(f => f.k), { desc: 'five levelable branches; Outro Skill is not levelled' }), forteSummary: T.s(200), forteNote: T.s(400), outroNote: T.s(400),
-    chain: T.o({ analysis: T.m('^[1-6]$', T.s(400)), stop: T.a(T.i(0, 6), { minItems: 1 }), stopWhy: T.s(600) }),
+    chain: T.o({ analysis: T.m('^[1-6]$', T.s(400)), stop: T.a(T.i(0, 6), { minItems: 1 }), sel: T.a(T.i(1, 6)), stopWhy: T.s(600) }),
     materials: T.o({ goal: T.o({ level: T.i(1, 90), forte: T.i(1, 10), nodes: T.e(NODE_GOALS), branches: T.m('^(' + FORTE.map(f => f.k).join('|') + ')$', T.i(1, 10)) }, ['level', 'forte']),
       ascension: T.o({ source: T.e(['verified-game-data']) }), forte: T.o({ source: T.e(['verified-game-data']) }), inherentSkills: T.o({ source: T.e(['verified-game-data']), complete: T.b({ desc: 'false while the game data has placeholder costs' }) }),
       overrides: T.a(T.o({ group: T.e(MAT_GROUPS), id: T.ref('materials'), q: T.i(0, 99999999), reason: T.s(300), source: T.s(300) }, ['group', 'id', 'q', 'reason', 'source'])),
@@ -359,7 +359,8 @@ function validate(g, db, opt) {
     const c = g.chain;
     if (!isObj(c)) err('chain', 'Must be an object');
     else { for (const k of Object.keys(c.analysis || {})) if (!/^[1-6]$/.test(k) || !str(c.analysis[k], 400)) err('chain.analysis.' + k, 'Analysis is for nodes 1–6, as short text');
-      if (c.stop != null && !(arr(c.stop).length && arr(c.stop).every(n => Number.isInteger(n) && n >= 0 && n <= 6))) err('chain.stop', 'Stopping points are 0–6'); }
+      if (c.stop != null && !(arr(c.stop).length && arr(c.stop).every(n => Number.isInteger(n) && n >= 0 && n <= 6))) err('chain.stop', 'Stopping points are 0–6');
+      if (c.sel != null && !arr(c.sel).every(n => Number.isInteger(n) && n >= 1 && n <= 6)) err('chain.sel', 'Chosen nodes are 1–6'); }
   }
   /* canonical facts never live in a guide */
   for (const k of ['skills', 'ascension', 'forte', 'mats', 'el', 'wt', 'r', 'passive', 'pieces']) if (k in g) err(k, `"${k}" is game data. Guides refer to the database instead of copying it.`);
@@ -493,7 +494,7 @@ function fromV2(v, db) {
   const ranked = order.map(keyOf).filter(Boolean);
   FORTE.forEach(f => { g.fortePriority[f.k] = { priority: ranked[0] === f.k ? 'primary' : ranked.slice(1, 3).includes(f.k) ? 'secondary' : 'normal', targetLevel: null, note: ((F.order || []).find(x => keyOf(x[0]) === f.k) || [])[1] || '' }; });
   g.forteSummary = order.join(' > '); g.forteNote = F.note || '';
-  g.chain = { analysis: (v.chain || {}).analysis || {}, stop: (v.chain || {}).stop || [0], stopWhy: (v.chain || {}).stopWhy || '' };
+  g.chain = { analysis: (v.chain || {}).analysis || {}, stop: (v.chain || {}).stop || [0], sel: (v.chain || {}).sel || [], stopWhy: (v.chain || {}).stopWhy || '' };
   return { guide: g, unknown };
 }
 
