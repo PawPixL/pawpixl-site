@@ -3022,3 +3022,14 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 
 /* WuWa: build dropdown above the guide viewer */
 .wwbsel{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}.wwbsel span{font:700 13px var(--body);color:var(--mut)}.wwbsel select.lang{max-width:100%;min-width:240px;height:42px}
+/* WuWa item pages use the same page width and spacing as the Genshin item pages (they share the dbview/dbhero/dbhead components) */
+.ww.ww-lib{max-width:none;margin:34px 0;padding:0}
+.ww.ww-lib .mchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ww.ww-lib .mchip{display:flex;min-width:0}
+.ww.ww-lib .ww-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ww.ww-lib .ww-stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:2px}
+.ww.ww-lib .ww-stat small{color:var(--mut);font-weight:600;font-size:12.5px}
+.ww.ww-lib .ww-stat b{font-size:24px;line-height:1.15}
+.ww.ww-lib .ww-stat span{color:var(--mut);font-size:12.5px}
+.ww.ww-lib .ww-edl{margin:12px 0 2px}
+.ww.ww-lib .ww-edl:first-child{margin-top:0}
