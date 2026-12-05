@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"havoc-drake"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo for three Havoc hits.","facts":[{"label":"Each hit","value":"129.6% Havoc DMG","condition":"3 hits"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

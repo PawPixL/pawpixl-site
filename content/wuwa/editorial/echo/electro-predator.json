@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"electro-predator"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo to fire five shots, the last one stronger.","facts":[{"label":"First 4 shots","value":"17.28% Electro DMG each"},{"label":"Last shot","value":"46.08% Electro DMG"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

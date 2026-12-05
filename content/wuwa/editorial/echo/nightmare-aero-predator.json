@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"nightmare-aero-predator"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo to throw a dart that ricochets between enemies.","facts":[{"label":"Each hit","value":"28.8% Aero DMG","condition":"bounces up to three times"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

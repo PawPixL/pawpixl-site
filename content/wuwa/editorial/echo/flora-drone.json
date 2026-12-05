@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"flora-drone"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo to damage enemies and heal teammates in range at once.","facts":[{"label":"Hit","value":"64.8% Aero DMG"},{"label":"Heal","value":"3.6% of Max HP plus 160 HP"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

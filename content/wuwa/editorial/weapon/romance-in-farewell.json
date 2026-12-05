@@ -1,1 +1,1 @@
-{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"romance-in-farewell"},"entries":[]}
+{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"romance-in-farewell"},"entries":[{"part":"passive","label":"Weapon passive (Rank 1)","summary":"Each hit on an enemy that has a Negative Status gives the wielder 4% ATK for 10s, up to 4 stacks (once per second).","facts":[{"label":"ATK per stack","value":"+4%","condition":"10s; up to 4 stacks"}],"checked":"3.8"}]}

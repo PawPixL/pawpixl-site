@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"nightmare-gulpuff"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in a Gulpuff to blow five rounds of bubbles.","facts":[{"label":"Each round","value":"23.04% Glacio DMG","condition":"5 times"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

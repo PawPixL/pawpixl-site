@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"zip-zap"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in a Zip Zap for five spinning Electro hits.","facts":[{"label":"Each hit","value":"25.92% Electro DMG","condition":"5 hits"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

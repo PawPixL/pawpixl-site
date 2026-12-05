@@ -1,1 +1,1 @@
-{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"static-mist"},"entries":[]}
+{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"static-mist"},"entries":[{"part":"passive","label":"Weapon passive (Rank 1)","summary":"Adds 12.8% Energy Regen. After the wielder's Outro Skill, the Resonator who comes in next gets 10% ATK for 14s.","take":"The Energy Regen helps Lily reach the thresholds her buffs scale from.","facts":[{"label":"Energy Regen","value":"+12.8%"},{"label":"Incoming ATK","value":"+10%","condition":"14s"}],"checked":"3.8"}]}

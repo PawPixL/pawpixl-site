@@ -1,1 +1,1 @@
-{"v":1,"game":"wuwa","subject":{"type":"echo","id":"formrender"},"entries":[]}
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"formrender"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo for one Fusion hit. In the main slot it adds Energy Regen.","take":"Its main-slot bonus suits a Resonator who deals Energy Regen damage.","facts":[{"label":"Hit","value":"273.6% Fusion DMG"},{"label":"Energy Regen","value":"+10%","condition":"main slot"},{"label":"Cooldown","value":"20s"}],"checked":"3.8"}]}

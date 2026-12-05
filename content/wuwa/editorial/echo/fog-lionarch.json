@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"fog-lionarch"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo to breathe fire in a stream of hits.","facts":[{"label":"Each hit","value":"33.93% Fusion DMG","condition":"7 hits"},{"label":"Cooldown","value":"20s"}],"checked":"3.8"}]}

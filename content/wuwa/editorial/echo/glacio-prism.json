@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"glacio-prism"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo to fire three crystal shards in a row.","facts":[{"label":"Each shard","value":"38.4% Glacio DMG","condition":"3 shards"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

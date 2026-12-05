@@ -1,1 +1,1 @@
-{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"relativistic-jet"},"entries":[]}
+{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"relativistic-jet"},"entries":[{"part":"passive","label":"Weapon passive (Rank 1)","summary":"A boost tied to the Skill button: at most once every 20s, using Resonance Skill returns 6 Resonance Energy and gives a 10% ATK buff that lasts 16s.","facts":[{"label":"Resonance Energy","value":"+6"},{"label":"ATK","value":"+10%","condition":"16s; once every 20s"}],"checked":"3.8"}]}

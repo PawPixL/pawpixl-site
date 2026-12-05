@@ -1,1 +1,1 @@
-{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"pistols-26"},"entries":[]}
+{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"pistols-26"},"entries":[{"part":"passive","label":"Weapon passive (Rank 1)","summary":"Rewards staying unhurt: every 5s without taking damage adds 6% ATK, up to 2 stacks, lasting 8s. Getting hit takes away one stack and heals the wielder for 5% of their Max HP.","facts":[{"label":"ATK per stack","value":"+6%","condition":"up to 2 stacks, 8s"},{"label":"Heal when hit","value":"5% of Max HP"}],"checked":"3.8"}]}

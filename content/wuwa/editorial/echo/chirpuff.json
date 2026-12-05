@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"chirpuff"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo to puff up and blow enemies back with three gusts.","facts":[{"label":"Each gust","value":"38.4% Aero DMG","condition":"3 gusts, knocks back"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

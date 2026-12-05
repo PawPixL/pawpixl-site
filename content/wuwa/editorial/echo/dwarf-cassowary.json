@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"dwarf-cassowary"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo to chase an enemy and peck it three times.","facts":[{"label":"Each hit","value":"38.4% Physical DMG","condition":"3 hits"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

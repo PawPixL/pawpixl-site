@@ -1,0 +1,1 @@
+{"v":1,"game":"wuwa","subject":{"type":"echo","id":"kernel-puppet-reflection"},"entries":[{"part":"echo-skill","label":"Echo Skill","summary":"Calls in the Echo for one Electro hit.","facts":[{"label":"Hit","value":"64.8% Electro DMG"},{"label":"Cooldown","value":"8s"}],"checked":"3.8"}]}

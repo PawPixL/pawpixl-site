@@ -1,1 +1,1 @@
-{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"cadenza"},"entries":[]}
+{"v":1,"game":"wuwa","subject":{"type":"weapon","id":"cadenza"},"entries":[{"part":"passive","label":"Weapon passive (Rank 1)","summary":"Using Resonance Skill gives 8 Concerto Energy, at most once every 20s.","take":"Helps Lily's Outro come round sooner.","facts":[{"label":"Concerto Energy","value":"+8","condition":"once every 20s"}],"checked":"3.8"}]}
