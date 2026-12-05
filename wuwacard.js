@@ -36,14 +36,20 @@ const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return 'rgba(' + (n
 function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
 function note(kind, text, sec) { REP.notes.push({ kind, text: String(text), sec }); }
 let SEC = '';
-function txt(t, x, y, o) { o = o || {}; t = String(t == null ? '' : t); let sz = o.sz || 18; const w = o.w || '600', f = o.f || BF; cx.save(); cx.font = w + ' ' + sz + 'px ' + f; cx.textAlign = o.a || 'left'; cx.textBaseline = o.b || 'middle'; if (o.ls) cx.letterSpacing = o.ls + 'px';
+/* rc5.6.14: when the Studio is drawing a translated card it sets PPWuwaTx; every label, name and sentence passes through it once, as the Genshin cards do. Without it the text is drawn exactly as before. */
+const TXON = () => typeof root !== 'undefined' && root && typeof root.PPWuwaTx === 'function';
+/* a line that is already a translation (a wrapped piece of a translated paragraph, say) is drawn as it is, never translated twice */
+const TXDONE = new Set();
+const TXH = t => { if (!TXON() || typeof t !== 'string' || TXDONE.has(t)) return t; const r = root.PPWuwaTx(t); if (typeof r === 'string' && r !== t) TXDONE.add(r); return typeof r === 'string' ? r : t; };
+function txt(t, x, y, o) { o = o || {}; t = String(t == null ? '' : t); if (!o.nt) t = TXH(t); let sz = o.sz || 18; const w = o.w || '600', f = o.f || BF; cx.save(); cx.font = w + ' ' + sz + 'px ' + f; cx.textAlign = o.a || 'left'; cx.textBaseline = o.b || 'middle'; if (o.ls) cx.letterSpacing = o.ls + 'px';
   if (o.mw) { const mn = o.min || 10; let m = cx.measureText(t).width; while (m > o.mw && sz > mn) { sz -= .5; cx.font = w + ' ' + sz + 'px ' + f; m = cx.measureText(t).width; }
     if (m > o.mw && t.length > 2) { const full = t; while (t.length > 1 && cx.measureText(t + '…').width > o.mw) t = t.slice(0, -1); t = t.replace(/[\s+,]+$/, '') + '…'; note('cut', full, SEC); } }
   if (o.sh !== false) { cx.shadowColor = 'rgba(0,0,0,.7)'; cx.shadowBlur = o.shb == null ? 7 : o.shb; cx.shadowOffsetY = 2; }
   cx.fillStyle = o.c || '#fff'; cx.fillText(t, x, y); if (o.bold) { cx.shadowColor = 'transparent'; cx.lineWidth = o.bold; cx.strokeStyle = o.c || '#fff'; cx.lineJoin = 'round'; cx.strokeText(t, x, y); } cx.restore(); }
-function tw(t, sz, w, f, ls) { cx.save(); cx.font = (w || '600') + ' ' + sz + 'px ' + (f || BF); if (ls) cx.letterSpacing = ls + 'px'; const v = cx.measureText(String(t)).width; cx.restore(); return v; }
-function wrapL(t, mw, font, mx) { cx.save(); cx.font = font; const out = []; String(t).split('\n').forEach(p => { let l = ''; p.split(/\s+/).filter(Boolean).forEach(w => { const n = l ? l + ' ' + w : w; if (cx.measureText(n).width > mw && l) { out.push(l); l = w; } else l = n; }); out.push(l); }); cx.restore();
-  let r = out.filter(Boolean); if (r.length > mx) { r = r.slice(0, mx); let z = r[mx - 1]; cx.save(); cx.font = font; while (cx.measureText(z + '…').width > mw && z.length > 1) z = z.slice(0, -1); cx.restore(); r[mx - 1] = z + '…'; r.cut = true; } return r; }
+function tw(t, sz, w, f, ls) { cx.save(); cx.font = (w || '600') + ' ' + sz + 'px ' + (f || BF); if (ls) cx.letterSpacing = ls + 'px'; const v = cx.measureText(TXH(String(t))).width; cx.restore(); return v; }
+function wrapL(t, mw, font, mx) { cx.save(); cx.font = font; const out = []; String(t).split('\n').forEach(p => { let l = ''; p = TXH(p); /* text with no spaces (Japanese, Chinese) is broken between characters */ const brk = w => { if (cx.measureText(w).width <= mw) return [w]; const o = []; let c = ''; for (const ch of [...w]) { if (c && cx.measureText(c + ch).width > mw) { o.push(c); c = ch; } else c += ch; } if (c) o.push(c); return o; };
+    p.split(/\s+/).filter(Boolean).forEach(w0 => brk(w0).forEach(w => { const n = l ? l + ' ' + w : w; if (cx.measureText(n).width > mw && l) { out.push(l); l = w; } else l = n; })); out.push(l); }); cx.restore();
+  let r = out.filter(Boolean); if (r.length > mx) { r = r.slice(0, mx); let z = r[mx - 1]; cx.save(); cx.font = font; while (cx.measureText(z + '…').width > mw && z.length > 1) z = z.slice(0, -1); cx.restore(); r[mx - 1] = z + '…'; r.cut = true; } if (TXON()) r.forEach(l => TXDONE.add(l)); return r; }
 /* ---------- skeleton parts (same geometry as the Genshin card) ---------- */
 function bg(art, A) { A = A || {}; const ax = +A.x || 0, ay = +A.y || 0, as = +A.s || 1; let g = cx.createLinearGradient(0, 0, W, H); g.addColorStop(0, shade(E[0], .34)); g.addColorStop(.55, shade(E[0], .2)); g.addColorStop(1, '#06070e'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
   for (const [x, y, r, a] of [[W * .2, H * .3, W * .8, .35], [W * .85, H * .15, W * .6, .18]]) { const gg = cx.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, rgba(E[1], a)); gg.addColorStop(1, rgba(E[1], 0)); cx.fillStyle = gg; cx.fillRect(0, 0, W, H); }
@@ -82,7 +88,7 @@ function qty(x, y, w, q) { const t = String(q); const bw = Math.max(24, tw(t, 16
 const n0 = v => Number(v).toLocaleString('en-US'), short = v => v >= 1e6 ? (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : n0(v);
 /* ---------- the card ---------- */
 function draw(cv, D, I, bid, opt) {
-  opt = opt || {}; E = opt.pal || EPAL[((D.facts || {}).el) || ((D.res || {})[(D.guide || {}).resonatorId] || {}).el] || E0; cv.width = W; cv.height = H; cx = cv.getContext('2d'); REP = { rects: {}, notes: [], slots: [], forte: [], hits: [] };
+  opt = opt || {}; TXDONE.clear(); E = opt.pal || EPAL[((D.facts || {}).el) || ((D.res || {})[(D.guide || {}).resonatorId] || {}).el] || E0; cv.width = W; cv.height = H; cx = cv.getContext('2d'); REP = { rects: {}, notes: [], slots: [], forte: [], hits: [] };
   const G = D.guide, F = D.facts || {}, b = G.builds.find(x => x.id === bid) || G.builds.find(x => x.default) || G.builds[0], e = (b.echoBuilds || [])[0] || { costLayout: [], sonataSets: [] }, C = G.card || {};
   const nm = (m, id) => (m && m[id] && m[id].n) || id || '';
   const BI = Math.max(0, G.builds.indexOf(b)), HP = 'builds.' + BI + '.', hit = (r, path, kind) => REP.hits.push({ r, path, kind });
