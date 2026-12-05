@@ -3073,3 +3073,14 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 @media(max-width:560px){.ww-plan .wp-port{width:68px;height:68px;border-radius:16px}.ww-plan .wp-res{gap:12px}.ww-plan .wp-have input{width:54px}}
 .ww-plan .wp-body .cform{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .ww-planlink{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0}.ww-planlink span{font-size:12.5px}
+/* Steady page top (5 Dec 2026): switching between the main home, Genshin and WuWa must not nudge the picture, the name or
+   the ticker. The top row keeps its own height (spare room from the right-hand card goes to the search and social rows
+   instead of being shared with it), the right-hand card reserves its full height before its content loads, and the main
+   home lines its picture and name up on the same spot as the game homes. Wide screens only. */
+@media (min-width:1101px){
+ .hero:not(.hm2-hero){grid-template-rows:auto 1fr 60px}
+ .hero:not(.hm2-hero) .qslot{min-height:350px}
+ .hm2 .hm2-hero{align-items:start;column-gap:28px}
+ .hm2 .hm2-hero>.avatar{margin-top:10px}
+ .hm2 .hm2-hero>.hid{align-self:start}
+}
