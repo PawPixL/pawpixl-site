@@ -3112,3 +3112,5 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .ww-lab .lab-ed[hidden]{display:none}.ww-lab .lab-invb[disabled]{opacity:.45;cursor:not-allowed}
 .ww-lab .wl-d{font:700 11px/1 var(--body);font-style:normal;margin-left:4px;white-space:nowrap}.ww-lab .wl-d.up{color:#7fe0a8}.ww-lab .wl-d.dn{color:#ff9d9d}
 .ww-lab .lab-ed .cform{margin-top:10px}.ww-lab .lab-ed select{background-color:#141a2b}
+/* Genshin Farming Planner: shares the WuWa planner's look; its source line holds more (domain, days, open today), so it wraps in whole pieces */
+.gp-plan .wp-item small{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;min-width:0}.gp-plan .wp-item small .ftoday{white-space:nowrap}.gp-plan .wp-port .lab-face,.gp-plan .wp-opt .lab-face{flex:none}
