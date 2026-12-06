@@ -1,7 +1,7 @@
 {
  "format": "pawpixl-banners/1",
  "v": 1,
- "updated": "2026-11-25T18:14:05.786Z",
+ "updated": "2026-12-06T15:37:49.412Z",
  "phases": [
   {
    "id": "bmwh800jq4dj",
@@ -26,7 +26,7 @@
    "id": "bmwh7wf4f0zd",
    "label": "7.3 Phase 1",
    "start": "2026-12-16T21:32",
-   "end": "2027-01-06T21:33",
+   "end": "2027-01-05T21:33",
    "sync": true,
    "chars": [
     {
@@ -37,6 +37,25 @@
     {
      "id": "danica",
      "name": "Danica",
+     "rerun": false
+    }
+   ]
+  },
+  {
+   "id": "bmxc0849jjrl",
+   "label": "7.3 Phase 2",
+   "start": "2027-01-05T10:36",
+   "end": "2027-01-26T10:37",
+   "sync": false,
+   "chars": [
+    {
+     "id": "varka",
+     "name": "Varka",
+     "rerun": false
+    },
+    {
+     "id": "nicole",
+     "name": "Nicole",
      "rerun": false
     }
    ]

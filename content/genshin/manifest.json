@@ -1,7 +1,7 @@
 {
  "v": 1,
  "game": "genshin",
- "at": "2026-12-06T15:35:55.555Z",
+ "at": "2026-12-06T15:37:52.631Z",
  "files": {
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.t.webp": "353b97be0016cbdbf9e6521877334b31e292b71b",
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.webp": "3c029835611f00546f7e9647c565bf3b777f228b",
@@ -14,7 +14,7 @@
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/og.jpg": "e57e2303260049a77358f066d498f6f2b105a17b",
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/zh-1.t.webp": "8345581c7092ecade6eade1d71feba2f4179c629",
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/zh-1.webp": "a61036e64041110da4e4c357ef0fb458355aa83e",
-  "content/genshin/banners.json": "a15754f06ccc3eab85187a2ba1730a62e73050ad",
+  "content/genshin/banners.json": "6bc3f03aecb2614853cf27d8d86da7841a298a05",
   "content/genshin/birthdays.json": "2274c0673c997bee7ee6cb13dd9f01a996f9e013",
   "content/genshin/builds/aino/261203-223046/ar-1.t.webp": "77b62d67b97a81258e0a63c82077666efbee3b34",
   "content/genshin/builds/aino/261203-223046/ar-1.webp": "7bd83973a89d8b2deb18707649ee855c393d7567",
