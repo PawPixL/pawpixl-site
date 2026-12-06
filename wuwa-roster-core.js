@@ -18,6 +18,8 @@ const LABEL = { hp: 'HP', hp_percent: 'HP%', attack: 'ATK', attack_percent: 'ATK
   resonance_skill_damage_bonus: 'Resonance Skill DMG Bonus', resonance_liberation_damage_bonus: 'Resonance Liberation DMG Bonus',
   aero_damage_bonus: 'Aero DMG Bonus', electro_damage_bonus: 'Electro DMG Bonus', fusion_damage_bonus: 'Fusion DMG Bonus', glacio_damage_bonus: 'Glacio DMG Bonus',
   havoc_damage_bonus: 'Havoc DMG Bonus', spectro_damage_bonus: 'Spectro DMG Bonus' };
+const ESUM = ['hp', 'attack', 'def', 'energy_regen', 'crit_rate', 'crit_damage', 'healing_bonus', 'basic_attack_damage_bonus', 'heavy_attack_damage_bonus', 'resonance_skill_damage_bonus', 'resonance_liberation_damage_bonus',
+  'aero_damage_bonus', 'electro_damage_bonus', 'fusion_damage_bonus', 'glacio_damage_bonus', 'havoc_damage_bonus', 'spectro_damage_bonus'];
 const ECHO_MAX_LV = { 2: 10, 3: 15, 4: 20, 5: 25 };
 const ECHO_SUB_SLOTS = { 2: 2, 3: 3, 4: 4, 5: 5 };
 const MAX_ECHO_COST = 12, MAX_ECHOES = 5;
@@ -55,6 +57,11 @@ function cleanRes(id, r, X) {
   if (Array.isArray(r.echoes)) { const e = r.echoes.filter(x => typeof x === 'string' && x).slice(0, MAX_ECHOES); if (e.length) o.echoes = e; }
   if (typeof r.mainEcho === 'string' && r.mainEcho) o.mainEcho = r.mainEcho;
   if (isObj(r.panel)) { const p = {}; PANEL.forEach(k => { const v = num(r.panel[k]); if (v != null && v >= 0) p[k] = v; }); if (Object.keys(p).length) o.panel = p; }
+  /* what the five Echoes add together, as the game's own Echo screen totals them (from the PawPixl WuWa Reader, or typed).
+     Used only when the Echoes themselves are not saved one by one. sets: the Sonata sets worn and how many pieces. */
+  if (isObj(r.echoSum)) { const st = isObj(r.echoSum.stats) ? r.echoSum.stats : {}, sm = {}; ESUM.forEach(k => { const v = num(st[k]); if (v != null && v >= 0 && v < 1e6) sm[k] = Math.round(v * 100) / 100; });
+    const sets = (Array.isArray(r.echoSum.sets) ? r.echoSum.sets : []).filter(x => isObj(x) && X.S[x.id]).slice(0, 3).map(x => ({ id: x.id, n: int(x.n, 1, 5, 2) }));
+    if (Object.keys(sm).length || sets.length) o.echoSum = Object.assign({ stats: sm }, sets.length ? { sets } : {}); }
   if (typeof r.note === 'string' && r.note.trim()) o.note = r.note.trim().slice(0, 300);
   if (isObj(r.src) && typeof r.src.kind === 'string') o.src = { kind: String(r.src.kind).slice(0, 40), at: String(r.src.at || '').slice(0, 30) };
   if (r.at) o.at = Number(r.at) || 0;
@@ -199,6 +206,6 @@ function readResonator(doc, id, X) {
 }
 const readTeams = doc => doc.teams.map(t => ({ name: t.name, members: t.members.slice(), favorite: !!t.fav, from: t.from || null }));
 
-return { FORMAT, VERSION, GAME, ASC_CAP, FORTE, FORTE_N, OWN, SUBS, PANEL, LABEL, ECHO_MAX_LV, ECHO_SUB_SLOTS, MAX_ECHO_COST, MAX_ECHOES,
+return { FORMAT, VERSION, GAME, ASC_CAP, FORTE, FORTE_N, OWN, SUBS, PANEL, ESUM, LABEL, ECHO_MAX_LV, ECHO_SUB_SLOTS, MAX_ECHO_COST, MAX_ECHOES,
   blank, index, clean, cleanRes, cleanWeapon, cleanEcho, cleanTeam, cleanBuild, checkEcho, checkLoadout, holder, sonataActive, toFile, readFile, plan, apply, readResonator, readTeams, uid, roverShared };
 });
