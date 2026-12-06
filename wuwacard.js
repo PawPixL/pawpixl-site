@@ -359,8 +359,12 @@ async function images(base,D){const keys={};const G=D.guide,F=D.facts||{};const 
  const head=id=>{if(has('res/'+id))add('h-'+id,'res/'+id);else add('h-'+id,'res/'+id+'-head')};head(G.resonatorId);teamsOf(G).forEach(t=>t.teammates.forEach(m=>head(m.resonatorId)));
  G.builds.forEach(b=>{b.weapons.forEach(w=>add('w-'+w.weaponId,'weapons/'+w.weaponId));(b.echoBuilds||[]).forEach(e=>{add('e-'+e.mainEchoId,'echoes/'+e.mainEchoId);(e.sonataSets||[]).concat(...(e.alternatives||[]).map(a=>a.sonataSets||[])).forEach(s=>s&&add('s-'+s.sonataId,'sonata/'+s.sonataId))})});
  matList(D).forEach(it=>add('m-'+it.id,'mats/'+it.id));((D.slots&&D.slots.slots)||[]).forEach(z=>{if(z.item)add('m-'+z.item.id,'mats/'+z.item.id)});
+ /* materials that are not announced yet (upcoming Resonators): a drawn question mark on the rarity colour, never a real item's icon */
+ const tbd=[];matList(D).forEach(it=>{if(/^tbd-/.test(it.id))tbd.push(it.id)});((D.slots&&D.slots.slots)||[]).forEach(z=>{if(z.item&&/^tbd-/.test(z.item.id))tbd.push(z.item.id)});
  for(const [k] of FB){const s=(F.skills||[]).find(z=>z.type===FT[k]);if(s&&s.icon){const nm2=s.icon.replace(/^SP_Icon/,'');add('sk-'+k,'skills/'+G.resonatorId+'/'+(has('skills/'+G.resonatorId+'/'+nm2)?nm2:s.icon))}}
- const I={};await Promise.all(Object.entries(keys).map(([k,u])=>new Promise(res=>{const im=new Image();im.onload=()=>{I[k]=im;res()};im.onerror=()=>res();im.src=u})));return I}
+ const I={};await Promise.all(Object.entries(keys).map(([k,u])=>new Promise(res=>{const im=new Image();im.onload=()=>{I[k]=im;res()};im.onerror=()=>res();im.src=u})));
+ G.builds.forEach(b=>b.weapons.forEach(x=>{const wd=(D.weapons||{})[x.weaponId];if(wd&&wd.up&&!I['w-'+x.weaponId])tbd.push('w:'+x.weaponId)}));
+ tbd.forEach(id0=>{const wq=/^w:/.test(id0),id=wq?id0.slice(2):id0,key=(wq?'w-':'m-')+id;if(I[key])return;const q=wq?((D.weapons||{})[id]||{}).r||5:((D.mats||{})[id]||{}).q||1,col={1:'#8d95a8',2:'#5fb37a',3:'#5a9be0',4:'#a678e6',5:'#e0a83c'}[q]||'#8d95a8',c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#141a2e';x.beginPath();x.roundRect(4,4,120,120,22);x.fill();x.lineWidth=5;x.setLineDash([12,8]);x.strokeStyle=col;x.stroke();x.setLineDash([]);x.fillStyle=col;x.font='800 78px Poppins,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('?',64,70);I[key]=c});return I}
 async function fonts(){try{await Promise.all([document.fonts.load('400 40px Anton'),document.fonts.load('800 20px Poppins'),document.fonts.load('700 20px Poppins'),document.fonts.load('600 20px Poppins')])}catch(e){}}
 const api={FORMATS,draw,images,fonts,palette:C};
 if(typeof module!=='undefined')module.exports=api;else root.PPWuwaCard=api;

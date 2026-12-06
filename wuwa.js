@@ -11,8 +11,14 @@ const ELS=Object.keys(WEL),WT=['Broadblade','Sword','Pistols','Gauntlets','Recti
 const theme=()=>{document.documentElement.dataset.game='wuwa';const r=document.documentElement.style;r.setProperty('--e0','#19c4b0');r.setProperty('--e1','#46e0b5');r.setProperty('--e2','#d8b56a')};
 const pv=()=>{try{return localStorage.getItem('pp.wuwapv')==='1'}catch(e){return false}};
 const C={};const B='/content/wuwa/';
-const get=async p=>{if(C[p])return C[p];const r=await fetch(B+p,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return(C[p]=await r.json())};
-const db=k=>get('db/'+k+'.json').then(d=>d.list).catch(()=>[]);
+const getRaw=async p=>{if(C[p])return C[p];const r=await fetch(B+p,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return(C[p]=await r.json())};
+/* Upcoming Resonators: an optional list the Studio publishes beside the database (content/wuwa/upcoming.json, rules in
+   wuwa-upcoming-core.js). A released entry in the database always wins. With no list, nothing here changes anything. */
+let UPD=null;const upDoc=()=>UPD||(UPD=(async()=>{try{const r=await fetch(B+'upcoming.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();if(!j||(!(j.resonators||[]).length&&!Object.keys(j.aliases||{}).length&&!(j.weapons||[]).length))throw 0;if(!window.PPWuwaUp)await lsrc('/wuwa-upcoming-core.js');return window.PPWuwaUp.clean(j)}catch(e){return{v:1,resonators:[],weapons:[],aliases:{},none:1}}})());
+const get=async p=>{const m=/^db\/resonators\/([a-z0-9-]+)\.json$/.exec(p);if(m){const U=await upDoc();if(!U.none&&window.PPWuwaUp.find(U,m[1])){try{return await getRaw(p)}catch(e){if(C['up:'+p])return C['up:'+p];const pat=await getRaw('db/resonators/'+window.PPWuwaUp.PATTERN+'.json'),ML=await db('materials'),d=window.PPWuwaUp.detail(U,m[1],pat,new Map(ML.map(x=>[x.id,x])));if(!d)throw e;return(C['up:'+p]=d)}}}return getRaw(p)};
+const db=k=>getRaw('db/'+k+'.json').then(d=>d.list).catch(()=>[]).then(async L=>{if(k!=='resonators'&&k!=='weapons'&&k!=='materials')return L;const U=await upDoc();return U.none||(k==='materials'&&!U.resonators.length)?L:window.PPWuwaUp.merge(k,L,U)});
+/* a Resonator that was linked on release: the old address goes to the new one */
+const upAlias=async id=>{const U=await upDoc();if(U.none)return id;const to=window.PPWuwaUp.resolve(U,id);return to};
 const map=L=>Object.fromEntries(L.map(x=>[x.id,x]));
 const guides=()=>get('guides/index.json').then(d=>d.guides.filter(g=>g.status==='published'||pv())).catch(()=>[]);
 const art=()=>get('art/index.json').then(d=>d.files||{}).catch(()=>({}));
@@ -332,8 +338,11 @@ async function echoes(){theme();nav('echoes');H.meta('Wuthering Waves Echoes','W
  return dirHTML({key:'echoes',title:'Echoes',what:'Echoes',typeLabel:'Echo cost',sub:'<span>'+E.length+'</span> <span>Echoes. Tap one for its Sonata sets and where it comes from.</span>',types:[4,3,1].filter(c=>E.some(e=>e.cost===c)).map(c=>[String(c),c+'-cost']),
   cards:L.map(e=>{const st=e.sets||[];return{href:'/wuwa/echoes/'+e.id,ic:dbic(A,'echoes/'+e.id,e.cost===4?5:e.cost===3?4:3,''),n:e.n,small:(e.cost?e.cost+'-cost':'cost being checked')+(st.length?' · '+nm(SN,st[0])+(st.length>1?' +'+(st.length-1):''):''),t:String(e.cost||''),r:0}})})}
 
-async function page(parts){const h=await page0(parts),k=({shops:'sources'})[parts[1]]||parts[1];return typeof h==='string'&&RES.some(([x])=>x===k)&&!/That page isn’t here/.test(h)&&!/class="dbtabs"/.test(h)?resNav(k)+h:h}
+async function page(parts){let h=await page0(parts);const k=({shops:'sources'})[parts[1]]||parts[1];
+ /* a guide for a Resonator that is not released yet says so, once, at the top */
+ if((parts[1]==='guides'||parts[1]==='builds')&&parts[2]&&typeof h==='string'&&!/That page isn’t here/.test(h)){const U=await upDoc();let G=null;try{G=C['guides/'+parts[2]+'.json']}catch(e){}const u=!U.none&&G&&window.PPWuwaUp.find(U,G.resonatorId);if(u&&!(await getRaw('db/resonators.json').then(d=>d.list.some(x=>x.id===u.id)).catch(()=>false)))h='<div class="panel ww-upnote" id="wwUpNote" role="note"><b>Upcoming Resonator</b> <small class="pp-tag">Preview</small><p class="muted" style="margin:6px 0 0">'+esc(u.n)+' is not released yet'+(u.ver?' (expected in version '+esc(u.ver)+')':'')+'. This guide is an early look and will change. Materials marked “not announced” are placeholders, and skills and Resonance Chain details are added on release.</p></div>'+h}return typeof h==='string'&&RES.some(([x])=>x===k)&&!/That page isn’t here/.test(h)&&!/class="dbtabs"/.test(h)?resNav(k)+h:h}
 async function page0(parts){const p=parts.slice(1);PAGE=null;
+ if((p[0]==='guides'||p[0]==='builds'||p[0]==='resonators')&&p[1]){const to=await upAlias(p[1]);if(to!==p[1]){try{history.replaceState({},'','/wuwa/'+p[0]+'/'+to+(p[2]?'/'+p.slice(2).join('/'):''))}catch(e){}p[1]=to}}
  if(!p.length)return home();
  /* Team Lab is not open yet: its address, and anything under it, shows a quiet coming-soon page. Saved teams live in My Teams and are untouched. */
  if(p[0]==='teamlab'){theme();nav('roster');H.meta('WuWa Team Lab: coming soon','The Wuthering Waves Team Lab is being built. My Teams already saves your three-Resonator teams.');try{let m=document.querySelector('meta[name=robots]');if(!m){m=document.createElement('meta');m.name='robots';document.head.appendChild(m)}m.content='noindex'}catch(e){}return'<section class="ww ww-soon" id="wwTeamLabSoon"><div class="panel" style="max-width:640px;margin:40px auto;text-align:center;padding:34px 24px"><div class="eyebrow">Wuthering Waves</div><h1 class="disp" style="font-size:clamp(28px,4vw,40px);margin:8px 0">Team Lab <small class="pp-tag">Coming soon</small></h1><p class="muted">Team Lab will show how three Resonators work together. It is still being built and checked, so it is not open yet.</p><p class="muted">Your saved teams are safe in My Teams.</p><p style="margin-top:18px"><a class="btn" href="/wuwa/teams" data-link>My Teams</a></p></div></section>'}
@@ -509,7 +518,7 @@ function cardTabs(m){const T=[...m.querySelectorAll('[data-wwcard]')];if(!T.leng
  const dl=m.querySelector('#wwdl');if(dl){const old=dl.onclick;dl.onclick=e=>{if(!img.hidden&&img.src){const a=document.createElement('a');a.href=img.src;a.download='PawPixl-'+PAGE.D.guide.slug+'-'+(T.find(x=>x.getAttribute('aria-selected')==='true')||{}).dataset.wwcard+'.webp';document.body.appendChild(a);a.click();a.remove()}else if(old)old(e)}}}
 
 /* My WuWa Roster / My Teams: loaded only on those pages (wuwa-roster-core.js rules + wuwa-roster.js UI). */
-const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc5646';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc5648';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 let ROS=null;
 /* WuWa Build Lab launch switch. false: not linked anywhere, and its address is 'not here' unless this browser opened /wuwa/buildlab?preview=1 (the owner's private look). Set to true to launch. */
 const WUWA_LAB_LIVE=false;
