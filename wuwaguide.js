@@ -358,7 +358,11 @@ function validate(g, db, opt) {
   if (g.chain != null) {
     const c = g.chain;
     if (!isObj(c)) err('chain', 'Must be an object');
-    else { for (const k of Object.keys(c.analysis || {})) if (!/^[1-6]$/.test(k) || !str(c.analysis[k], 400)) err('chain.analysis.' + k, 'Analysis is for nodes 1–6, as short text');
+    else { if (c.analysis != null && !isObj(c.analysis)) err('chain.analysis', 'Must be an object with keys "1" to "6", one per Resonance Chain node');
+      else for (const k of Object.keys(c.analysis || {})) { const v = c.analysis[k];
+        if (!/^[1-6]$/.test(k)) err('chain.analysis.' + k, k === '0' ? 'There is no node 0. Analysis keys are "1" to "6", one per Resonance Chain node. Thoughts about staying at S0 go in chain.stopWhy' : 'Analysis keys are "1" to "6", one per Resonance Chain node. "' + k + '" is not one of them');
+        else if (typeof v !== 'string') err('chain.analysis.' + k, 'Must be text (it is ' + (Array.isArray(v) ? 'a list' : v === null ? 'empty' : typeof v) + ')');
+        else if (!str(v, 400)) err('chain.analysis.' + k, v.length > 400 ? 'Too long: ' + v.length + ' characters, the limit is 400' : 'Analysis is for nodes 1–6, as short text'); }
       if (c.stop != null && !(arr(c.stop).length && arr(c.stop).every(n => Number.isInteger(n) && n >= 0 && n <= 6))) err('chain.stop', 'Stopping points are 0–6');
       if (c.sel != null && !arr(c.sel).every(n => Number.isInteger(n) && n >= 1 && n <= 6)) err('chain.sel', 'Chosen nodes are 1–6'); }
   }

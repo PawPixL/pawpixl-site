@@ -335,6 +335,8 @@ async function echoes(){theme();nav('echoes');H.meta('Wuthering Waves Echoes','W
 async function page(parts){const h=await page0(parts),k=({shops:'sources'})[parts[1]]||parts[1];return typeof h==='string'&&RES.some(([x])=>x===k)&&!/That page isn’t here/.test(h)&&!/class="dbtabs"/.test(h)?resNav(k)+h:h}
 async function page0(parts){const p=parts.slice(1);PAGE=null;
  if(!p.length)return home();
+ /* Team Lab is not open yet: its address, and anything under it, shows a quiet coming-soon page. Saved teams live in My Teams and are untouched. */
+ if(p[0]==='teamlab'){theme();nav('roster');H.meta('WuWa Team Lab: coming soon','The Wuthering Waves Team Lab is being built. My Teams already saves your three-Resonator teams.');try{let m=document.querySelector('meta[name=robots]');if(!m){m=document.createElement('meta');m.name='robots';document.head.appendChild(m)}m.content='noindex'}catch(e){}return'<section class="ww ww-soon" id="wwTeamLabSoon"><div class="panel" style="max-width:640px;margin:40px auto;text-align:center;padding:34px 24px"><div class="eyebrow">Wuthering Waves</div><h1 class="disp" style="font-size:clamp(28px,4vw,40px);margin:8px 0">Team Lab <small class="pp-tag">Coming soon</small></h1><p class="muted">Team Lab will show how three Resonators work together. It is still being built and checked, so it is not open yet.</p><p class="muted">Your saved teams are safe in My Teams.</p><p style="margin-top:18px"><a class="btn" href="/wuwa/teams" data-link>My Teams</a></p></div></section>'}
  if((p[0]==='roster'||p[0]==='teams'||p[0]==='create'||p[0]==='planner'||(p[0]==='buildlab'&&window.PPWuwaLabOn()))&&p.length===1)return roster(p[0]);
  if(p[0]==='guides'&&p.length===1)return hub();
  if(p[0]==='builds'&&p.length===1)return builds();
@@ -507,7 +509,7 @@ function cardTabs(m){const T=[...m.querySelectorAll('[data-wwcard]')];if(!T.leng
  const dl=m.querySelector('#wwdl');if(dl){const old=dl.onclick;dl.onclick=e=>{if(!img.hidden&&img.src){const a=document.createElement('a');a.href=img.src;a.download='PawPixl-'+PAGE.D.guide.slug+'-'+(T.find(x=>x.getAttribute('aria-selected')==='true')||{}).dataset.wwcard+'.webp';document.body.appendChild(a);a.click();a.remove()}else if(old)old(e)}}}
 
 /* My WuWa Roster / My Teams: loaded only on those pages (wuwa-roster-core.js rules + wuwa-roster.js UI). */
-const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc5645';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const lsrc=src=>new Promise((ok,no)=>{if(document.querySelector('script[data-src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src+'?v=rc5646';s.dataset.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 let ROS=null;
 /* WuWa Build Lab launch switch. false: not linked anywhere, and its address is 'not here' unless this browser opened /wuwa/buildlab?preview=1 (the owner's private look). Set to true to launch. */
 const WUWA_LAB_LIVE=false;

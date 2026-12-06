@@ -3114,3 +3114,12 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .ww-lab .lab-ed .cform{margin-top:10px}.ww-lab .lab-ed select{background-color:#141a2b}
 /* Genshin Farming Planner: shares the WuWa planner's look; its source line holds more (domain, days, open today), so it wraps in whole pieces */
 .gp-plan .wp-item small{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;min-width:0}.gp-plan .wp-item small .ftoday{white-space:nowrap}.gp-plan .wp-port .lab-face,.gp-plan .wp-opt .lab-face{flex:none}
+
+/* small state labels on tool links: Beta, Soon */
+.pp-tag{display:inline-block;font:700 10px/1 Poppins,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:999px;border:1px solid currentColor;opacity:.8;vertical-align:middle;margin-left:4px}.pp-soon{opacity:.72}
+
+/* WuWa Build Lab: calculation coverage chip */
+.lab-cover{display:inline-block;position:relative;font:700 12px/1.2 Poppins,system-ui,sans-serif;border-radius:999px;padding:5px 10px;border:1px solid rgba(255,255,255,.22)}
+.lab-cover.full{color:#7fe3a6;border-color:rgba(127,227,166,.5)}.lab-cover.partial,.lab-cover.unsupported{color:#f2c86b;border-color:rgba(242,200,107,.55)}
+.lab-cover summary{cursor:pointer;list-style:none}.lab-cover summary::-webkit-details-marker{display:none}.lab-cover summary::after{content:' ▾'}
+.lab-coverp{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(340px,86vw);background:var(--card,#141a2e);color:var(--tx,#e8ecf8);border:1px solid var(--ln,#2a3350);border-radius:12px;padding:10px 12px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.45)}.lab-coverp p{margin:4px 0;font-size:13px;line-height:1.45}
