@@ -46,6 +46,14 @@ const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
 const str = (x, n) => typeof x === 'string' && x.length <= (n || 2000);
 const optStr = (x, n) => x == null || str(x, n);
 const arr = x => Array.isArray(x) ? x : [];
+/* Task 04: the teams one build shows, in order. A build lists its own teams in teamIds (at most TEAM_SLOTS; a team can be shared
+   by several builds). A build without teamIds (older single-build guides) shows every team, as before. */
+/* Older guides (Lily included) give each build one teamId, its main team, and show all three teams on every card. A guide uses
+   per-build team lists when it says so (teamsPerBuild: true, set by the Studio on any team assignment and on new guides),
+   or, for files made before that flag, when it has more than three teams or any build lists more than one team. */
+function perBuild(g) { return (!!g && g.teamsPerBuild === true) || arr(g && g.recommendedTeams).filter(Boolean).length > TEAM_SLOTS || arr(g && g.builds).some(b => b && arr(b.teamIds).length > 1); }
+function teamsFor(g, bid) { const bs = arr(g && g.builds), b = (bid != null && bs.find(x => x && x.id === bid)) || bs.find(x => x && x.default) || bs[0] || {}, T = arr(g && g.recommendedTeams).filter(Boolean);
+  return perBuild(g) && Array.isArray(b.teamIds) && b.teamIds.length ? b.teamIds.map(id => T.find(t => t.id === id)).filter(Boolean) : T; }
 function index(db) {   /* db = {resonators:[...], weapons, echoes, sonata, materials} lists from content/wuwa/db */
   const m = {}; for (const k of ['resonators', 'weapons', 'echoes', 'sonata', 'materials']) { m[k] = new Map(); for (const x of arr(db && db[k])) m[k].set(x.id, x); }
   m.genshin = new Set(arr(db && db.genshinIds));
@@ -86,6 +94,7 @@ function shape() {
       substatPriorities: T.a(T.e(SUBSTATS)), substatText: T.s(90, { desc: 'your own wording for the SUBSTATS line on the card (default: the priorities joined with >)' }), teamIds: T.a(T.s(32)),
       statTargets: T.a(T.o({ stat: T.e(TARGET_STATS.concat(['custom'])), label: T.s(40), unit: T.e(['%', '', 'flat']), minimum: T.n(0, 1e6, { nullable: true }), maximum: T.n(0, 1e6, { nullable: true }), exact: T.n(0, 1e6, { nullable: true }), priority: T.e(TARGET_PRIORITY, { nullable: true }), enabled: T.b(), note: T.s(300) }, ['stat']))
     }, ['id', 'name']), { minItems: 1 }),
+    teamsPerBuild: T.b({ desc: 'true: each build shows exactly the teams in its teamIds (set by the Studio when you assign teams). Older guides without it keep their old display.' }),
     recommendedTeams: T.a(T.o({ id: T.s(32, { pattern: LOCAL.source }), title: T.s(50), labels: T.a(T.s(24, { suggest: TEAM_TAGS })), purpose: T.s(60), featuredResonatorId: T.ref('resonators', { desc: 'must equal resonatorId' }), featuredRole: T.s(30),
       teammates: T.a(T.o({ resonatorId: T.ref('resonators', { allowEmpty: true }), role: T.s(30, { suggest: TEAM_ROLES }) }), { minItems: 2, maxItems: 2 }), description: T.s(900), rotationNotes: T.s(900),
       substitutes: T.a(T.o({ forResonatorId: T.ref('resonators'), resonatorIds: T.a(T.ref('resonators')), note: T.s(300) }, ['forResonatorId', 'resonatorIds'])),
@@ -231,7 +240,10 @@ function validate(g, db, opt) {
       if (t.priority != null && !TARGET_PRIORITY.includes(t.priority)) err(Q + '.priority', 'Priority must be high, medium, situational or low');
       if (!optStr(t.note, 300)) err(Q + '.note', 'Note too long');
     });
-    arr(b.teamIds).forEach((t, i) => { if (!teamIds.has(t)) err(`${P}.teamIds[${i}]`, `Team "${t}" isn't one of the recommended teams`); });
+    { const tl = arr(b.teamIds);
+      tl.forEach((t, i) => { if (!teamIds.has(t)) err(`${P}.teamIds[${i}]`, `Team "${t}" isn't one of the recommended teams`); });
+      if (tl.length > TEAM_SLOTS) err(`${P}.teamIds`, `At most ${TEAM_SLOTS} teams per build (${b.name || b.id || 'this build'} has ${tl.length})`);
+      if (new Set(tl).size !== tl.length) err(`${P}.teamIds`, `The same team is listed twice for ${b.name || b.id || 'this build'}`); }
   });
   function checkEcho(e, Q, full) {
     const layout = arr(e.costLayout);
@@ -270,16 +282,22 @@ function validate(g, db, opt) {
 
   /* teams: four editorial slots; each team is exactly three different Resonators, the guide's own Resonator first */
   const teams = arr(g.recommendedTeams), tids = new Set();
-  if (teams.length > TEAM_SLOTS) err('recommendedTeams', `At most ${TEAM_SLOTS} teams (the guide shows three)`);
-  const shown = teams.filter(t => t && t.reviewed).length;
-  if (shown < TEAM_SLOTS) (opt.publish ? warn : warn)('recommendedTeams', `${shown} of ${TEAM_SLOTS} team slots are reviewed; only reviewed teams are shown`);
+  /* Task 04: three teams per build, not per guide. Builds list their teams in teamIds; a build without teamIds shows every team,
+     so a guide with more than three teams needs teamIds on every build. Nothing is ever cut off: too many is an error. */
+  const shown = teams.filter(t => t && t.reviewed).length, BLD = builds.map((b, bi) => ({ b, bi })).filter(x => isObj(x.b)), many = BLD.length > 1;
+  if (teams.length > TEAM_SLOTS) BLD.filter(x => !arr(x.b.teamIds).length).forEach(x => err(`builds[${x.bi}].teamIds`, `This guide has ${teams.length} teams, so ${x.b.name || x.b.id || 'each build'} must list its own teams in teamIds (at most ${TEAM_SLOTS} per build)`));
+  if (perBuild(g) && BLD.length && BLD.every(x => arr(x.b.teamIds).length)) teams.forEach((t, i) => { if (t && t.id && !BLD.some(x => arr(x.b.teamIds).includes(t.id))) warn(`recommendedTeams[${i}]`, `Team "${t.id}" isn't assigned to any build, so it is never shown`); });
+  BLD.forEach(({ b, bi }) => { const T = teamsFor(g, b.id).slice(0, TEAM_SLOTS), sh = T.filter(t => t.reviewed).length, pre = many ? (b.name || b.id) + ': ' : '', P = arr(b.teamIds).length ? `builds[${bi}].teamIds` : 'recommendedTeams';
+    if (sh < TEAM_SLOTS) warn(P, `${pre}${sh} of ${TEAM_SLOTS} team slots are reviewed; only reviewed teams are shown`); });
   /* owner rule (3 Dec 2026): every guide fills all three team slots so the card is never half empty.
      Slots 1 and 2 are Premium teams, slot 3 is a free-to-play Budget team. Hard error on publish, warning on drafts. */
+  /* the same rule, applied to each build's own three teams (Task 04) */
   { const R = opt.publish ? err : warn, lab = t => (t && Array.isArray(t.labels)) ? t.labels : [];
-    if (teams.length !== TEAM_SLOTS || shown !== TEAM_SLOTS) R('recommendedTeams', `Team rule: all ${TEAM_SLOTS} teams are needed (${shown} reviewed): two Premium teams, then a Budget team`);
-    [0, 1].forEach(i => { if (teams[i] && !lab(teams[i]).includes('Premium')) R(`recommendedTeams[${i}].labels`, `Team rule: team ${i + 1} must be labelled Premium`); });
-    if (teams[2] && !lab(teams[2]).includes('Budget')) R('recommendedTeams[2].labels', 'Team rule: team 3 must be the free-to-play team, labelled Budget');
-    teams.forEach((t, i) => { if (i < 2 && lab(t).includes('Budget')) R(`recommendedTeams[${i}].labels`, 'Team rule: the Budget team goes in slot 3'); }); }
+    BLD.forEach(({ b }) => { const T = teamsFor(g, b.id).slice(0, TEAM_SLOTS), sh = T.filter(t => t.reviewed).length, pre = many ? (b.name || b.id) + ': ' : '', at = t => `recommendedTeams[${teams.indexOf(t)}].labels`;
+      if (T.length !== TEAM_SLOTS || sh !== TEAM_SLOTS) R(arr(b.teamIds).length ? `builds[${builds.indexOf(b)}].teamIds` : 'recommendedTeams', `${pre}Team rule: all ${TEAM_SLOTS} teams are needed (${sh} reviewed): two Premium teams, then a Budget team`);
+      [0, 1].forEach(i => { if (T[i] && !lab(T[i]).includes('Premium')) R(at(T[i]), `${pre}Team rule: team ${i + 1} must be labelled Premium`); });
+      if (T[2] && !lab(T[2]).includes('Budget')) R(at(T[2]), `${pre}Team rule: team 3 must be the free-to-play team, labelled Budget`);
+      T.forEach((t, i) => { if (i < 2 && lab(t).includes('Budget')) R(at(t), `${pre}Team rule: the Budget team goes in slot 3`); }); }); }
   teams.forEach((t, i) => {
     const P = `recommendedTeams[${i}]`;
     if (t == null) return;
@@ -381,7 +399,7 @@ function validate(g, db, opt) {
 function blankForte() { const o = {}; for (const f of FORTE) o[f.k] = { priority: 'normal', targetLevel: null, note: '' }; return o; }
 function blankTeam(me, n) { return { id: 'team-0' + n, title: '', labels: [], purpose: '', featuredResonatorId: me, featuredRole: '', teammates: [{ resonatorId: '', role: '' }, { resonatorId: '', role: '' }], description: '', rotationNotes: '', substitutes: [], strengths: [], limitations: [], reviewed: false }; }
 function blankBuild(n) { return { id: 'build-0' + n, name: 'Build ' + n, role: '', tags: [], default: n === 1, for: '', weapons: [], weaponNote: '', echoBuilds: [{ id: 'echo-01', label: 'Recommended', mainEchoId: '', mainEchoSlot: 0, altMainEchoIds: [], sonataSets: [], costLayout: [4, 3, 3, 1, 1], notes: '', alternatives: [] }], echoMainStats: { cost4: { recommended: [], alternatives: [], ordered: false, note: '' }, cost3: { recommended: [], alternatives: [], ordered: false, note: '' }, cost1: { recommended: [], alternatives: [], ordered: false, note: '' } }, substatPriorities: [], statTargets: [], teamIds: [] }; }
-function blank(res, ver) { return { schemaVersion: SCHEMA, game: GAME, resonatorId: res, slug: res, gameVersion: ver || '', status: 'draft', lastReviewed: null, author: 'PawPixl', summary: '', overview: '', pros: [], cons: [], tags: [], builds: [blankBuild(1)], recommendedTeams: [1, 2, 3].map(n => blankTeam(res, n)), fortePriority: blankForte(), forteSummary: '', forteNote: '', outroNote: '', chain: { analysis: {}, stop: [0], stopWhy: '' }, materials: { goal: { level: 90, forte: 10 }, ascension: { source: 'verified-game-data' }, forte: { source: 'verified-game-data' }, inherentSkills: { source: 'verified-game-data', complete: false }, overrides: [], farming: {}, notes: [] }, editorialNotes: [], sources: [] }; }
+function blank(res, ver) { return { schemaVersion: SCHEMA, game: GAME, resonatorId: res, slug: res, gameVersion: ver || '', teamsPerBuild: true, status: 'draft', lastReviewed: null, author: 'PawPixl', summary: '', overview: '', pros: [], cons: [], tags: [], builds: [blankBuild(1)], recommendedTeams: [1, 2, 3].map(n => blankTeam(res, n)), fortePriority: blankForte(), forteSummary: '', forteNote: '', outroNote: '', chain: { analysis: {}, stop: [0], stopWhy: '' }, materials: { goal: { level: 90, forte: 10 }, ascension: { source: 'verified-game-data' }, forte: { source: 'verified-game-data' }, inherentSkills: { source: 'verified-game-data', complete: false }, overrides: [], farming: {}, notes: [] }, editorialNotes: [], sources: [] }; }
 
 /* ---------- materials from the database ----------
    facts.mats = {ascension:[{id,q}], forte:[{id,q}], inherent:null}. Overrides replace one item's quantity, never silently. */
@@ -459,7 +477,7 @@ function slots(g, facts, I, goal) {
   return { slots: SLOT_KEYS.map(([k, label]) => ({ key: k, label, item: S[k] || null, state: S[k] ? 'filled' : ((k === 'exp' && !E) || /^build/.test(k)) ? 'missing' : 'empty', group: /^build/.test(k) ? 'build' : 'character' })), overflow: extra, M: R.M };
 }
 /* older files: a 4-slot team list whose extra slots are empty becomes 3 slots; a filled 4th team is left for the checks to refuse */
-function normalize(g) { if (g && Array.isArray(g.recommendedTeams) && g.recommendedTeams.length > TEAM_SLOTS) { const L = g.recommendedTeams.slice(); while (L.length > TEAM_SLOTS) { const i = L.findIndex((t, j) => j >= 0 && (!t || (!t.reviewed && !(t.title || '').trim() && arr(t.teammates).every(m => !m || !m.resonatorId)))); if (i < 0) break; L.splice(i, 1); } g.recommendedTeams = L; } return g; }
+function normalize(g) { if (g && Array.isArray(g.recommendedTeams) && g.recommendedTeams.length > TEAM_SLOTS && !arr(g.builds).some(b => b && arr(b.teamIds).length)) {   /* never touches a guide whose builds list their own teams (Task 04) */ const L = g.recommendedTeams.slice(); while (L.length > TEAM_SLOTS) { const i = L.findIndex((t, j) => j >= 0 && (!t || (!t.reviewed && !(t.title || '').trim() && arr(t.teammates).every(m => !m || !m.resonatorId)))); if (i < 0) break; L.splice(i, 1); } g.recommendedTeams = L; } return g; }
 
 /* ---------- migration: v2 draft guide (Phase 2 A) -> schema 1.0 ---------- */
 const LABEL2STAT = { 'hp': 'hp', 'hp%': 'hp_percent', 'atk': 'atk', 'atk%': 'attack_percent', 'def': 'def', 'def%': 'def_percent', 'crit rate': 'crit_rate', 'crit dmg': 'crit_damage', 'energy regen': 'energy_regen', 'healing bonus': 'healing_bonus' };
@@ -533,7 +551,7 @@ function missingReport(g, facts) {
     if (!arr(b.statTargets).length) M.push(n + ': no stat targets');
     if (!arr(b.substatPriorities).length) M.push(n + ': no sub-stat priorities');
     for (const c of ['cost4', 'cost3', 'cost1']) if (!arr(((b.echoMainStats || {})[c] || {}).recommended).length) M.push(n + ': no ' + c.slice(4) + '-cost main stat'); });
-  const rev = arr(g.recommendedTeams).filter(t => t && t.reviewed).length; if (rev < TEAM_SLOTS) M.push(rev + ' of ' + TEAM_SLOTS + ' teams reviewed');
+  b0.forEach(b => { const rev = teamsFor(g, b && b.id).filter(t => t.reviewed).length; if (rev < TEAM_SLOTS) M.push((b0.length > 1 ? (b.name || b.id) + ': ' : '') + rev + ' of ' + TEAM_SLOTS + ' teams reviewed'); });
   if (!FORTE.some(f => ((g.fortePriority || {})[f.k] || {}).priority === 'primary')) M.push('No main Forte priority');
   if (!arr((g.chain || {}).stop).some(n => n > 0) && !((g.chain || {}).stopWhy || '').trim()) M.push('No Resonance Chain advice');
   if (!arr(g.sources).length) M.push('No sources listed');
@@ -564,6 +582,6 @@ function planBatch(files, db, existing, opt) {
 }
 function exportText(g) { return JSON.stringify(g, null, 1) + '\n'; }
 
-return { SCHEMA, GAME, STATS, MAIN, SUBSTATS, TARGET_STATS, FORTE, PRIORITY, TARGET_PRIORITY, BUILD_TAGS, TEAM_TAGS, TEAM_ROLES, COSTS, COST_CAP, SLOTS, TEAM_SLOTS, MAT_GROUPS,
+return { teamsFor, perBuild, SCHEMA, GAME, STATS, MAIN, SUBSTATS, TARGET_STATS, FORTE, PRIORITY, TARGET_PRIORITY, BUILD_TAGS, TEAM_TAGS, TEAM_ROLES, COSTS, COST_CAP, SLOTS, TEAM_SLOTS, MAT_GROUPS,
   index, validate, shape, jsonSchema, unknownFields, SOURCE_KINDS, blank, blankBuild, blankTeam, blankForte, materials, matList, slots, SLOT_KEYS, goalOf, normalize, NODE_GOALS, fromV2, diff, importText, exportText, statLabel, planBatch, missingReport, cmpVer };
 });
