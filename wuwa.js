@@ -136,7 +136,9 @@ async function home(){
  const tiles='<div class="ptiles"><a class="labpromo" href="/wuwa/weapons" data-link>'+ICON_DB+'<span><b>WuWa Database</b><small>Weapons, Echoes, Sonata sets &amp; materials</small></span><i aria-hidden="true">→</i></a><a class="labpromo" href="/wuwa/sources" data-link>'+ICON_FARM+'<span><b>Farming</b><small>Where every ascension and Forte material drops</small></span><i aria-hidden="true">→</i></a></div>';
  const tile=g=>{const d=g.reviewed?fmt(g.reviewed):'',pc=pcard(g.id),im=pc||(A['res/'+g.id+'-art']?B+'art/res/'+g.id+'-art.webp':'');return'<div class="tilew"><a class="tile" href="/wuwa/builds/'+esc(g.id)+'" data-link><div class="im'+(pc?'':' ww-tim')+'"'+(im?' style="background-image:url(\''+im+'\')"':'')+'><span class="chip">Build</span>'+(g.status!=='published'?'<span class="chip pvc">Preview</span>':'')+'</div><div class="tx"><b>'+esc(g.n)+'</b><small>'+esc(d)+'</small></div></a></div>'};
  const C={
-  site:()=>{const s=(H.site&&H.site())||{};return Object.assign({},s,{tagline:W.tagline||(H.gTag?H.gTag(gw):'')||'WuWa Builds Made Simple',bio:W.bio?W.bio:String(s.bio||'').replace(/\bTravelers\b/g,'Rovers').replace(/\bTraveler\b/g,'Rover')})},
+  gid:'wuwa',
+  /* WuWa has its own announcement (Studio > Website > WuWa homepage); the site-wide one is Genshin's and never shows here */
+  site:()=>{const s=(H.site&&H.site())||{};return Object.assign({},s,{announcement:String(W.announcement||'').slice(0,140),tagline:W.tagline||(H.gTag?H.gTag(gw):'')||'WuWa Builds Made Simple',bio:W.bio?W.bio:String(s.bio||'').replace(/\bTravelers\b/g,'Rovers').replace(/\bTraveler\b/g,'Rover')})},
   start:()=>{theme();nav('');H.meta('Wuthering Waves','Wuthering Waves Resonator build guides from PawPixl: weapons, Echoes, Sonata sets, teams and rotations.')},
   /* same Stream Schedule card and upcoming streams in the news bar as Genshin: Ian's schedule is the same for both games */
   load:()=>H.loadSched?H.loadSched():Promise.resolve(),
