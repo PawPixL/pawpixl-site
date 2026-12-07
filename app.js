@@ -833,9 +833,14 @@ let NAVFITW=0;window.addEventListener('resize',()=>{clearTimeout(NAVFITW);NAVFIT
 /* ---------- update 9: the phone menu. Phones hide the top menu, so a Menu button opens this panel instead.
    Same destinations as the top menu, grouped; card language moves in here on phones. ---------- */
 let NAVC={gid:null,cur:null},MDRO='';
-function mdrHTML(){const G=navGroups(NAVC.gid),gid=G.id,g=G.g,P=G.P;
+/* Task 03: the phone menu on the shared homepage mirrors its desktop header (Games, Guides, Shop): game-neutral, no game's own tools */
+function mdrHubHTML(){const P=location.pathname.replace(/\/+$/,'')||'/',grp=(label,items)=>items&&items.length?'<div class="mdr-l">'+esc(label)+'</div><div class="mdr-g">'+items.map(x=>'<a href="'+x[0]+'" data-link'+(P===x[0]?' aria-current="page"':'')+'>'+esc(x[1])+'</a>').join('')+'</div>':'';
+ const more=[shopNavOn()?'<a href="/shop" data-link>'+tt('Shop')+'</a>':'',eotmOn()?'<button type="button" class="eotm-go mdr-eotm" aria-haspopup="dialog"><span class="eotm-coin">'+EOTM_IC+'</span>Employee of the Month</button>':''].join('');
+ return'<div class="mdr-h"><b>'+tt('Menu')+'</b><button type="button" class="ibtn" id="mdrX" aria-label="'+esc(tt('Close menu'))+'">✕</button></div><nav class="mdr-n" aria-label="'+esc(tt('Site'))+'">'+grp(tt('Games'),NAVDD.games)+grp(tt('Guides'),NAVDD.guides)+(more?'<div class="mdr-g mdr-more">'+more+'</div>':'')+'</nav>'
+  +'<label class="mdr-lang"><span>'+tt('Card language')+'</span><select class="lang" id="mlang">'+Object.entries(LANGS).map(([k,v])=>'<option value="'+k+'"'+(k===S.lang?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function mdrHTML(){if(NAVC&&NAVC.cur==='home')return mdrHubHTML();const G=navGroups(NAVC.gid),gid=G.id,g=G.g,P=G.P;
  const a=(href,label,exact)=>'<a href="'+href+'" data-link'+((exact?P===href:(P===href||P.indexOf(href+'/')===0))?' aria-current="page"':'')+'>'+label+'</a>';
- const main=[a('/'+gid,esc(tt(g.short||g.name||'Home'))+' '+tt('home'),1),G.secs.includes('builds')?a('/'+gid+'/builds',tt('Character Builds')):''].join('');
+ const main=[a(gHref(gid),esc(tt(g.short||g.name||'Home'))+' '+tt('home'),1),G.secs.includes('builds')?a('/'+gid+'/builds',tt(gid==='wuwa'?'Resonator Builds':'Character Builds')):''].join('');
  const comp=G.comp.map(x=>a(x[0],esc(x[1]))).join(''),eg=G.eg.map(x=>a(x[0],esc(x[1]))).join('');
  const more=[arenaNav()&&gid==='genshin'?a('/arena','Arena'):'',shopNavOn()?a('/shop',tt('Shop')):'',eotmOn()?'<button type="button" class="eotm-go mdr-eotm" aria-haspopup="dialog"><span class="eotm-coin">'+EOTM_IC+'</span>Employee of the Month</button>':''].join('');
  const GL=pickGames(),gsw=GL.length>1?'<div class="mdr-l">'+tt('Game')+'</div><div class="mdr-g mdr-game">'+GL.map(x=>'<a href="'+gHref(x.id)+'" data-link'+(x.id===gid?' aria-current="true"':'')+'>'+esc(x.name)+'</a>').join('')+'</div>':'';/* the same game switcher as the header's game label, on phones */
@@ -860,7 +865,7 @@ function navGroups(gid){const lg=liveGames().find(x=>x.status==='live')||{},id=g
  return{id,g,secs,P,comp,eg,on:h=>P===h||P.indexOf(h+'/')===0}}
 function nav(gid,cur,opt){if(opt===undefined&&NAVC&&NAVC.gid===gid)opt=NAVC.opt;NAVC={gid,cur,opt};const n=$('#nav');if(!n)return;const G=navGroups(gid),id=G.id,g=G.g,L=[];navPopClose();
  if(cur==='home'){NAVDD={};const gs=liveGames().filter(x=>x.status==='live').map(x=>[gHref(x.id),x.name,gTag(x)]);if(wuwaOn()&&!gs.some(x=>x[0]==='/wuwa'))gs.push(['/wuwa','Wuthering Waves',GTAG.wuwa]);
-  const gd=[];liveGames().filter(x=>x.status==='live').forEach(x=>{gd.push(['/'+x.id+'/builds',(x.short||x.name)+': '+tt('Character Builds'),'One guide per character']);if(x.id==='genshin')['abyss','stygian','theatre'].filter(s=>((x.sections||SORDER).includes(s))).forEach(s=>gd.push(['/'+x.id+'/'+s,(x.short||x.name)+': '+SECT[s].t,'']))});if(wuwaOn())gd.push(['/wuwa/builds','WuWa: Resonator Builds','One guide per Resonator']);
+  const gd=[];liveGames().filter(x=>x.status==='live'&&!(x.id==='wuwa'&&wuwaOn())).forEach(x=>{gd.push(['/'+x.id+'/builds',(x.short||x.name)+': '+tt('Character Builds'),'One guide per character']);if(x.id==='genshin')['abyss','stygian','theatre'].filter(s=>((x.sections||SORDER).includes(s))).forEach(s=>gd.push(['/'+x.id+'/'+s,(x.short||x.name)+': '+SECT[s].t,'']))});if(wuwaOn())gd.push(['/wuwa/builds','WuWa: Resonator Builds','One guide per Resonator']);
   const dd=(k,label,items)=>{if(!items.length)return;NAVDD[k]=items;L.push('<button type="button" class="navdd" data-dd="'+k+'" aria-haspopup="true" aria-expanded="false" aria-controls="navPop">'+label+'<span class="navcar" aria-hidden="true">▾</span></button>')};
   dd('games',tt('Games'),gs);dd('guides',tt('Guides'),gd);if(shopNavOn())L.push('<a href="/shop" data-link>'+tt('Shop')+'</a>');
   if(eotmOn())L.push('<button type="button" class="eotm-go eotm-top" aria-haspopup="dialog" aria-label="PawPixl Employee of the Month" title="PawPixl Employee of the Month"><span class="eotm-coin">'+EOTM_IC+'</span><i class="eotm-sp t1" aria-hidden="true"></i><i class="eotm-sp t2" aria-hidden="true"></i></button>');
