@@ -144,7 +144,7 @@ async function home(){
   load:()=>H.loadSched?H.loadSched():Promise.resolve(),
   /* the Stream Schedule button can carry its own WuWa photo (Studio > Website > Button photos); it links to the same schedule */
   schedBg:()=>ownBg('sched-btn')||null,
-  bnr:()=>W.bannersOn!==false&&((W.banners||{}).phases||[]).length>0,
+  bnr:()=>true,   /* Task 08: the hidden box is always in place; content/wuwa/banners.json (or the older settings) decides whether it shows */
   find:()=>findHTML(G.length),
   q:()=>W.spotlight!==false&&R.length>0,
   myc:()=>'',
@@ -188,10 +188,15 @@ function homeFindWire(m){const i=m.querySelector('#findc'),out=m.querySelector('
 
 function homeAfter(m){if(!HOME)return;homeFindWire(m);const q=m.querySelector('#qbox');if(q){if(HOME.W.spotlight!==false)spotlight(q);else q.remove()}
  try{H.wireNews&&H.wireNews()}catch(e){}
- if(m.querySelector('#bnr')&&H.bnrShow){const{R,A,G}=HOME,ph=((HOME.W.banners||{}).phases||[]).filter(p=>p&&p.confirmed!==false);
-  H.bnrShow({gid:'wuwa',file:{format:'pawpixl-banners/1',v:1,updated:'',phases:ph},
+ if(m.querySelector('#bnr')&&H.bnrShow)wwBanners().then(f=>{if(!f||!m.querySelector('#bnr'))return;const{R,A,G}=HOME;
+  H.bnrShow({gid:'wuwa',file:f,
    R:R.map(r=>({id:r.id,name:r.n,el:'',col:[WEL[r.el]||'#19c4b0',WEL[r.el]||'#46e0b5','#dfe6ff'],icon:(headSrc(r.id,A)||(A['res/'+r.id+'-art']?B+'art/res/'+r.id+'-art.webp':'')).replace(/^\//,'')})),
-   Bd:Object.fromEntries(G.map(g=>[g.id,{pv:g.status!=='published'}]))})}}
+   Bd:Object.fromEntries(G.map(g=>[g.id,{pv:g.status!=='published'}]))})})}
+/* Task 08: WuWa's own Convene schedule (content/wuwa/banners.json, published from Studio > Wuthering Waves > Game Data > Banner Schedule).
+   Until that file exists, the phases kept in the older homepage settings are used, as before. null: nothing to show. */
+async function wwBanners(){const E=window.PPEndgame;let f=null;try{const r=await fetch('/content/wuwa/banners.json',{cache:'no-cache'});if(r.ok)f=await r.json()}catch(e){}
+ if(f&&f.format==='pawpixl-banners/1'&&Array.isArray(f.phases)){const on=typeof f.on==='boolean'?f.on:HOME.W.bannersOn!==false;return on?f:null}
+ const W=HOME.W;if(W.bannersOn===false)return null;const ph=((W.banners||{}).phases||[]).filter(p=>p&&p.confirmed!==false);return ph.length?{format:'pawpixl-banners/1',v:1,updated:'',phases:ph}:null}
 
 async function builds(){theme();nav('builds');H.meta('Wuthering Waves Builds','Wuthering Waves Resonator builds: best weapons, Echoes, Sonata sets, main stats, Forte priority and teams.');
  /* Same layout and classes as the Genshin character builds page: attribute tabs, search, a group per attribute with

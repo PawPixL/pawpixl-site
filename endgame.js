@@ -90,24 +90,40 @@ function publicFile(st,at){const f=blank();KEYS.forEach(k=>{const it=st.file.ite
      is each server's own time.
    - Whether a phase is upcoming, current or over is worked out from the clock, per server. Nothing has to be switched by hand,
      and a phase that is over is simply no longer shown.
-   - Only phases the owner marked as officially confirmed ever leave the Studio. Public file format: pawpixl-banners/1. */
+   - Only phases the owner marked as officially confirmed ever leave the Studio. Public file format: pawpixl-banners/1.
+   Task 08 (both games, one engine): a phase may also say its kind ("character" or "weapon"; character when absent), the game
+   version and phase, each featured character's star rating, and its featured weapons. A published file may carry "on" (the
+   owner's switch for the homepage box) and "game". Private fields (source, notes, archived) never leave the Studio.
+   Each game has its own server list (REGIONS). A phase that opens with a version update starts at the same moment on every
+   server, set by the UTC+8 server (Genshin: Asia; Wuthering Waves: Asia, SEA and HMT are all UTC+8). Every other start and
+   every end is each server's own time. Both games keep their servers on fixed offsets with no daylight saving. */
+const REGIONS={genshin:{america:{t:'America',off:-5},europe:{t:'Europe',off:1},asia:{t:'Asia',off:8},tw:{t:'TW, HK, MO',off:8}},
+ wuwa:{america:{t:'America',off:-5},europe:{t:'Europe',off:1},asia:{t:'Asia',off:8},sea:{t:'SEA',off:8},hmt:{t:'HMT',off:8}}};
 const BFORMAT='pawpixl-banners/1';
 function bBlank(){return{format:BFORMAT,v:1,updated:'',phases:[]}}
 function bOk(f){return!!(f&&f.format===BFORMAT&&Array.isArray(f.phases))}
 function bSpan(p,off){const s=toUTC(p.start,p.sync?REG.asia.off:off),e=toUTC(p.end,off);return{start:s,end:e+(/:59$/.test(String(p.end))?6e4:0)}}
 function bState(p,off,now){const x=bSpan(p||{},off);if(isNaN(x.start)||isNaN(x.end))return'bad';return now<x.start?'upcoming':now<x.end?'current':'ended'}
 function bChars(p){return((p&&p.chars)||[]).filter(c=>c&&String(c.name||'').trim())}
+const bKind=p=>p&&p.kind==='weapon'?'weapon':'character';
+const bWeps=p=>((p&&p.weapons)||[]).filter(w=>w&&String(w.name||'').trim());
 function bValid(p){const P=[];if(!p||!isLocal(p.start)||isNaN(toUTC(p.start,0)))P.push('The start is not a real date and time.');if(!p||!isLocal(p.end)||isNaN(toUTC(p.end,0)))P.push('The end is not a real date and time.');
  if(!P.length){const d=toUTC(p.end,0)-toUTC(p.start,0);if(d<=0)P.push('The end is not after the start.');else if(d>60*24*H)P.push('That is longer than 60 days, which no banner has been.')}
- if(!bChars(p).length)P.push('Add at least one character.');return P}
+ if(bKind(p)==='weapon'){if(!bWeps(p).length)P.push('Add at least one featured weapon.')}else if(!bChars(p).length)P.push('Add at least one character.');return P}
 /* "Varesa, Xilonen (rerun)" -> [{name:'Varesa',rerun:false},{name:'Xilonen',rerun:true}] */
 function bParse(text){const seen=new Set();return String(text||'').split(/[,\n;]+/).map(t=>t.trim()).filter(Boolean).map(t=>{const rerun=/\(\s*re-?run\s*\)|\bre-?run\b/i.test(t);const name=t.replace(/\(\s*re-?run\s*\)|\bre-?run\b|\(\s*new\s*\)/ig,'').replace(/\s+/g,' ').trim();return{name,rerun}}).filter(c=>{const k=c.name.toLowerCase();if(!c.name||seen.has(k))return false;seen.add(k);return true})}
 const bText=chars=>bChars({chars}).map(c=>c.name+(c.rerun?' (rerun)':'')).join(', ');
 /* what goes to the website: confirmed, valid, and not yet over on the last server to finish (America) */
-function bPublic(store,at,now){const f=bBlank();f.updated=at;f.phases=((store&&store.phases)||[]).filter(p=>p&&p.confirmed&&!bValid(p).length&&bState(p,REG.america.off,now)!=='ended').map(p=>({id:String(p.id||''),label:String(p.label||'').trim().slice(0,60),start:p.start,end:p.end,sync:!!p.sync,chars:bChars(p).slice(0,8).map(c=>({id:String(c.id||''),name:String(c.name).trim().slice(0,40),rerun:!!c.rerun}))})).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);return f}
+function bPublic(store,at,now,opt){opt=opt||{};const f=bBlank();f.updated=at;if(opt.game)f.game=String(opt.game);if(typeof opt.on==='boolean')f.on=opt.on;
+ f.phases=((store&&store.phases)||[]).filter(p=>p&&p.confirmed&&!p.archived&&!bValid(p).length&&bState(p,REG.america.off,now)!=='ended').map(p=>{const o={id:String(p.id||''),label:String(p.label||'').trim().slice(0,60),start:p.start,end:p.end,sync:!!p.sync,chars:bChars(p).slice(0,8).map(c=>Object.assign({id:String(c.id||''),name:String(c.name).trim().slice(0,40),rerun:!!c.rerun},c.star===4||c.star===5?{star:c.star}:{}))};
+  /* optional public fields; source, notes, archive state and anything else stay in the Studio */
+  if(bKind(p)==='weapon')o.kind='weapon';if(/^\d+\.\d+$/.test(String(p.ver||'')))o.ver=String(p.ver);if(p.phase===1||p.phase===2||p.phase===3)o.phase=p.phase;
+  const W=bWeps(p).slice(0,8).map(w=>Object.assign({id:String(w.id||''),name:String(w.name).trim().slice(0,60)},w.star===4||w.star===5?{star:w.star}:{}));if(W.length)o.weapons=W;return o}).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);return f}
 /* for one visitor: what is running now and what is still to come, on their server, soonest first */
-function bView(file,off,now){const out={current:[],upcoming:[]};if(!bOk(file))return out;file.phases.forEach(p=>{if(!p||bValid(p).length)return;const st=bState(p,off,now);if(st==='current'||st==='upcoming')out[st].push(Object.assign({},p,bSpan(p,off)))});out.current.sort((a,b)=>a.end-b.end);out.upcoming.sort((a,b)=>a.start-b.start);return out}
-const banners={FORMAT:BFORMAT,blank:bBlank,okFile:bOk,span:bSpan,state:bState,valid:bValid,parse:bParse,text:bText,publicFile:bPublic,view:bView};
+function bView(file,off,now,kind){const out={current:[],upcoming:[]};if(!bOk(file))return out;file.phases.forEach(p=>{if(!p||bValid(p).length||bKind(p)!==(kind||'character'))return;const st=bState(p,off,now);if(st==='current'||st==='upcoming')out[st].push(Object.assign({},p,bSpan(p,off)))});out.current.sort((a,b)=>a.end-b.end);out.upcoming.sort((a,b)=>a.start-b.start);return out}
+/* the homepage box's switch: the published file says (Task 08); older files leave it to the site setting */
+const bOn=(file,fallback)=>bOk(file)&&typeof file.on==='boolean'?file.on:!!fallback;
+const banners={FORMAT:BFORMAT,REGIONS,blank:bBlank,okFile:bOk,span:bSpan,state:bState,valid:bValid,parse:bParse,text:bText,publicFile:bPublic,view:bView,kind:bKind,on:bOn};
 const api={FORMAT,REG,KEYS,NAME,toUTC,toLocal,blank,okFile,ruleWindow,validWindow,status,left,guessRegion,parse,blankStore,classify,propose,approve,reject,setOwner,removeWindow,check,publicFile,banners};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PPEndgame=api;
 })(typeof window!=='undefined'?window:globalThis);
