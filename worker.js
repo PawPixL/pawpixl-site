@@ -545,13 +545,17 @@ async function seoApi(p, req, env, url, db, ctx) {
     const S = encodeURIComponent(site), W = 'https://www.googleapis.com/webmasters/v3/sites/' + S;
     if (g === 'perf') {
       /* search results for the last N days; saved for 6 hours so opening the tab doesn't use Google's quota */
-      const days = Math.max(7, Math.min(90, +url.searchParams.get('days') || 28)), ck = 'perf:' + site + ':' + days;
+      const days = Math.max(7, Math.min(90, +url.searchParams.get('days') || 28));
+      /* Task 10: one part of the site (a game, or the pages outside every game): a page-address pattern Google filters on */
+      const sop = String(url.searchParams.get('op') || ''), sre = String(url.searchParams.get('re') || '').slice(0, 200);
+      const scope = (sop === 'includingRegex' || sop === 'excludingRegex') && sre ? { op: sop, re: sre } : null;
+      const ck = 'perf:' + site + ':' + days + (scope ? ':' + scope.op + ':' + scope.re : '');
       const c = await kvGet(db, ck);
       if (c && !url.searchParams.get('fresh') && Date.now() - Date.parse(c.t) < 6 * 3600e3) return json(Object.assign({ ok: true, cached: c.t }, c.v), 200, CORS);
-      const end = isoDay(Date.now()), start = isoDay(Date.now() - (days - 1) * 864e5), q = dims => gApi(env, 'POST', W + '/searchAnalytics/query', Object.assign({ startDate: start, endDate: end, dataState: 'all', rowLimit: dims ? 50 : 1 }, dims ? { dimensions: dims } : {}));
+      const end = isoDay(Date.now()), start = isoDay(Date.now() - (days - 1) * 864e5), q = dims => gApi(env, 'POST', W + '/searchAnalytics/query', Object.assign({ startDate: start, endDate: end, dataState: 'all', rowLimit: dims ? 50 : 1 }, dims ? { dimensions: dims } : {}, scope ? { dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: scope.op, expression: scope.re }] }] } : {}));
       const [tot, pages, queries] = await Promise.all([q(null), q(['page']), q(['query'])]);
       const row = r => ({ keys: r.keys || [], clicks: r.clicks || 0, impressions: r.impressions || 0, ctr: r.ctr || 0, position: r.position || 0 });
-      const v = { days, start, end, total: tot.rows && tot.rows[0] ? row(tot.rows[0]) : { clicks: 0, impressions: 0, ctr: 0, position: 0 }, pages: (pages.rows || []).map(row), queries: (queries.rows || []).map(row) };
+      const v = { days, start, end, scope, total: tot.rows && tot.rows[0] ? row(tot.rows[0]) : { clicks: 0, impressions: 0, ctr: 0, position: 0 }, pages: (pages.rows || []).map(row), queries: (queries.rows || []).map(row) };
       await kvSet(db, ck, v);
       return json(Object.assign({ ok: true, cached: '' }, v), 200, CORS);
     }
