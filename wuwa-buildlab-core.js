@@ -125,7 +125,7 @@ function sheetWithSets(D, SON, b, WP, KIT, noPerm) {
   const base = (b.extraParts || []).concat(partsOf(wf.list, e => 'Weapon passive · ' + e.label), partsOf(kf.list, e => e.tag + ' ' + e.node + ' · ' + e.label));
   const first = sheet(D, Object.assign({}, b, { extraParts: base.concat(partsOf(setEffects(SON, b.sets, b.sw, null).list, e => e.pieces + '-piece set · ' + e.label)) })); if (!first.ok) return first;
   const fx = setEffects(SON, b.sets, b.sw, first.total), out = sheet(D, Object.assign({}, b, { extraParts: base.concat(partsOf(fx.list, e => e.pieces + '-piece set · ' + e.label)) })); out.sets = fx.list; out.weapon = wf; out.kit = kf;
-  if (!noPerm) { const p = sheetWithSets(D, SON, Object.assign({}, b, { sw: {}, extra: {} }), WP, KIT, true); out.perm = p.ok ? p.total : null; }
+  if (!noPerm) { const p = sheetWithSets(D, SON, Object.assign({}, b, { sw: {}, extra: {}, extraParts: (b.extraParts || []).filter(x => !x.combat) }), WP, KIT, true); out.perm = p.ok ? p.total : null; }
   return out;
 }
 /* how the game shows a stat: whole numbers and one-decimal percentages, rounded down */
