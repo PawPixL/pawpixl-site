@@ -1,7 +1,7 @@
 {
  "v": 1,
  "game": "genshin",
- "at": "2026-12-08T13:08:12.772Z",
+ "at": "2026-12-08T13:13:05.146Z",
  "files": {
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.t.webp": "353b97be0016cbdbf9e6521877334b31e292b71b",
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.webp": "3c029835611f00546f7e9647c565bf3b777f228b",
@@ -8788,6 +8788,7 @@
   "genshin/builds/yunjin/index.html": "ca4a51645c19efbcb0f6b44f862d7130aaaa3207",
   "genshin/builds/zhongli/index.html": "ff4311d53c3f4a073fcd8c93543333b7cd9f72b8",
   "genshin/builds/zibai/index.html": "266afa42fc52b8d0696f889a86e978ca7115902d",
+  "genshin/codes/index.html": "9a5906585b8ef27772c1c845bc86887b52f10a1b",
   "genshin/domains/ancient-watchtower/index.html": "b081e94eb7c251b737f6b43dcaf033c67272118d",
   "genshin/domains/blazing-ruins/index.html": "f6338d206f1f30aae4bb0a15946b2fd5005ece60",
   "genshin/domains/cecilia-garden/index.html": "e55588b03f71ddcdfc838d8a2961258dcfba0cca",
@@ -8956,6 +8957,7 @@
   "genshin/farm/yunjin/index.html": "9d648fdfd500b2916a8128247f587a5c4a9cb9b2",
   "genshin/farm/zhongli/index.html": "c49bdec3136e202562f2f2e6be9a3e3996756d16",
   "genshin/farm/zibai/index.html": "772dbba7cc585f53794fd74f1fd8855b47a88cca",
+  "genshin/home/index.html": "07b7f8a1fad12555f2497d10ce3d81f9cd43938d",
   "genshin/index.html": "81c9bb65e1595d9a547eee9fc1dc0c11c0eb4943",
   "genshin/lab/index.html": "a66914a84876b5fe822f24b520f3a262455bc6cf",
   "genshin/materials/a-flower-yet-to-bloom/index.html": "ea2b761d7f0379b26ac7c8ff3cfb74068fad577a",
@@ -9502,6 +9504,7 @@
   "genshin/schedule/stream-schedule-week-of-oct-26-nov-1/index.html": "1a7a4f633be0b26ffd350df8b7dd86195acb1b38",
   "genshin/stygian/index.html": "96b17aa5e02fe844f8da3462d09bc4882b60cb63",
   "genshin/stygian/stygian-onslaught-version-7-2-nov-11-dec-15-2026/index.html": "139340ea28f84776db89a310d0310eb3f54738fd",
+  "genshin/teamlab/index.html": "60bda0232cea62c19aafc72392a5b5074a21f215",
   "genshin/theatre/imaginarium-theater-12-1-2026-season-30-dec-1-dec-31-2026/index.html": "dd179f53c24c08a9a848fd106b3860eec1d32871",
   "genshin/theatre/imaginarium-theater-season-29-nov-1-nov-30-2026/index.html": "6a29a09833fa69061e530dd1221e1c0e45336ec9",
   "genshin/theatre/index.html": "3355f192ffd6531a15c37b556f673aa3f3a8ab20",
