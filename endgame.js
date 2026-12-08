@@ -124,6 +124,39 @@ function bView(file,off,now,kind){const out={current:[],upcoming:[]};if(!bOk(fil
 /* the homepage box's switch: the published file says (Task 08); older files leave it to the site setting */
 const bOn=(file,fallback)=>bOk(file)&&typeof file.on==='boolean'?file.on:!!fallback;
 const banners={FORMAT:BFORMAT,REGIONS,blank:bBlank,okFile:bOk,span:bSpan,state:bState,valid:bValid,parse:bParse,text:bText,publicFile:bPublic,view:bView,kind:bKind,on:bOn};
-const api={FORMAT,REG,KEYS,NAME,toUTC,toLocal,blank,okFile,ruleWindow,validWindow,status,left,guessRegion,parse,blankStore,classify,propose,approve,reject,setOwner,removeWindow,check,publicFile,banners};
+/* Task 12B: published endgame guides (Spiral Abyss, Stygian Onslaught, Imaginarium Theater). Publishing a guide and running
+   its event are separate things: a guide is a Preview before its event starts, Current while it runs and Ended afterwards,
+   worked out from the guide's own dates on the visitor's server at the moment the page is drawn. Nothing has to be published
+   again for a guide to move on. A guide's dates come from its schedule (when: {a, at, b, bt} in server time, set in the
+   Studio) or, for guides published before Task 12B, from its date line ("VERSION 7.3 · DEC 23, 2026 – JAN 26, 2027").
+   Date-only handling (documented): without a time, an event counts from the start of its first day to the end of its last
+   day, server time; no reset hour is assumed. No dates, or dates that don't make sense, give "unconfirmed", never Current. */
+const GMON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const ymdOk=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))&&!isNaN(toUTC(s+'T00:00',0));
+const hmOk=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s||''));
+const ymd=(y,m,d)=>{const t=Date.UTC(y,m-1,d),x=new Date(t);return x.getUTCMonth()===m-1&&x.getUTCDate()===d?y+'-'+pad(m)+'-'+pad(d):''};
+function gParse(text){const T=String(text||'').replace(/[–—~〜]/g,'-'),M='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+(\\d{1,2})(?!\\d)';
+ let m=new RegExp(M+'(?:,\\s*(\\d{4}))?\\s*-\\s*'+M+',?\\s*(\\d{4})','i').exec(T);
+ if(m){const y2=+m[6],m1=GMON[m[1].toLowerCase()],m2=GMON[m[4].toLowerCase()],y1=m[3]?+m[3]:(m1>m2?y2-1:y2),a=ymd(y1,m1,+m[2]),b=ymd(y2,m2,+m[5]);return a&&b?{a,b}:null}
+ m=new RegExp(M+',?\\s*(\\d{4})','i').exec(T);if(m){const a=ymd(+m[3],GMON[m[1].toLowerCase()],+m[2]);return a?{a}:null}return null}
+function gWhen(p){const w=p&&p.when;let o=null;
+ if(w&&ymdOk(w.a))o={a:w.a,at:hmOk(w.at)?w.at:'',b:ymdOk(w.b)?w.b:'',bt:hmOk(w.bt)?w.bt:'',src:'schedule'};else{const x=gParse(p&&p.dateText);if(x)o={a:x.a,at:'',b:x.b||'',bt:'',src:'date line'}}
+ if(!o)return null;o.start=o.a+'T'+(o.at||'00:00');o.end=o.b?o.b+'T'+(o.bt||'23:59'):'';return o}
+function gSpan(p,off){const w=gWhen(p);if(!w)return null;const s=toUTC(w.start,off),e=w.end?toUTC(w.end,off)+(/:59$/.test(w.end)?6e4:0):NaN;return{start:s,end:e,w}}
+function gState(p,off,now){const x=gSpan(p,off);if(!x||isNaN(x.start))return'unconfirmed';if(now<x.start)return'preview';if(isNaN(x.end)||x.end<=x.start)return'unconfirmed';return now<x.end?'current':'ended'}
+/* one section's guides for one visitor: the guide to open (the running event; if several claim it, the latest start, then the
+   most recently published, so every page agrees), the next preview, the last finished one, and whether two guides overlap */
+function gPick(list,off,now){const by={current:[],preview:[],ended:[],unconfirmed:[]},S=new Map();(list||[]).forEach(p=>{if(!p)return;const st=gState(p,off,now),x=gSpan(p,off);S.set(p,st);by[st].push({p,x})});
+ const pub=q=>String(q.p.date||''),desc=(a,b)=>(b.x.start-a.x.start)||pub(b).localeCompare(pub(a));
+ by.current.sort(desc);by.ended.sort((a,b)=>(b.x.end-a.x.end)||pub(b).localeCompare(pub(a)));by.preview.sort((a,b)=>(a.x.start-b.x.start)||pub(b).localeCompare(pub(a)));
+ return{state:p=>S.get(p)||gState(p,off,now),main:(by.current[0]||{}).p||null,next:(by.preview[0]||{}).p||null,last:(by.ended[0]||{}).p||null,current:by.current.map(q=>q.p),preview:by.preview.map(q=>q.p),ended:by.ended.map(q=>q.p),unconfirmed:by.unconfirmed.map(q=>q.p),conflict:by.current.length>1}}
+/* the next moment any of these guides changes state (for pages left open), or NaN */
+function gNext(list,off,now){let t=NaN;(list||[]).forEach(p=>{const x=gSpan(p,off);if(!x)return;[x.start,x.end].forEach(v=>{if(v>now&&!(v>=t))t=v})});return t}
+/* two guides of one section whose dates overlap (for the Studio): pairs of ids */
+function gOverlaps(list,off){const L=(list||[]).map(p=>({p,x:gSpan(p,off)})).filter(q=>q.x&&!isNaN(q.x.start)&&!isNaN(q.x.end)),out=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(L[i].x.start<L[j].x.end&&L[j].x.start<L[i].x.end)out.push([L[i].p,L[j].p]);return out}
+/* a schedule from the Studio's editor fields: {a, at, b, bt} (date and optional time, server time); problems in plain words */
+function gCheck(w){const P=[];if(!w||!ymdOk(w.a))return['Add the start date.'];if(w.at&&!hmOk(w.at))P.push('The start time is not a real time.');if(!w.b||!ymdOk(w.b))P.push('Add the end date: without it the website can’t tell when the event is over.');else if(toUTC(w.b+'T'+(w.bt||'23:59'),0)<=toUTC(w.a+'T'+(w.at||'00:00'),0))P.push('The end is not after the start.');if(w.bt&&!hmOk(w.bt))P.push('The end time is not a real time.');return P}
+const guides={parse:gParse,when:gWhen,span:gSpan,state:gState,pick:gPick,next:gNext,overlaps:gOverlaps,check:gCheck,LABEL:{preview:'Preview',current:'Current',ended:'Ended',unconfirmed:'Dates not confirmed'}};
+const api={FORMAT,REG,KEYS,NAME,toUTC,toLocal,blank,okFile,ruleWindow,validWindow,status,left,guessRegion,parse,blankStore,classify,propose,approve,reject,setOwner,removeWindow,check,publicFile,banners,guides};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PPEndgame=api;
 })(typeof window!=='undefined'?window:globalThis);
