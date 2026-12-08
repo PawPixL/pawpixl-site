@@ -1056,7 +1056,9 @@ let WWIX=null;
 function wuwaCard(){const g=(S.site.games||[]).find(x=>x.id==='wuwa')||{id:'wuwa',name:'Wuthering Waves'},ix=WWIX||{guides:[]},n=(ix.guides||[]).length,top=(ix.guides||[]).slice().sort((a,b)=>String(b.reviewed||'').localeCompare(String(a.reviewed||'')))[0];
  const bg=gameBg(g)||(top?{img:'content/wuwa/art/res/'+top.resonatorId+'-art.webp',fx:.5,fy:.22,tx:.72,ty:.45,z:1.05,op:.6}:null);
  return'<a href="/wuwa" data-link data-game="wuwa" class="game ww-game'+(bg?' hasbg':'')+'" style="--g0:#19c4b0;--g1:#d8b56a">'+bgHTML(bg)+'<span class="chip">'+(g.status==='live'?'Live':'Preview')+'</span><div class="disp">'+esc(g.name||'Wuthering Waves')+'</div><div class="meta">'+(n?n+' Resonator guide'+(n===1?'':'s'):'Resonator guides on the way')+' · weapons · Echoes</div></a>'}
-async function pHome(){const s=S.site;setTheme(s.accent);nav(null,'home');meta('',s.homeDesc||s.tagline);
+/* Task 10A: the homepage's title names the live games, the same title the Studio writes into the homepage file (the page looks the same) */
+const homeHead=()=>{const L=(S.site.games||[]).filter(g=>g&&g.status==='live'&&g.name).map(g=>g.name);return L.length?(L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0])+' Builds and Guides':''};
+async function pHome(){const s=S.site;setTheme(s.accent);nav(null,'home');meta(homeHead(),s.homeDesc||s.tagline);
  await Promise.all(liveGames().filter(g=>g.status==='live').map(g=>loadGame(g.id)));
  if(wuwaOn()&&!WWIX){try{WWIX=await getJSON('/content/wuwa/guides/index.json')}catch(e){WWIX={guides:[]}}}
  const nm=esc(s.name||'PawPixl'),half=(()=>{const m=nm.slice(1).search(/[A-Z]/);if(m>=0)return m+1;const px=nm.search(/pixl/i);if(px>0)return px;const sp=nm.indexOf(' ');return sp>0?sp+1:Math.ceil(nm.length/2)})();
@@ -1071,7 +1073,7 @@ async function pHome(){const s=S.site;setTheme(s.accent);nav(null,'home');meta('
    unchanged, so /genshin/home renders exactly as before; WuWa (wuwa.js) passes its own settings for /wuwa. */
 const GHOME_GENSHIN={
  site:()=>Object.assign({},S.site,{tagline:gTag((S.site.games||[]).find(g=>g.id==='genshin')||{id:'genshin'})}),/* Genshin's own tagline: the site-wide one now belongs to the shared homepage */
- start:s=>{setTheme(s.accent);{const g0=liveGames().find(g=>g.status==='live');nav(g0?g0.id:null,'')}meta('',s.homeDesc||(liveGames().filter(g=>g.status==='live').every(g=>g.id==='genshin')?((liveGames().find(g=>g.id==='genshin')||{}).tagline||'Genshin Builds Made Simple'):s.tagline))},
+ start:s=>{setTheme(s.accent);{const g0=liveGames().find(g=>g.status==='live');nav(g0?g0.id:null,'')}meta(((liveGames().find(g=>g.id==='genshin')||{}).name||'Genshin Impact')+' Builds and Guides',s.homeDesc||(liveGames().filter(g=>g.status==='live').every(g=>g.id==='genshin')?((liveGames().find(g=>g.id==='genshin')||{}).tagline||'Genshin Builds Made Simple'):s.tagline))},
  load:()=>Promise.all(liveGames().filter(g=>g.status==='live'&&g.id==='genshin').map(g=>loadGame(g.id))),/* the Genshin homepage shows Genshin only; Wuthering Waves has its own homepage at /wuwa */
  bnr:()=>true,find:()=>homeFind(),   /* Task 08: the hidden box is always in place; content/genshin/banners.json (or the older site switch) decides whether it shows */
  q:()=>qOn(),myc:()=>mycHTML(),news:s=>newsBar(s),
