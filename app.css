@@ -3130,3 +3130,27 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 
 /* WuWa: note on a guide for an upcoming Resonator */
 .ww-upnote{max-width:1100px;margin:14px auto;padding:12px 16px;border-color:rgba(242,200,107,.55)}
+/* WuWa Build Lab (Task 14): coverage lists, incomplete-build chip, Beta line, character sheet vs combat, stat breakdown. WuWa only. */
+.ww-lab .lab-coverp ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:5px;max-height:240px;overflow:auto}
+.ww-lab .lab-coverp li{font-size:12.5px;line-height:1.4;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.05);overflow-wrap:anywhere}
+.ww-lab .lab-coverp li small{display:block;opacity:.78;font-weight:500}
+.ww-lab .lab-coverp .lab-cvh{margin:10px 0 2px;font-weight:700;font-size:12.5px}
+.ww-lab .lab-coverp{max-height:70vh;overflow:auto}
+.ww-lab .lab-cover.lab-inc.full{color:#9fb3d9;border-color:rgba(159,179,217,.45)}
+.ww-lab .lab-beta{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
+.ww-lab .lab-warn{margin:8px 0 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.45;color:#ffd58a;background:rgba(242,200,107,.08);border:1px solid rgba(242,200,107,.35)}
+.ww-lab .lab-core .lab-perm{display:block;margin-top:2px;font-size:11px;opacity:.75;font-weight:600;letter-spacing:0;text-transform:none}
+.ww-lab .lab-permn{margin:6px 0 0}
+.ww-lab .lab-brk{margin:10px 0 0}
+.ww-lab .lab-brk>summary{cursor:pointer;font-weight:700;font-size:14px}
+.ww-lab .lab-brkb{display:grid;gap:6px;margin-top:8px}
+.ww-lab .lab-brs{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.03)}
+.ww-lab .lab-brs>summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.ww-lab .lab-brt{width:100%;border-collapse:collapse;margin:6px 0 2px;font-size:12.5px}
+.ww-lab .lab-brt td{padding:4px 2px;border-top:1px solid rgba(255,255,255,.07);vertical-align:top;overflow-wrap:anywhere}
+.ww-lab .lab-brt td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.ww-lab .lab-brt tr.cmb td:first-child{color:#ffd58a}
+.ww-lab .lab-brt tr.sum td{font-weight:700}
+.ww-lab .lab-brt .lab-tg{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:99px;border:1px solid rgba(242,200,107,.45);margin-left:4px;white-space:nowrap}
+@media (max-width:560px){.ww-lab .lab-coverp{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:65vh}.ww-lab .lab-brt td:last-child{white-space:normal}}
+@media (max-width:560px){.ww-lab .lab-ed select{min-height:40px}.ww-lab .lab-ed input[type=number]{min-height:40px}}

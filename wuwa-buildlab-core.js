@@ -30,6 +30,7 @@ function sheet(D, b) {
   const tb = treeBonus(D, b.id, b.nodes); Object.keys(tb).forEach(k => put('Stat nodes', k, tb[k]));
   let wAtk = 0; if (b.weapon && b.weapon.id) { const w = weaponAt(D, b.weapon.id, b.weapon.lv, b.weapon.rank); if (!w) miss.push('weapon'); else { if (w.main.stat === 'attack') wAtk = w.main.v; else put('Weapon', w.main.stat, w.main.v); put('Weapon', w.sub.stat, w.sub.v); } }
   (b.echoes || []).forEach((e, i) => { const n = 'Echo ' + (i + 1); if (e.main) { const m = echoMain(D, e.cost, e.main, e.lv || 0); if (m) put(n + ' main', m.stat, m.v); else miss.push(n + ' main stat'); } const f = echoFixed(D, e.cost, e.lv || 0); if (f) put(n + ' fixed', f.stat, f.v); (e.subs || []).forEach(s => put(n + ' sub', s.stat, +s.value)); });
+  (b.extraParts || []).forEach(x => { const v = +x.v; if (v && isFinite(v) && x.stat) { add[x.stat] = (add[x.stat] || 0) + v; parts.push({ src: x.src, ref: x.ref || '', stat: x.stat, v, combat: !!x.combat, team: !!x.team }); } });
   Object.keys(b.extra || {}).forEach(k => { const v = +b.extra[k]; if (v) put('Your extra bonuses', k, v); });
   /* the game drops the decimals of each base number before adding the % bonuses (checked against in-game stat lists) */
   const baseAtk = Math.floor(base.attack + 1e-6) + Math.floor(wAtk + 1e-6), bHp = Math.floor(base.hp + 1e-6), bDef = Math.floor(base.def + 1e-6), tot = { hp: bHp * (1 + (add.hp_percent || 0) / 100) + (add.hp || 0), attack: baseAtk * (1 + (add.attack_percent || 0) / 100) + (add.attack || 0), def: bDef * (1 + (add.def_percent || 0) / 100) + (add.def || 0),
@@ -92,7 +93,7 @@ function weaponEffects(WP, id, rank, sw) {
     else if (e.always) { Object.keys(mods).forEach(k => { add[k] = (add[k] || 0) + mods[k]; }); o.state = 'on'; o.fixed = true; }
     else { const n = Math.max(0, Math.min(e.stacks || 1, +((sw || {})[key]) || 0)); o.on = n; if (n) Object.keys(mods).forEach(k => { add[k] = (add[k] || 0) + mods[k] * n; }); o.state = n ? 'on' : 'off'; }
     list.push(o); });
-  return { add, list, known: true, partial: !!W.partial, none: !!W.none };
+  return { add, list, known: true, partial: !!W.partial, none: !!W.none, nostat: !!W.nostat, why: W.why || [] };
 }
 /* ---------- Inherent Skills and Resonance Chain ----------
    KIT = lab-kit.json. chain = nodes unlocked (0-6), inh = Inherent Skills unlocked (0-2); sw = { 'k:c4:0': stacks }.
@@ -102,24 +103,32 @@ function kitEffects(KIT, id, chain, inh, sw) {
   const add = {}, list = [], lineMult = {}, K = KIT && KIT.resonators && KIT.resonators[id]; if (!K) return { add, list, lineMult, known: false };
   const N = []; for (let i = 1; i <= Math.min(2, inh || 0); i++) if (K.inherent[i]) N.push(['i' + i, 'Inherent Skill', K.inherent[i]]); for (let i = 1; i <= Math.min(6, chain || 0); i++) if (K.chain[i]) N.push(['c' + i, 'S' + i, K.chain[i]]);
   N.forEach(([src, tag, nd]) => { const head = { src, tag, node: nd.n };
-    if (!nd.effects.length) { list.push(Object.assign({ note: nd.none ? 'none' : 'nostat' }, head)); return; }
+    if (!nd.effects.length) { list.push(Object.assign({ note: nd.none ? 'none' : 'nostat', why: nd.why || [] }, head)); return; }
     nd.effects.forEach((e, j) => { const key = 'k:' + src + ':' + j, o = Object.assign({ key, label: e.label, mods: e.mods || null, lines: e.lines || null, pct: e.pct || 0, stacks: e.stacks, scope: e.scope }, head);
       const put = n => { if (e.mods) Object.keys(e.mods).forEach(k => { add[k] = (add[k] || 0) + e.mods[k] * n; }); if (e.lines) e.lines.forEach(L => { const k = L[0] + '|' + L[1]; lineMult[k] = (lineMult[k] || 0) + e.pct * n; }); };
       if (e.scope === 'other') { o.state = 'other'; o.fixed = true; }
       else if (e.always) { put(1); o.state = 'on'; o.fixed = true; }
       else { const n = Math.max(0, Math.min(e.stacks || 1, +((sw || {})[key]) || 0)); o.on = n; if (n) put(n); o.state = n ? 'on' : 'off'; }
       list.push(o); });
-    if (nd.partial) list.push(Object.assign({ note: 'partial' }, head)); });
+    if (nd.partial) list.push(Object.assign({ note: 'partial', why: nd.why || [] }, head)); });
   return { add, list, lineMult, known: true };
 }
-/* the sheet with the sets in: worked out twice, because two effects depend on the build's own Energy Regen */
-function sheetWithSets(D, SON, b, WP, KIT) {
-  const merge = (a, c) => { const o = Object.assign({}, a || {}); Object.keys(c).forEach(k => { o[k] = (o[k] || 0) + c[k]; }); return o; };
-  const wf = b.weapon && b.weapon.id ? weaponEffects(WP, b.weapon.id, b.weapon.r, b.sw) : { add: {}, list: [], known: false }, kf = kitEffects(KIT, b.id, b.chain, b.inh, b.sw), ex0 = merge(merge(b.extra, wf.add), kf.add);
-  const first = sheet(D, Object.assign({}, b, { extra: merge(ex0, setEffects(SON, b.sets, b.sw, null).add) })); if (!first.ok) return first;
-  const fx = setEffects(SON, b.sets, b.sw, first.total), out = sheet(D, Object.assign({}, b, { extra: merge(ex0, fx.add) })); out.sets = fx.list; out.weapon = wf; out.kit = kf; return out;
+/* what each applied effect adds, with where it comes from: the stat breakdown lists these. combat = only because a switch is on */
+function partsOf(list, srcOf) { const P = []; (list || []).forEach(e => { if (e.note || e.state !== 'on') return; const n = e.fixed ? 1 : (e.on || 0), m = e.per ? (e.value ? { [e.per.to]: e.value } : {}) : e.mods || {};
+    Object.keys(m).forEach(k => { const v = e.per ? m[k] : m[k] * n; if (v) P.push({ src: srcOf(e), ref: e.set || '', stat: k, v, combat: !e.fixed, team: e.scope === 'team' }); }); }); return P; }
+/* the sheet with the sets in: worked out twice, because two effects depend on the build's own Energy Regen.
+   b.extraParts: build parts that are not one of the five Echoes (Echo totals read from the game, sub-stats without Echoes).
+   b.extra: bonuses typed in by the player (combat buffs). out.perm: the same build with every switch off and nothing typed in,
+   i.e. the character sheet (stats that are always on), so the page can show permanent stats apart from combat ones. */
+function sheetWithSets(D, SON, b, WP, KIT, noPerm) {
+  const wf = b.weapon && b.weapon.id ? weaponEffects(WP, b.weapon.id, b.weapon.r, b.sw) : { add: {}, list: [], known: false }, kf = kitEffects(KIT, b.id, b.chain, b.inh, b.sw);
+  const base = (b.extraParts || []).concat(partsOf(wf.list, e => 'Weapon passive · ' + e.label), partsOf(kf.list, e => e.tag + ' ' + e.node + ' · ' + e.label));
+  const first = sheet(D, Object.assign({}, b, { extraParts: base.concat(partsOf(setEffects(SON, b.sets, b.sw, null).list, e => e.pieces + '-piece set · ' + e.label)) })); if (!first.ok) return first;
+  const fx = setEffects(SON, b.sets, b.sw, first.total), out = sheet(D, Object.assign({}, b, { extraParts: base.concat(partsOf(fx.list, e => e.pieces + '-piece set · ' + e.label)) })); out.sets = fx.list; out.weapon = wf; out.kit = kf;
+  if (!noPerm) { const p = sheetWithSets(D, SON, Object.assign({}, b, { sw: {}, extra: {} }), WP, KIT, true); out.perm = p.ok ? p.total : null; }
+  return out;
 }
 /* how the game shows a stat: whole numbers and one-decimal percentages, rounded down */
 const show = (stat, v) => BASE3.includes(stat) ? String(Math.floor(v + 1e-6)) : (Math.floor(v * 10 + 1e-6) / 10).toFixed(1) + '%';
-return { CAPS, rankFor, baseAt, weaponAt, echoMain, echoFixed, treeBonus, sheet, setEffects, weaponEffects, kitEffects, sheetWithSets, show, enemyDef, defMult, resMult, skillLevel, damage, ELKEY, TYPEKEY };
+return { partsOf, CAPS, rankFor, baseAt, weaponAt, echoMain, echoFixed, treeBonus, sheet, setEffects, weaponEffects, kitEffects, sheetWithSets, show, enemyDef, defMult, resMult, skillLevel, damage, ELKEY, TYPEKEY };
 });
