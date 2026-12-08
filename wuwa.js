@@ -73,7 +73,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const RES=[['weapons','Weapons'],['echoes','Echoes'],['sonata','Sonata sets'],['materials','Materials'],['sources','Farming'],['enemies','Enemies']];
 const resNav=cur=>'<nav class="pp-tools ww-res" aria-label="WuWa database">'+RES.map(([k,t])=>'<a href="/wuwa/'+k+'" data-link'+(cur===k?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav>';
 const pvNote=()=>pv()?'<p class="ww-pv" role="note">Private preview. Wuthering Waves isn’t switched on for visitors yet. <a href="/wuwa?preview=0" data-link>Leave preview</a></p>':'';
-const missing=()=>{nav(null);H.meta('Not found');return'<section class="ww"><h1 class="disp">That page isn’t here</h1><p class="muted">Try the <a href="/wuwa/builds" data-link>Wuthering Waves builds</a>.</p></section>'};
+const missing=()=>{nav(null);H.meta('Not found');/* Task 09: the server answers 200 for every address, so tell search engines this one isn't a real page (the same mark the Genshin pages use; the next page removes it) */try{const r=document.createElement('meta');r.name='robots';r.content='noindex';r.setAttribute('data-nf','1');document.head.appendChild(r)}catch(e){}return'<section class="ww"><h1 class="disp">That page isn’t here</h1><p class="muted">Try the <a href="/wuwa/builds" data-link>Wuthering Waves builds</a>.</p></section>'};
 let PAGE=null;
 
 /* WuWa landing page: same layout as the Genshin game page (section tiles, resource links, recently updated).

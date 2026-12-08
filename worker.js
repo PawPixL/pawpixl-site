@@ -591,12 +591,25 @@ async function seoApi(p, req, env, url, db, ctx) {
   return json({ ok: false }, 404, CORS);
 }
 
+const WWREC = /^\/wuwa\/(weapons|echoes|sonata|materials|sources|enemies|shops|farm)\/[^/]+\/?$/;
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/api/')) {
       const res = await api(req, env, url, ctx);
       const out = new Response(res.body, res); out.headers.set('x-robots-tag', 'noindex, nofollow'); return out;
+    }
+    /* Task 09A: every WuWa record has a page of its own (wuwa/<kind>/<id>/index.html). An address under those folders with no
+       page is not a real record: answer 404 (the site still shows its own "not here" page, marked noindex) instead of the
+       single-page fallback's 200, so search engines never take it for a real page. */
+    if (WWREC.test(url.pathname)) {
+      const r = await env.ASSETS.fetch(req);
+      if (r.status !== 200 || !/text\/html/.test(r.headers.get('content-type') || '')) return r;
+      const t = await r.text(), path = url.pathname.replace(/\/+$/, '');
+      const own = t.includes('rel="canonical" href="') && t.includes(path + '">') && new RegExp('rel="canonical" href="[^"]*' + path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"').test(t);
+      if (own) return new Response(t, { status: 200, headers: r.headers });
+      const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex'); h.set('cache-control', 'no-cache');
+      return new Response(t, { status: 404, headers: h });
     }
     return env.ASSETS.fetch(req);
   },

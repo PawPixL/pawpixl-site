@@ -7,7 +7,7 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/wuwa/weapons/*", "/wuwa/echoes/*", "/wuwa/sonata/*", "/wuwa/materials/*", "/wuwa/sources/*", "/wuwa/enemies/*", "/wuwa/shops/*", "/wuwa/farm/*"]
   },
   "d1_databases": [{ "binding": "DB", "database_name": "pawpixl-stats" }],
   "triggers": { "crons": ["30 15 * * *"] }

@@ -3,5 +3,7 @@ Allow: /
 Disallow: /account
 Disallow: /api/
 Sitemap: https://pawpixl.com/sitemap.xml
-Sitemap: https://pawpixl.com/sitemap-items.xml
+Sitemap: https://pawpixl.com/sitemap-general.xml
+Sitemap: https://pawpixl.com/sitemap-genshin.xml
 Sitemap: https://pawpixl.com/sitemap-wuwa.xml
+Sitemap: https://pawpixl.com/sitemap-items.xml
