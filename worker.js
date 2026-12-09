@@ -293,6 +293,7 @@ async function pump(env, info, issueId) {
   await note(db, rows.length);
   return { sent: rows.length, pending: total - rows.length, limited: total - rows.length > 0 };
 }
+async function guessKey(req) { try { const ip = req.headers.get('cf-connecting-ip') || ''; if (!ip) return null; const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pp-guess:' + ip)))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); return new Request('https://pawpixl-cache.invalid/guess/' + h + '/' + Math.floor(Date.now() / 900e3)); } catch (e) { return null; } }
 async function authed(req, env) { const h = req.headers.get('authorization') || ''; return !!env.NEWS_KEY && await safeEq(h, 'Bearer ' + env.NEWS_KEY); }
 async function news(req, env, url, ctx) {
   const p = url.pathname.slice('/api/news/'.length), db = env.DB;
@@ -354,7 +355,11 @@ async function news(req, env, url, ctx) {
   }
 
   /* ---- PawPixl Studio only (password in the Authorization header) ---- */
-  if (!(await authed(req, env))) return json({ ok: false, error: env.NEWS_KEY ? 'password' : 'no-password' }, 401, CORS);
+  /* Task 17: wrong passwords are limited to 20 per address per 15 minutes (counted in Cloudflare's cache; the address only as a hash) */
+  const gk = await guessKey(req), gc = (typeof caches !== 'undefined' && caches.default) || null, gprev = gc && gk ? await gc.match(gk) : null, gn = gprev ? (+(await gprev.text()) || 0) : 0;
+  if (gn >= 20) return json({ ok: false, error: 'busy' }, 429, Object.assign({ 'retry-after': '900' }, CORS));
+  if (!(await authed(req, env))) { if (gc && gk && env.NEWS_KEY) { const put = gc.put(gk, new Response(String(gn + 1), { headers: { 'cache-control': 'public, max-age=900' } })); if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put; }
+    return json({ ok: false, error: env.NEWS_KEY ? 'password' : 'no-password' }, 401, CORS); }
   if (p.startsWith('seo/')) return seoApi(p.slice(4), req, env, url, db, ctx);
   if (p === 'stats') {
     const all = (await db.prepare('SELECT topics FROM subs WHERE ok = 1').all()).results;
