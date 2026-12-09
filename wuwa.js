@@ -413,7 +413,7 @@ async function howToGet(kind,id,o){const A2=await acq();if(!A2)return'';const li
   if(x.m==='enemy-drop'&&x.where.kind==='enemy')b+='<div class="mchips"><a class="mchip" href="/wuwa/enemies/'+esc(x.where.id)+'" data-link><span>'+esc(x.where.n)+(x.where.class?' · '+esc(x.where.class):'')+'</span></a></div>'+((x.where.loc||[]).length?'<div class="muted">Where: '+esc(x.where.loc.join('; '))+(x.where.how?'. '+esc(x.where.how.replace(/^[^;]*;\s*/,'')):'')+'.</div>':'');
   if(x.m==='boss-drop'&&x.where.id)b+='<div class="mchips"><a class="mchip" href="/wuwa/enemies/'+esc(x.where.id)+'" data-link><span>'+esc(x.where.n)+'</span></a></div>';
   if(x.m==='shop'&&x.price)b+='<div class="muted">'+(x.price.map(p=>n0(p.q)+' '+esc(p.n||'')).join(' + ')||'')+(typeof x.limit==='number'&&x.limit>0?', up to '+n0(x.limit):'')+'.</div>';
-  if(['forgery','weekly','collect','boss-drop','shop'].includes(x.m)&&x.where.id&&/^(boss|forgery|weekly|region|enemy|shop|tacet|collect)-/.test(x.where.id))b+='<div class="mchips"><a class="mchip" href="/wuwa/sources/'+esc(x.where.id)+'" data-link><span>'+esc(x.where.n)+'</span></a></div>';
+  if(['forgery','weekly','collect','boss-drop','shop'].includes(x.m)&&x.where.id&&/^(boss|forgery|weekly|region|enemy|shop|tacet|collect)-/.test(x.where.id))b+='<div class="mchips"><a class="mchip" href="/wuwa/'+(/^shop-\d+$/.test(x.where.id)?'shops/':'sources/')+esc(x.where.id)+'" data-link><span>'+esc(x.where.n)+'</span></a></div>';
   return b+'</li>'};
  return pnl('How to get it',badge+'<ul class="ww-acql">'+list.map(row).join('')+'</ul>'+acqSrc(A2,list),'ww-acq')}
 const useL=u=>u==='af'?'Ascension and Forte':u==='a'?'Ascension':'Forte';

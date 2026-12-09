@@ -1555,6 +1555,10 @@ a.bnr-c:hover .bnr-p,a.bnr-c:focus-visible .bnr-p{transform:scale(1.07)}a.bnr-c:
 .bnr-c b{max-width:100%;font:600 10px/1.15 var(--body);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bnr-t{font:700 8.5px/1 var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border-radius:999px;border:1px solid var(--line);opacity:.85}.bnr-t.pv{border-color:#ff63e8;color:#ffb8f4}
 .bnr-when{margin-top:7px;font-size:11px;line-height:1.3;opacity:.78}.bnr-when span{font-weight:600}.bnr-when .bnr-cd{font-weight:inherit;white-space:nowrap}
+.bnr-when .bnr-sep{font-weight:inherit}
+.bnr-when.swap{cursor:pointer;border-radius:6px}.bnr-when.swap:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.bnr-when.swap .bnr-dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bnr-when.swap.showdt .bnr-dt{position:static;width:auto;height:auto;overflow:visible;clip:auto}.bnr-when.swap.showdt .bnr-sep,.bnr-when.swap.showdt .bnr-cd{display:none}
 @media (prefers-reduced-motion:reduce){.bnr-p{transition:none}}
 @media (max-width:820px){.hid.hasbnr{display:block}.bnr{max-width:none;margin-top:14px}.bnr-c{flex:0 0 auto;width:60px;max-width:none}.bnr-p{width:46px;height:46px}.bnr-c b{font-size:10.5px}}
 
@@ -3154,3 +3158,22 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .ww-lab .lab-brt .lab-tg{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:99px;border:1px solid rgba(242,200,107,.45);margin-left:4px;white-space:nowrap}
 @media (max-width:560px){.ww-lab .lab-coverp{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:65vh}.ww-lab .lab-brt td:last-child{white-space:normal}}
 @media (max-width:560px){.ww-lab .lab-ed select{min-height:40px}.ww-lab .lab-ed input[type=number]{min-height:40px}}
+
+/* Task 16: Build Lab coverage panels: Close button, one scrolling area, a bottom sheet on phones, tappable chips */
+.ww-lab .lab-cvbar{display:flex;justify-content:flex-end;position:sticky;top:-10px;margin:-10px -12px 4px;padding:6px 8px;background:var(--card,#141a2e);border-radius:12px 12px 0 0;z-index:1}
+.ww-lab .lab-cvx{font:700 13px/1 Poppins,system-ui,sans-serif;min-height:36px;min-width:72px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.ww-lab .lab-cvx:focus-visible,.ww-lab .lab-cover>summary:focus-visible{outline:2px solid #6fd0e0;outline-offset:2px}
+@media (max-width:640px),(pointer:coarse){
+ .ww-lab .lab-cover>summary{min-height:44px;display:flex;align-items:center;padding:0 4px}
+ .ww-lab .lab-cover{padding:0 10px}
+ .ww-lab .lab-cvx{min-height:44px}
+}
+@media (max-width:640px){
+ .ww-lab .lab-coverp{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:min(78vh,620px);overflow:auto;overscroll-behavior:contain;z-index:60;box-shadow:0 -8px 40px rgba(0,0,0,.55)}
+ .ww-lab .lab-coverp ul{max-height:none;overflow:visible}
+}
+
+/* Task 16: phone header with the live pill (navFit ph1-ph3) */
+.top.ph1 .livepill{margin-left:4px;padding:0 8px;font-size:10.5px;letter-spacing:.03em;gap:5px}.top.ph1 .tools{gap:4px}
+.top.ph2 .tools .dcb{display:none}
+.top.ph3 .livepill{padding:0;width:30px;justify-content:center}.top.ph3 .livepill .lvt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

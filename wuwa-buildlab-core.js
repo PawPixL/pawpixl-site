@@ -22,12 +22,13 @@ function weaponAt(D, id, lv, rank) { const w = D.weapons[id]; if (!w) return nul
 function echoMain(D, cost, stat, lv) { const m = (D.echo.main['cost' + cost] || {})[stat]; if (!m) return null; const g = (D.echoGrowth[m.growth] || []).find(x => x[0] === lv); return g ? { stat, v: m.v0 * g[1] / 10000, pct: m.pct } : null; }
 function echoFixed(D, cost, lv) { const m = D.echo.fixed['cost' + cost]; if (!m) return null; const g = (D.echoGrowth[m.growth] || []).find(x => x[0] === lv); return g ? { stat: m.stat, v: m.v0 * g[1] / 10000, pct: m.pct } : null; }
 /* the stat nodes a build has: all 8, the first tier (4), or none; lowest tier first like the Farming Planner */
-function treeBonus(D, id, n) { const L = (D.tree[id] || []).slice().sort((a, b) => a.v - b.v || a.node - b.node).slice(0, Math.max(0, Math.min(8, n == null ? 8 : n))), o = {}; L.forEach(x => { o[x.stat] = (o[x.stat] || 0) + x.v; }); return o; }
+/* Task 16: or exactly the nodes chosen (sel = game node ids 9-16), when the player chose them one by one */
+function treeBonus(D, id, n, sel) { const T = D.tree[id] || [], L = Array.isArray(sel) ? T.filter(x => sel.includes(x.node)) : T.slice().sort((a, b) => a.v - b.v || a.node - b.node).slice(0, Math.max(0, Math.min(8, n == null ? 8 : n))), o = {}; L.forEach(x => { o[x.stat] = (o[x.stat] || 0) + x.v; }); return o; }
 /* build = { id, lv, rank?, nodes?, weapon?: { id, lv, rank? }, echoes?: [{ cost, lv, main, subs: [{ stat, value }] }] } */
 function sheet(D, b) {
   const base = baseAt(D, b.id, b.lv, b.rank); if (!base) return { ok: false, why: 'No stat data for this Resonator at that level and rank.' };
   const add = {}, parts = [], put = (src, stat, v) => { if (!stat || v == null || !isFinite(v)) return; add[stat] = (add[stat] || 0) + v; parts.push({ src, stat, v }); }, miss = [];
-  const tb = treeBonus(D, b.id, b.nodes); Object.keys(tb).forEach(k => put('Stat nodes', k, tb[k]));
+  const tb = treeBonus(D, b.id, b.nodes, b.nodeSel); Object.keys(tb).forEach(k => put('Stat nodes', k, tb[k]));
   let wAtk = 0; if (b.weapon && b.weapon.id) { const w = weaponAt(D, b.weapon.id, b.weapon.lv, b.weapon.rank); if (!w) miss.push('weapon'); else { if (w.main.stat === 'attack') wAtk = w.main.v; else put('Weapon', w.main.stat, w.main.v); put('Weapon', w.sub.stat, w.sub.v); } }
   (b.echoes || []).forEach((e, i) => { const n = 'Echo ' + (i + 1); if (e.main) { const m = echoMain(D, e.cost, e.main, e.lv || 0); if (m) put(n + ' main', m.stat, m.v); else miss.push(n + ' main stat'); } const f = echoFixed(D, e.cost, e.lv || 0); if (f) put(n + ' fixed', f.stat, f.v); (e.subs || []).forEach(s => put(n + ' sub', s.stat, +s.value)); });
   (b.extraParts || []).forEach(x => { const v = +x.v; if (v && isFinite(v) && x.stat) { add[x.stat] = (add[x.stat] || 0) + v; parts.push({ src: x.src, ref: x.ref || '', stat: x.stat, v, combat: !!x.combat, team: !!x.team }); } });

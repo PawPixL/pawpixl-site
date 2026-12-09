@@ -826,7 +826,11 @@ function renderAcct(){const p=$('#acctPop');if(!p)return;const nf=[...S.favs].le
 /* the rotation trainer stays where it is, but once Team Lab is on it is no longer offered in the menus unless the owner keeps it */
 const arenaNav=()=>arenaOn()&&!(teamLabOn()&&!(S.site.teamlab&&S.site.teamlab.arena));
 /* The header row must show every menu link, also when the live pill takes room: tighten step by step until it fits. */
-function navFit(){const n=$('#nav'),t=document.querySelector('header.top');if(!n||!t)return;t.classList.remove('fit1','fit2','fit3','fit4');for(const c of ['fit1','fit2','fit3','fit4']){if(n.scrollWidth<=n.clientWidth+1)break;t.classList.add(c)}}
+function navFit(){const n=$('#nav'),t=document.querySelector('header.top');if(!n||!t)return;t.classList.remove('fit1','fit2','fit3','fit4');for(const c of ['fit1','fit2','fit3','fit4']){if(n.scrollWidth<=n.clientWidth+1)break;t.classList.add(c)}
+ /* Task 16: on a phone the live pill could push the account and menu buttons off the screen (the page then scrolled sideways
+    and the menu was out of reach). Tighten step by step until the header fits: smaller pill, then the Discord button goes
+    (Discord stays in the menu), then the pill keeps only its dot (its name stays for screen readers). */
+ const w=t.querySelector('.wrap');t.classList.remove('ph1','ph2','ph3');if(!w)return;for(const c of ['ph1','ph2','ph3']){if(w.scrollWidth<=w.clientWidth+1)break;t.classList.add(c)}}
 /* The menu used to be fitted once, and then the quote button, the LIVE pill or the account label could appear or
    change width afterwards. Depending on which finished first, the menu ended up tight, loose, or with its last word
    cut off. Now anything that changes the width of the header's other parts re-runs the same fit, so it always
@@ -1020,7 +1024,7 @@ function streams(){let best=null;liveGames().forEach(g=>{const p=((S.games[g.id]
 function liveState(){const now=Date.now();for(const s of streams()){if(now>=s.st&&now<s.end)return{live:true,what:s.what,st:s.st};if(now>=s.st-30*60e3&&now<s.st)return{soon:true,what:s.what,st:s.st}}return null}
 function liveUrl(){const L=S.site.live||{};if(L.url)return L.url;const so=(S.site.socials||[]);const tw=so.find(x=>x.type==='twitch'&&x.url)||so.find(x=>(x.type==='tiktok'||x.type==='youtube')&&x.url);return tw?tw.url:''}
 function paintLive(){const el=$('#livepill');if(!el)return;const L=liveState(),u=liveUrl();if(!L||!u||(S.site.live||{}).off){el.hidden=true;document.body.classList.remove('islive');navFit();return}
- el.hidden=false;el.href=u;el.className='livepill'+(L.live?' on':' soon');const mins=Math.max(1,Math.round((L.st-Date.now())/60e3));el.innerHTML='<i></i>'+(L.live?'LIVE NOW':'Live in '+mins+' min');el.title=(L.live?'Live now: ':'Starting soon: ')+L.what;document.body.classList.toggle('islive',!!L.live);navFit()}
+ el.hidden=false;el.href=u;el.className='livepill'+(L.live?' on':' soon');const mins=Math.max(1,Math.round((L.st-Date.now())/60e3));el.innerHTML='<i></i><span class="lvt">'+(L.live?'LIVE NOW':'Live in '+mins+' min')+'</span>';el.setAttribute('aria-label',(L.live?'Live now: ':'Starting soon: ')+L.what);el.title=(L.live?'Live now: ':'Starting soon: ')+L.what;document.body.classList.toggle('islive',!!L.live);navFit()}
 function upcoming(){const now=new Date(),ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),td=ds(now),tm=new Date(now);tm.setDate(tm.getDate()+1);const tmd=ds(tm);
  return streams().filter(s=>s.end>Date.now()).slice(0,5).map(s=>{const dt=new Date(s.d+'T12:00:00'),day=s.d===td?'Today':s.d===tmd?'Tomorrow':dt.toLocaleDateString(undefined,{weekday:'short'});return{today:s.d===td,day,time:s.time+(s.tzl?' '+s.tzl:''),what:s.what,url:s.url}})}
 function newsBar(s,noEg){/* noEg: leave out the Genshin endgame timers (the WuWa homepage) */const U=s.ticker===false?[]:upcoming(),eg=!noEg&&egtOn(),spB=supTop()?supBtn():'';if(!s.announcement&&!U.length)return spB?supStrip():'';
@@ -1385,13 +1389,18 @@ async function bnrMount(){const box=$('#bnr');if(!box||!window.PPEndgame||!PPEnd
  BNR.on=PPEndgame.banners.on(BNR.file,bnrOn())||new URLSearchParams(location.search).get('preview')==='banners';if(!BNR.on)return;bnrDraw()}
 /* Task 08: one tick a minute moves a banner from upcoming to current at its start, drops it at its end and keeps the countdown right */
 if(!window.__bnrTick)window.__bnrTick=setInterval(()=>{try{if(BNR&&BNR.on&&$('#bnr'))bnrDraw()}catch(e){}},60000);
-function bnrFit(box){try{const w=box.querySelector('.bnr-when'),d=w&&w.querySelector('.bnr-dt');if(!w||!d)return;d.hidden=false;w.removeAttribute('title');if(!w.offsetHeight)return;const lh=parseFloat(getComputedStyle(w).lineHeight)||15;if(w.offsetHeight>lh*1.5){d.hidden=true;w.title=d.textContent.replace(/ · $/,'')}}catch(e){}}
+/* Task 16: on a narrow box the date used to move into a tooltip, which touch and screen-reader users can't reach. The box keeps
+   its size: the date stays in the text for screen readers (visually hidden), and tapping or pressing the line swaps the countdown
+   for the date in the same space. */
+function bnrFit(box){try{const w=box.querySelector('.bnr-when'),d=w&&w.querySelector('.bnr-dt');if(!w||!d)return;d.hidden=false;w.removeAttribute('title');w.classList.remove('swap','showdt');w.removeAttribute('role');w.removeAttribute('tabindex');w.removeAttribute('aria-pressed');w.onclick=w.onkeydown=null;if(!w.offsetHeight)return;const lh=parseFloat(getComputedStyle(w).lineHeight)||15;if(w.offsetHeight<=lh*1.5)return;
+ w.classList.add('swap');w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-pressed','false');w.title='';const flip=()=>{const on=!w.classList.contains('showdt');w.classList.toggle('showdt',on);w.setAttribute('aria-pressed',String(on))};
+ w.onclick=e=>{e.preventDefault();flip()};w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}}catch(e){}}
 function bnrDraw(){const box=$('#bnr');if(!box||!BNR)return;const E=PPEndgame,V=E.banners.view(BNR.file,E.REG[egtRegion()].off,(window.__bnrNow||Date.now())),has={current:V.current.length>0,upcoming:V.upcoming.length>0},hid=box.closest('.hid');
  if(!has.current&&!has.upcoming){box.hidden=true;box.innerHTML='';if(hid)hid.classList.remove('hasbnr');return}
  if(!has[BNRV])BNRV=has.current?'current':'upcoming';const p=V[BNRV][0],d=S.games[BNR.gid]||{},Bd=BNR.Bd||(d.posts||{}).builds||{},R=BNR.R||d.roster||[];
  const day=t=>{try{return new Date(t).toLocaleDateString({en:'en-US',fr:'fr-FR',es:'es-ES',ja:'ja-JP',zh:'zh-CN',ar:'ar-u-nu-latn'}[S.lang]||'en-US',{month:'short',day:'numeric'})}catch(e){return''}};
  /* countdown on the same line: days and hours, then hours and minutes in the last day (PPEndgame.left), on the visitor's server */
- const nowT=(window.__bnrNow||Date.now()),when=BNRV==='current'?'<span class="bnr-dt">'+tt('Until')+' '+day(p.end-6e4)+' · </span><span class="bnr-cd">'+esc(E.left(p.end-nowT))+' '+tt('left')+'</span>':'<span class="bnr-dt">'+tt('From')+' '+day(p.start)+' · </span><span class="bnr-cd">'+tt('in')+' '+esc(E.left(p.start-nowT))+'</span>';
+ const nowT=(window.__bnrNow||Date.now()),when=BNRV==='current'?'<span class="bnr-dt">'+tt('Until')+' '+day(p.end-6e4)+'<span class="bnr-sep"> · </span></span><span class="bnr-cd">'+esc(E.left(p.end-nowT))+' '+tt('left')+'</span>':'<span class="bnr-dt">'+tt('From')+' '+day(p.start)+'<span class="bnr-sep"> · </span></span><span class="bnr-cd">'+tt('in')+' '+esc(E.left(p.start-nowT))+'</span>';
  const one=c=>{const r=R.find(x=>x.id===c.id)||R.find(x=>norm(x.name)===norm(c.name)),id=r?r.id:c.id,g=id&&Bd[id],col=(r&&r.col)||EL[(r&&r.el)||(g&&g.el)]||['#3a4468','#8fa2d8','#dfe6ff'],inner='<span class="bnr-p" style="--c1:'+col[1]+(r&&r.icon?';background-image:url(\'/'+esc(r.icon)+'\')':'')+'">'+(r&&r.icon?'':esc((c.name||'?').trim()[0]))+'</span><b>'+esc(c.name)+'</b>'+(g&&g.pv?'<i class="bnr-t pv">'+tt('Preview')+'</i>':c.rerun?'<i class="bnr-t">'+tt('Rerun')+'</i>':'');
   return g?'<a class="bnr-c" href="/'+BNR.gid+'/builds/'+esc(id)+'" data-link title="'+esc(c.name)+'">'+inner+'</a>':'<span class="bnr-c" title="'+esc(c.name)+'">'+inner+'</span>'};
  const om=document.getElementById('bnr-menu');if(om)om.remove();
