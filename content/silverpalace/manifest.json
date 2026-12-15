@@ -1,7 +1,7 @@
 {
  "v": 1,
  "game": "silverpalace",
- "at": "2026-12-15T11:36:40.878Z",
+ "at": "2026-12-15T11:40:24.174Z",
  "files": {
   "content/silverpalace/art/catalysts/asphaltnium.webp": "e9db7e89af282a9d1c62908f0197d03daa53b3bd",
   "content/silverpalace/art/catalysts/aurum-sand.webp": "6749628ab7162a7d491a4ff0392571dac7703a66",
@@ -310,15 +310,15 @@
   "content/silverpalace/db/materials.json": "767c651748b222160ab0346cbcb1a03a32f000b3",
   "content/silverpalace/db/motives.json": "fa3d8da6090f02fadfe1369450c1aa4a22335d1d",
   "content/silverpalace/db/needs.json": "bc7edee170379423313f9c4931a27c04442ef2b3",
-  "content/silverpalace/g/cinderella.json": "496ff276ee8c516cfaddb3a0d13c854962f940da",
+  "content/silverpalace/g/cinderella.json": "c31bef300dc495dd68f29cf5549e6dc37b89a0d6",
   "content/silverpalace/g/detective.json": "63990b2e585e0251ecc885e37cd7002bc92c264f",
-  "content/silverpalace/guides/cinderella.json": "f6d98cfb5b372503c33e1655e98ef2e3f36fd51c",
-  "content/silverpalace/guides/cinderella/build.t.webp": "b73281072c7c1f16457af1996db7e03bb7f3222c",
-  "content/silverpalace/guides/cinderella/build.webp": "2b8b8d022e7d1af22e108f4d3702d316a79834d1",
-  "content/silverpalace/guides/cinderella/items.t.webp": "ab38dbc0f0c9f3439ac914bcccb66cd18accfa42",
-  "content/silverpalace/guides/cinderella/items.webp": "935c5715ee30690df63c0dc00b362ec6c20463e2",
-  "content/silverpalace/guides/cinderella/why.t.webp": "3d92f650a9e379b4f941c4246fd42750066b45d9",
-  "content/silverpalace/guides/cinderella/why.webp": "58f111ed429e8c2ea55af37a45b3598dd28dc8ea",
+  "content/silverpalace/guides/cinderella.json": "bd6c9bb2b170894bf05544bf2884e16ba70ff5c1",
+  "content/silverpalace/guides/cinderella/build.t.webp": "f32eb04b1febb4c8114560f41e2d46920ed62a44",
+  "content/silverpalace/guides/cinderella/build.webp": "e957829942c3f5130c75b8d8e8db4db6f7c82fa5",
+  "content/silverpalace/guides/cinderella/items.t.webp": "d902cdd5293e60f9b06094431177c9abec028a26",
+  "content/silverpalace/guides/cinderella/items.webp": "5baf8d6ecdd85f3b4485c1f11a3790260fbea678",
+  "content/silverpalace/guides/cinderella/why.t.webp": "24ffcdf70b01d67522c649c2512d5438984dccfb",
+  "content/silverpalace/guides/cinderella/why.webp": "686abb4224940b55ddd9ff502108b0714c89049d",
   "content/silverpalace/guides/detective.json": "da42429e97b97bcfbdbdba2ed681d70d60f96aab",
   "content/silverpalace/guides/detective/build.t.webp": "6df44ed273d7a99f99592cbd3820aaf2a627a9be",
   "content/silverpalace/guides/detective/build.webp": "d386fc4061fcc4a9e9d86a4e87545f215831f3a7",
@@ -326,9 +326,9 @@
   "content/silverpalace/guides/detective/items.webp": "87ed7bb2ff2f87115ac0e5fe977075069628f314",
   "content/silverpalace/guides/detective/why.t.webp": "49ec1f211d111f6986deb5f0a36921738582312c",
   "content/silverpalace/guides/detective/why.webp": "62a7eab28bf86d38a5f1752206a6531ad53dec49",
-  "content/silverpalace/guides/index.json": "0d54a2a81d2d6d8044b60098e0024e16b5d5a851",
-  "content/silverpalace/index-lite.json": "a146135c9ac319c776b0ecc8b198e010f09d1e46",
-  "content/silverpalace/index-tools.json": "ccded3b07dd154bce15a5896e691e688ef2c16ba",
-  "content/silverpalace/index.json": "42ff6d894e8cb8d57b2201d729c514ee83d56aa5"
+  "content/silverpalace/guides/index.json": "fd37f83ffdcb5a17e8710dc2566ef537622f5f29",
+  "content/silverpalace/index-lite.json": "1a0b432c1ba73f65667f0ea6d33b0a9ad0739939",
+  "content/silverpalace/index-tools.json": "4c6df7e7a2c8aad13f11458c35b0d291366f4279",
+  "content/silverpalace/index.json": "9cc93d25d15e9b47c1192d9185572ba164163d40"
  }
 }
