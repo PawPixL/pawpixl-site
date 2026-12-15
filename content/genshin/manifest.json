@@ -1,7 +1,7 @@
 {
  "v": 1,
  "game": "genshin",
- "at": "2026-12-15T18:26:31.774Z",
+ "at": "2026-12-15T18:35:43.192Z",
  "files": {
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.t.webp": "353b97be0016cbdbf9e6521877334b31e292b71b",
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.webp": "3c029835611f00546f7e9647c565bf3b777f228b",
@@ -8758,7 +8758,7 @@
   "genshin/builds/eula/index.html": "69f091c44d4789a23074482dbfe0174b73e9fa0b",
   "genshin/builds/faruzan/index.html": "3965da9dc030cbe7c78caf40a547c4b34af513a9",
   "genshin/builds/fischl/index.html": "07be6c38fcce52fed39c98e9a13bf347232c4c53",
-  "genshin/builds/flins/index.html": "ab6b0c0aa7c79848680f48708f0bff95b1eca76c",
+  "genshin/builds/flins/index.html": "240cf5d91d70dec4bf06d90567914530c08de123",
   "genshin/builds/freminet/index.html": "8acd0f361531a9cf97682047dc27f1a67d72b8a0",
   "genshin/builds/furina/index.html": "2997f6e21bafa029206f2f8948784d81d53de64d",
   "genshin/builds/gaming/index.html": "c169c0148692830705e8f106cc084e2eb0f78d9d",
