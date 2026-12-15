@@ -3183,8 +3183,9 @@ html[data-game="wuwa"] .ww-dir .char .pic.ww-art{background-size:cover;backgroun
 .top.ph3 .livepill{padding:0;width:30px;justify-content:center}.top.ph3 .livepill .lvt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Silver Palace: its own palette and a few small parts. Every rule is scoped to its pages. */
-html[data-game="silverpalace"]{--bg:#0a0c17;--glass:rgba(16,20,38,.78);--line:rgba(207,216,240,.15);--line2:rgba(207,216,240,.3);--mut:#a3abc2;--tx:#eef1f8;--e0:#8e9bc4;--e1:#cfd8f0;--e2:#d9b36c}
-html[data-game="silverpalace"] .chip{color:#0d1020}html[data-game="silverpalace"] .chip.ghost{color:var(--e2);background:rgba(10,12,23,.85)}html[data-game="silverpalace"] .btn.go{color:#0d1020}
+html[data-game="silverpalace"]{--bg:#0b0a22;--glass:rgba(23,19,62,.74);--line:rgba(176,160,255,.18);--line2:rgba(176,160,255,.36);--mut:#b3afd6;--tx:#f2f0ff;--e0:#5a4ff0;--e1:#a88bff;--e2:#e3bd74}
+html[data-game="silverpalace"] .chip:not(.ghost),html[data-game="silverpalace"] .btn.go,html[data-game="silverpalace"] .logo{background:linear-gradient(90deg,#4338ca,#7c3aed)}
+html[data-game="silverpalace"] .chip{color:#fff}html[data-game="silverpalace"] .chip.ghost{color:var(--e2);background:rgba(14,11,40,.85)}html[data-game="silverpalace"] .btn.go{color:#fff}
 html[data-game="silverpalace"] .nav a[href^="/shop"],html[data-game="silverpalace"] .mdr-n a[href^="/shop"],html[data-game="silverpalace"] footer a[href^="/picks"],html[data-game="silverpalace"] footer a[href*="ko-fi"],html[data-game="silverpalace"] footer a[href="/#support"],html[data-game="silverpalace"] .sup-btn,html[data-game="silverpalace"] .supstrip{display:none}
 html[data-game="silverpalace"] .sp-ini{display:grid;place-items:center;width:100%;height:100%;font:400 34px/1 Anton,Impact,sans-serif;color:rgba(255,255,255,.95)}
 html[data-game="silverpalace"] .dbic.big .sp-ini{font-size:120px}html[data-game="silverpalace"] .dbic.xs .sp-ini{font-size:15px}
