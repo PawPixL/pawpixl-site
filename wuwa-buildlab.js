@@ -292,7 +292,7 @@ function setsOut(L, b) { const el = $('wl-sets'); if (!el) return; if (!L.length
 
 function after() {
   const el = $('lab'); if (!el || !D) return; draw();
-  const redo = () => { save(); draw(); }, soft = () => { save(); out(); refreshTiles(); };
+  const redo = () => { (window.PPEv||function(){})('lab:edit'); save(); draw(); }, soft = () => { (window.PPEv||function(){})('lab:edit'); save(); out(); refreshTiles(); };
   el.addEventListener('click', async e => { const t = e.target.closest('button,[data-ed],[data-lhed],a'); if (!t || t.tagName === 'A') return; const b = ST.c ? cur() : null;
     if (t.dataset.ch) { ST.c = t.dataset.ch; chooser.open = false; chooser.q = ''; ED = ''; UNDO = []; await Promise.all([skills(ST.c), guide(ST.c)]); return redo(); }
     if (t.dataset.t != null && t.closest('#lcht')) { chooser.t = t.dataset.t; el.querySelector('.lab-choose') && (el.innerHTML = ''); return chooser(); }

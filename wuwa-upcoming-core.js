@@ -32,7 +32,9 @@ const isTBD = id => /^tbd-/.test(String(id || ''));
 const slug = n => String(n || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
 const str = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n) : '';
 const okId = id => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && id.length <= 48 && !isTBD(id);
-const blank = () => ({ v: 1, resonators: [], weapons: [], aliases: {} });
+const blank = () => ({ v: 1, resonators: [], weapons: [], materials: [], enemies: [], aliases: {} });
+/* Task 19: upcoming materials and enemies (public fields only; the Studio keeps the private ones) */
+const MGROUPS = ['boss', 'weekly', 'collectible', 'enemy', 'forte', 'echo-upgrade', 'exp', 'other'], ECLS = ['Standard', 'Elite', 'Overlord', 'Calamity'];
 
 /* keep only what is well formed; never throws */
 function clean(d) {
@@ -45,7 +47,10 @@ function clean(d) {
   }
   const ws = new Set();
   for (const x of Array.isArray(d.weapons) ? d.weapons : []) { if (!x || !okId(x.id) || ws.has(x.id) || !str(x.n, 60)) continue; ws.add(x.id); out.weapons.push({ id: x.id, n: str(x.n, 60), r: [3, 4, 5].includes(x.r) ? x.r : 5, wt: WTS.includes(x.wt) ? x.wt : '', ver: /^\d+\.\d+$/.test(x.ver || '') ? x.ver : '', notes: str(x.notes, 400), up: 1 }); }
-  if (d.aliases && typeof d.aliases === 'object') for (const k of Object.keys(d.aliases)) { const w = /^w:/.test(k), k2 = w ? k.slice(2) : k; if (okId(k2) && okId(d.aliases[k]) && k2 !== d.aliases[k] && !(w ? ws : seen).has(k2)) out.aliases[k] = d.aliases[k]; }
+  const ms = new Set(), es = new Set();
+  for (const x of Array.isArray(d.materials) ? d.materials : []) { if (!x || !okId(x.id) || ms.has(x.id) || !str(x.n, 60)) continue; ms.add(x.id); out.materials.push({ id: x.id, n: str(x.n, 60), group: MGROUPS.includes(x.group) ? x.group : 'other', q: [1, 2, 3, 4, 5].includes(x.q) ? x.q : 4, ver: /^\d+\.\d+$/.test(x.ver || '') ? x.ver : '', from: okId(x.from) ? x.from : '', up: 1 }); }
+  for (const x of Array.isArray(d.enemies) ? d.enemies : []) { if (!x || !okId(x.id) || es.has(x.id) || !str(x.n, 60)) continue; es.add(x.id); out.enemies.push({ id: x.id, n: str(x.n, 60), cls: ECLS.includes(x.cls) ? x.cls : 'Overlord', ver: /^\d+\.\d+$/.test(x.ver || '') ? x.ver : '', drops: Array.isArray(x.drops) ? x.drops.filter(okId).slice(0, 12) : [], up: 1 }); }
+  if (d.aliases && typeof d.aliases === 'object') for (const k of Object.keys(d.aliases)) { const pre = (k.match(/^([wme]):/) || [])[1], k2 = pre ? k.slice(2) : k, own = { w: ws, m: ms, e: es }[pre] || seen; if (okId(k2) && okId(d.aliases[k]) && k2 !== d.aliases[k] && !own.has(k2)) out.aliases[k] = d.aliases[k]; }
   return out;
 }
 /* the game database list plus the upcoming entries it does not already have */
@@ -53,7 +58,8 @@ function merge(kind, list, doc) {
   const L = (list || []).slice(), have = new Set(L.map(x => x.id)), D = doc || blank();
   if (kind === 'resonators') D.resonators.forEach(x => { if (!have.has(x.id)) L.push({ id: x.id, n: x.n, r: x.r, el: x.el, wt: x.wt, ver: x.ver, up: 1 }); });
   else if (kind === 'weapons') D.weapons.forEach(x => { if (!have.has(x.id)) L.push({ id: x.id, n: x.n, r: x.r, wt: x.wt, ver: x.ver, up: 1 }); });
-  else if (kind === 'materials') TBD.forEach(x => { if (!have.has(x.id)) L.push({ id: x.id, n: x.n, group: x.group, q: x.q, tbd: 1, up: 1 }); });
+  else if (kind === 'materials') { TBD.forEach(x => { if (!have.has(x.id)) L.push({ id: x.id, n: x.n, group: x.group, q: x.q, tbd: 1, up: 1 }); }); (D.materials || []).forEach(x => { if (!have.has(x.id)) { have.add(x.id); L.push({ id: x.id, n: x.n, group: x.group, q: x.q, ver: x.ver, up: 1 }); } }); }
+  else if (kind === 'enemies') (D.enemies || []).forEach(x => { if (!have.has(x.id)) L.push({ id: x.id, n: x.n, cls: x.cls, ver: x.ver, drops: x.drops.slice(), up: 1 }); });
   return L;
 }
 const find = (doc, id) => ((doc || {}).resonators || []).find(x => x.id === id) || null;

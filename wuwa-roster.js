@@ -14,7 +14,7 @@ const WTS = ['Broadblade', 'Sword', 'Pistols', 'Gauntlets', 'Rectifier'];
 const OWNL = { own: 'Owned', not: 'Not owned', unk: 'Not marked' }, OWNI = { own: '✓', not: '✕', unk: '?' };
 function load() { try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); return j ? RC.clean(j, X) : RC.blank(); } catch (e) { return RC.blank(); } }
 let SAVET = 0;
-function save(msg) { DOC = RC.clean(DOC, X); DOC.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(DOC)); said(msg || 'Saved on this device ✓'); } catch (e) { said('Couldn’t save on this device (storage full or blocked).', true); }
+function save(msg) { (window.PPEv||function(){})('ros:save'); DOC = RC.clean(DOC, X); DOC.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(DOC)); said(msg || 'Saved on this device ✓'); } catch (e) { said('Couldn’t save on this device (storage full or blocked).', true); }
   if (SYNC === 'on') { const m = mark(); setMark(m && m.u === UID ? m.at : '', true); clearTimeout(UPT); UPT = setTimeout(push, 1500); } }
 /* ---------- account sync: the roster is always saved on this device first; when the player is signed in it is also kept in
    their PawPixl account (table wuwa_roster, their own row only). Nothing is ever replaced without the player choosing:
@@ -249,7 +249,7 @@ function doImport(choice) {
   const sel = new Set([...document.querySelectorAll('[data-wsel]')].filter(i => i.checked).map(i => i.dataset.wsel));
   const all = new Set(sel); ['weapons', 'echoes', 'builds', 'teams'].forEach(k => PENDING.doc[k].forEach(x => all.add(k + ':' + x.uid)));
   try { localStorage.setItem(UNDO, JSON.stringify({ at: Date.now(), doc: DOC })); } catch (e) {}
-  DOC = RC.apply(DOC, PENDING.doc, choice, all, X); save('Imported ✓ (you can undo it)'); PENDING = null;
+  (window.PPEv||function(){})('ros:import'); DOC = RC.apply(DOC, PENDING.doc, choice, all, X); save('Imported ✓ (you can undo it)'); PENDING = null;
   const box = $('rosImp'); if (box) box.innerHTML = '<div class="panel ros-imp ok" role="status"><b>Done.</b> Your roster is updated. <button type="button" class="mini" data-wr="undo">Undo this import</button></div>'; panel();
 }
 function undo() { let u = null; try { u = JSON.parse(localStorage.getItem(UNDO) || 'null'); } catch (e) {} if (!u || !u.doc) return; DOC = RC.clean(u.doc, X); try { localStorage.removeItem(UNDO); } catch (e) {} save('Import undone ✓'); const box = $('rosImp'); if (box) box.innerHTML = '<div class="panel ros-imp" role="status">The roster is back the way it was before the import.</div>'; panel(); }
@@ -349,7 +349,7 @@ function tdraw() {
   $('wtF').onsubmit = e => { e.preventDefault(); const m = [0, 1, 2].map(i => document.querySelector('[data-tm="' + i + '"]').value), name = $('wtName').value.trim(), err = $('wtErr');
     const c = RC.cleanTeam({ uid: TED || undefined, name, members: m, notes: $('wtNotes').value, fav: t && t.fav, from: t && t.from }, X);
     if (!c) { err.hidden = false; err.textContent = 'Choose three different Resonators (Rover counts once).'; return; }
-    if (TED) DOC.teams = DOC.teams.map(x => x.uid === TED ? c : x); else DOC.teams.push(c); TED = null; save('Team saved ✓'); tdraw(); };
+    if (TED) DOC.teams = DOC.teams.map(x => x.uid === TED ? c : x); else DOC.teams.push(c); TED = null; (window.PPEv||function(){})('tm:save'); save('Team saved ✓'); tdraw(); };
 }
 function afterTeams(m) {
   if (!$('wtList')) return; tdraw(); syncStart(() => { tdraw(); });

@@ -40,18 +40,22 @@ const nyHour = () => +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_
 function uaBits(ua) {
   const device = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua) ? 'Tablet' : /Mobi|iPhone|iPod|Android/i.test(ua) ? 'Phone' : 'Computer';
   const os = /iPhone|iPad|iPod/i.test(ua) ? 'iOS / iPadOS' : /Android/i.test(ua) ? 'Android' : /Windows/i.test(ua) ? 'Windows' : /CrOS/i.test(ua) ? 'ChromeOS' : /Mac OS X|Macintosh/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'Linux' : 'Other';
-  const app = /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'TikTok app' : /Instagram/i.test(ua) ? 'Instagram app' : /FBAN|FBAV/i.test(ua) ? 'Facebook app' : /Discord/i.test(ua) ? 'Discord app' : '';
+  const app = /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'TikTok app' : /Instagram/i.test(ua) ? 'Instagram app' : /Barcelona/.test(ua) ? 'Threads app' : /FBAN|FBAV|FB_IAB|FB4A/i.test(ua) ? 'Facebook app' : /Discord/i.test(ua) ? 'Discord app' : /Snapchat/i.test(ua) ? 'Snapchat app' : /TwitterAndroid|Twitter for iPhone|Twitter for iPad/i.test(ua) ? 'X app' : /Reddit\//i.test(ua) ? 'Reddit app' : /LinkedInApp/i.test(ua) ? 'LinkedIn app' : /Pinterest/i.test(ua) ? 'Pinterest app' : /\bLine\//.test(ua) ? 'LINE app' : '';
   const browser = app || (/Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Other');
   return { device, os, browser, app };
 }
+const PKG = { 'com.zhiliaoapp.musically': 'TikTok', 'com.ss.android.ugc.trill': 'TikTok', 'com.ss.android.ugc.aweme': 'TikTok', 'com.google.android.youtube': 'YouTube', 'com.instagram.android': 'Instagram', 'com.instagram.barcelona': 'Threads', 'com.discord': 'Discord', 'com.twitter.android': 'X / Twitter', 'com.reddit.frontpage': 'Reddit', 'com.facebook.katana': 'Facebook', 'com.facebook.orca': 'Facebook', 'tv.twitch.android.app': 'Twitch', 'com.snapchat.android': 'Snapchat', 'com.pinterest': 'Pinterest', 'com.linkedin.android': 'LinkedIn', 'com.google.android.googlequicksearchbox': 'Google', 'com.google.android.gm': 'Gmail app', 'com.mihoyo.hoyolab': 'Hoyolab' };
 function sourceOf(ref, app, host) {
   const h = String(ref || '').toLowerCase().replace(/^www\./, '');
+  if (/^app:/.test(h)) { const k = h.slice(4).replace(/[^a-z0-9_.]/g, '').slice(0, 60); return PKG[k] || ('Android app ' + k); }
   if (h && host && h === host.replace(/^www\./, '')) return '';
   if (/tiktok/.test(h) || (!h && app === 'TikTok app')) return 'TikTok';
   if (/youtube|youtu\.be/.test(h)) return 'YouTube';
   if (/twitch/.test(h)) return 'Twitch';
   if (/instagram/.test(h) || (!h && app === 'Instagram app')) return 'Instagram';
   if (/discord/.test(h) || (!h && app === 'Discord app')) return 'Discord';
+  if (!h && app) { const A = { 'Threads app': 'Threads', 'Snapchat app': 'Snapchat', 'X app': 'X / Twitter', 'Reddit app': 'Reddit', 'LinkedIn app': 'LinkedIn', 'Pinterest app': 'Pinterest', 'LINE app': 'LINE' }; if (A[app]) return A[app]; }
+  if (/snapchat/.test(h)) return 'Snapchat'; if (/linkedin|lnkd\.in/.test(h)) return 'LinkedIn';
   if (/(^|\.)google\./.test(h)) return 'Google';
   if (/bing\.com/.test(h)) return 'Bing';
   if (/duckduckgo/.test(h)) return 'DuckDuckGo';
@@ -83,7 +87,7 @@ async function insight(db, req, b, url) {
 /* ---------------- Counting v2 ---------------- */
 const BOTS = /bot\b|bot\/|crawl|spider|slurp|preview|headless|lighthouse|inspectiontool|pagespeed|gtmetrix|pingdom|uptime|monitor|facebookexternalhit|bytespider|petalbot|ahrefs|semrush|yandex|baiduspider|python|curl|wget|phantom|selenium|puppeteer|playwright|webdriver|go-http|okhttp|axios|node-fetch/i;
 const SEARCH = new Set(['Google', 'Bing', 'DuckDuckGo', 'Yahoo', 'Yandex', 'Baidu', 'Ecosia', 'Brave Search', 'Naver']);
-const SOCIAL = new Set(['TikTok', 'YouTube', 'Twitch', 'Instagram', 'Discord', 'Facebook', 'X / Twitter', 'Reddit', 'Threads', 'Bluesky', 'Pinterest', 'Hoyolab']);
+const SOCIAL = new Set(['TikTok', 'YouTube', 'Twitch', 'Instagram', 'Discord', 'Facebook', 'X / Twitter', 'Reddit', 'Threads', 'Bluesky', 'Pinterest', 'Hoyolab', 'Snapchat', 'LinkedIn', 'LINE']);
 function source2(ref, app, host, utm) {
   const u = String(utm || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 30);
   const U = { tiktok: 'TikTok', tt: 'TikTok', youtube: 'YouTube', yt: 'YouTube', x: 'X / Twitter', twitter: 'X / Twitter', instagram: 'Instagram', ig: 'Instagram', discord: 'Discord', twitch: 'Twitch', reddit: 'Reddit', facebook: 'Facebook', fb: 'Facebook', google: 'Google', hoyolab: 'Hoyolab', threads: 'Threads', bluesky: 'Bluesky', newsletter: 'Paw Post email', email: 'Paw Post email' };
@@ -97,8 +101,10 @@ function source2(ref, app, host, utm) {
 const chanOf = s => !s ? 'direct' : SEARCH.has(s) ? 'search' : SOCIAL.has(s) ? 'social' : s === 'Direct or unknown' ? 'direct' : s === 'Paw Post email' ? 'email' : 'other';
 const isoWeek = d => { const t = new Date(d + 'T12:00:00Z'), w = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - w + 3); const y = t.getUTCFullYear(), j = new Date(Date.UTC(y, 0, 4)); return y + '-W' + String(1 + Math.round(((t - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7)).padStart(2, '0'); };
 const NAV = /^(g2g|g2lab|g2tl|g2ros|g2acct|g2arena|lab2g|tl2g)$/;
-const EV2 = /^(signup:(guide|other)|lab:mine|lab:save|lab:cmp|tl:save|tl:mine|ros:add|ros:import|ros:uid|tm:save|bvar:open|foryou|kofi:(see|top|home|foot)|pick:(see|click)|pwa:(install|open))$/;
-let V2SEEN = false;
+const EV2 = /^(signup:(guide|other)|lab:mine|lab:save|lab:cmp|tl:save|tl:mine|ros:add|ros:import|ros:uid|tm:save|bvar:open|foryou|kofi:(see|top|home|foot)|pick:(see|click)|pwa:(install|open)|ros:save|lab:edit|plan:edit|card:dl)$/;
+let V2SEEN = false, G2SEEN = false;
+/* why a visit counts as direct: the installed app, a return to an already open tab, or a new page load with no link information */
+const DR = x => /^(app|tab|none)$/.test(String(x || '')) ? x : 'unknown';
 async function insight2(db, req, b, url) {
   const d = nyDay(), q = [], add = (k, v) => { v = String(v == null ? '' : v).slice(0, 160); if (v !== '') q.push(db.prepare('INSERT INTO ins (d, k, v, n) VALUES (?, ?, ?, 1) ON CONFLICT(d, k, v) DO UPDATE SET n = n + 1').bind(d, k, v)) };
   const cf = req.cf || {}, ua = req.headers.get('user-agent') || '', u = uaBits(ua);
@@ -119,6 +125,22 @@ async function insight2(db, req, b, url) {
     add('2.dev', u.device + '|' + u.os + '|' + u.browser); add('2.lang', /^[a-z]{2}$/.test(b.l || '') ? b.l : 'en');
     const bl = (req.headers.get('accept-language') || '').split(',')[0].trim().slice(0, 12); if (/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,4})?$/.test(bl)) add('2.blang', bl.toLowerCase());
     add('2.src', src || 'Direct or unknown'); add('2.hour', String(nyHour()));
+    if (chan === 'direct') add('2.dsub', who + '|' + DR(b.dr));
+  }
+  /* Task 18: the same totals per game (general website, genshin, wuwa…). Site-wide keys above are unchanged, so a visitor of both games
+     is still one visitor site-wide; per-game counts are each game's own and don't add up to the site total. */
+  const gm = /^[a-z0-9]{1,16}$/.test(String(b.gm || '')) ? String(b.gm) : '';
+  if (gm) {
+    if (!G2SEEN) { G2SEEN = true; q.push(db.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('gstart', ?)").bind(d)); }
+    if (NAV.test(String(b.n || ''))) add('2.g.nav', gm + '|' + b.n);
+    if (EV2.test(String(b.evg || ''))) add('2.g.ev', gm + '|' + b.evg);
+    if (b.e) add('2.g.eng', gm);
+    if (b.gu === 'n' || b.gu === 'r') add('2.g.u', gm + '|' + (b.gu === 'n' ? 'new' : 'ret'));
+    if (b.gw) add('2.g.uw', gm + '|' + isoWeek(d));
+    if (b.gmo) add('2.g.um', gm + '|' + d.slice(0, 7));
+    if (b.gs && page) { const who = b.gf ? 'new' : 'ret', src = source2(b.r, u.app, url.host, b.q), chan = chanOf(src);
+      add('2.g.vt', gm + '|' + who + '|' + chan); add('2.g.land', gm + '|' + who + '|' + chan + '|' + page); add('2.g.src', gm + '|' + (src || 'Direct or unknown'));
+      if (chan === 'direct') add('2.g.dsub', gm + '|' + who + '|' + DR(b.dr)); }
   }
   if (!V2SEEN) { V2SEEN = true; q.push(db.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('v2start', ?)").bind(d)); }
   if (Math.random() < 0.01) { const old = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10); q.push(db.prepare('DELETE FROM ins WHERE d < ?').bind(old), db.prepare('DELETE FROM xpair WHERE exp < ?').bind(Date.now())) }
@@ -157,7 +179,7 @@ async function meApi(req, env, url, ctx) {
   const p = url.pathname.slice('/api/me'.length).replace(/\/$/, ''), info = await siteInfo(env, url.origin);
   if (!env.DB) return json({ ok: false }, 503);
   await init(env.DB);
-  const html = (title, body, extra) => { const r = page(info, title, body); r.headers.set('cache-control', 'no-store'); r.headers.set('x-robots-tag', 'noindex'); r.headers.set('referrer-policy', 'no-referrer'); if (extra) for (const [k, v] of Object.entries(extra)) r.headers.append(k, v); return r; };
+  const html = (title, body, extra) => { const r = page(info, title, body); r.headers.set('cache-control', 'no-store'); r.headers.set('x-robots-tag', 'noindex'); r.headers.set('referrer-policy', 'same-origin'); if (extra) for (const [k, v] of Object.entries(extra)) r.headers.append(k, v); return r; };
   /* a one-time link from PawPixl Studio: the page asks first (so a chat app's link preview can't use it up) */
   if (p === '/exclude') {
     const code = String(url.searchParams.get('c') || (req.method === 'POST' ? new URLSearchParams(await req.text()).get('c') : '') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
@@ -202,19 +224,14 @@ async function meApi(req, env, url, ctx) {
   return json({ ok: false }, 404);
 }
 /* same-site check that never throws: a missing Origin is allowed (same-origin GET/POST from older browsers), anything else must match */
-const sameSite = (req, url) => { const o = req.headers.get('origin'); if (!o) return true; try { return new URL(o).host === url.host; } catch (e) { return false; } };
+const sameSite = (req, url) => { const o = req.headers.get('origin'); if (!o) return true; if (o === 'null') return req.headers.get('sec-fetch-site') === 'same-origin'; try { return new URL(o).host === url.host; } catch (e) { return false; } };
 /* compare secrets without leaking how many leading characters matched */
 async function safeEq(a, b) { const enc = new TextEncoder(); const [x, y] = await Promise.all([crypto.subtle.digest('SHA-256', enc.encode(String(a))), crypto.subtle.digest('SHA-256', enc.encode(String(b)))]); const u = new Uint8Array(x), v = new Uint8Array(y); let d = 0; for (let i = 0; i < u.length; i++) d |= u[i] ^ v[i]; return d === 0; }
 const json = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', ...extra } });
 const bump = (db, k) => db.prepare('INSERT INTO counters (k, n) VALUES (?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1').bind(k);
 
 /* ---------------- The Paw Post ---------------- */
-/* [key, group, label, what the emails call it, game it needs switched on]. "builds" and "guides" have always been Genshin's, so people who
-   signed up before the other games were added keep exactly what they chose; nobody is added to a new topic without ticking it. */
-const TOPICL = [['schedule', 'All games', 'Stream schedule', 'Stream schedule'],
-  ['builds', 'Genshin Impact', 'New and updated builds', 'Genshin Impact builds'], ['guides', 'Genshin Impact', 'Endgame guides (Abyss, Theater, Stygian)', 'Genshin Impact endgame guides'],
-  ['wuwa-builds', 'Wuthering Waves', 'New and updated builds', 'Wuthering Waves builds', 'wuwa'], ['sp-builds', 'Silver Palace', 'New and updated builds', 'Silver Palace builds', 'silverpalace']];
-const TOPICS = Object.fromEntries(TOPICL.map(t => [t[0], t[3]]));
+const TOPICS = { schedule: 'Stream schedule', builds: 'New character builds', guides: 'Endgame guides (Abyss, Theater, Stygian)' };
 const DAILY = 95;                     // stay under Resend's free 100 a day
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -228,7 +245,7 @@ async function siteInfo(env, origin) {
   const n = s.news || {};
   const url = String(s.url || origin).replace(/\/+$/, '');
   let host = 'localhost'; try { host = new URL(url).host.replace(/^www\./, ''); } catch (e) {}
-  return { name: s.name || 'PawPixl', url, from: n.from || ((s.name || 'PawPixl') + ' <updates@' + host + '>'), title: n.title || 'The Paw Post', accent: '#18c9a0', live: (s.games || []).filter(g => g && g.status === 'live').map(g => g.id) };
+  return { name: s.name || 'PawPixl', url, from: n.from || ((s.name || 'PawPixl') + ' <updates@' + host + '>'), title: n.title || 'The Paw Post', accent: '#18c9a0' };
 }
 async function used(db) { const r = await db.prepare('SELECT n FROM sendlog WHERE day = ?').bind(today()).first(); return r ? r.n : 0; }
 async function note(db, n) { if (n > 0) await db.prepare('INSERT INTO sendlog (day, n) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET n = n + ?').bind(today(), n, n).run(); }
@@ -267,7 +284,7 @@ function issueHtml(info, b, sub) {
 }
 function page(info, title, body) {
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + ' · ' + esc(info.name) + '</title><meta name="robots" content="noindex">'
-    + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080a14;color:#eef0f7;font:16px/1.5 Poppins,Segoe UI,system-ui,sans-serif;padding:16px}.c{max-width:460px;width:100%;background:#121628;border:1px solid #262c45;border-radius:18px;padding:26px}h1{font-size:22px;margin:0 0 8px}a{color:#8ff5d6}label{display:flex;gap:10px;align-items:center;margin:10px 0}button{margin-top:14px;background:#18c9a0;color:#062019;border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer}.m{color:#9aa3bd;font-size:13px}fieldset{border:0;margin:14px 0 0;padding:0}legend{font-size:13px;font-weight:700;color:#9aa3bd;padding:0}</style></head>'
+    + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080a14;color:#eef0f7;font:16px/1.5 Poppins,Segoe UI,system-ui,sans-serif;padding:16px}.c{max-width:460px;width:100%;background:#121628;border:1px solid #262c45;border-radius:18px;padding:26px}h1{font-size:22px;margin:0 0 8px}a{color:#8ff5d6}label{display:flex;gap:10px;align-items:center;margin:10px 0}button{margin-top:14px;background:#18c9a0;color:#062019;border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer}.m{color:#9aa3bd;font-size:13px}</style></head>'
     + '<body><div class="c">' + body + '</div></body></html>', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 async function sendConfirm(env, info, email, tok, topics) {
@@ -355,7 +372,7 @@ async function news(req, env, url, ctx) {
     }
     const have = cleanTopics(s.topics);
     return page(info, 'Your emails', '<h1>' + esc(info.title) + '</h1><p class="m">' + esc(s.email) + '</p><form method="post">'
-      + [...new Set(TOPICL.map(t => t[1]))].map(g => { const L = TOPICL.filter(t => t[1] === g && (!t[4] || info.live.includes(t[4]) || have.includes(t[0]))); return L.length ? '<fieldset><legend>' + esc(g) + '</legend>' + L.map(t => '<label><input type="checkbox" name="topic" value="' + t[0] + '"' + (have.includes(t[0]) ? ' checked' : '') + '> ' + esc(t[2]) + '</label>').join('') + '</fieldset>' : ''; }).join('')
+      + Object.entries(TOPICS).map(([k, v]) => '<label><input type="checkbox" name="topic" value="' + k + '"' + (have.includes(k) ? ' checked' : '') + '> ' + esc(v) + '</label>').join('')
       + '<button>Save</button></form><p class="m"><a href="?t=' + esc(encodeURIComponent(t)) + '&u=1">Unsubscribe from everything</a></p>');
   }
 
@@ -422,26 +439,27 @@ async function news(req, env, url, ctx) {
     /* the comparison uses whole days: the range ends yesterday (today is still going), except for "Today" */
     const end = days === 1 ? nyDay() : nyDay(Date.now() - 864e5), endT = Date.parse(end + 'T12:00:00Z');
     const cur0 = nyDay(endT - (days - 1) * 864e5), prev0 = nyDay(endT - (2 * days - 1) * 864e5), yday = nyDay(Date.now() - 864e5);
-    const KS = "('2.pv', '2.land', '2.src', '2.nav', '2.ev', '2.vt', '2.u', '2.eng', '2.pick', '2.pickcat', '2.pickfrom')";
-    const [d2, p2, c2, pvd, tl, mt, nx, wk, wt, wy] = await db.batch([
-      db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('2.vt', '2.u', '2.eng', '2.nav', '2.ev', 'visits', 'views') GROUP BY d, k, v ORDER BY d").bind(prev0),
+    const KS = "('2.pv', '2.land', '2.src', '2.nav', '2.ev', '2.vt', '2.u', '2.eng', '2.pick', '2.pickcat', '2.pickfrom', '2.dsub', '2.g.land', '2.g.src', '2.g.nav', '2.g.ev', '2.g.vt', '2.g.u', '2.g.eng', '2.g.dsub')";
+    const [d2, p2, c2, pvd, tl, mt, nx, wk, wt, wy, pvg] = await db.batch([
+      db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('2.vt', '2.u', '2.eng', '2.nav', '2.ev', 'visits', 'views', '2.g.vt', '2.g.u', '2.g.eng', '2.g.nav', '2.g.ev') GROUP BY d, k, v ORDER BY d").bind(prev0),
       db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? AND d < ? AND k IN ' + KS + ' GROUP BY k, v').bind(prev0, cur0),
       db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? AND d <= ? AND k IN ' + KS + ' GROUP BY k, v').bind(cur0, end),
       db.prepare("SELECT d, SUM(n) AS n FROM ins WHERE d >= ? AND k = '2.pv' GROUP BY d").bind(prev0),
-      db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('page', '2.pv', '2.ev') AND (v LIKE '%/lab' OR v LIKE '%/teamlab' OR v LIKE '%/roster' OR v LIKE 'lab:%' OR v LIKE 'tl:%' OR v LIKE 'ros:%') GROUP BY d, k, v").bind(nyDay(Date.now() - 120 * 864e5)),
+      db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('page', '2.pv', '2.ev') AND (v LIKE '%/lab' OR v LIKE '%/teamlab' OR v LIKE '%/roster' OR v LIKE 'lab:%' OR v LIKE 'tl:%' OR v LIKE 'ros:%') GROUP BY d, k, v UNION ALL SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND ((k = '2.pv' AND (v LIKE '%/buildlab' OR v LIKE '%/planner' OR v LIKE '%/teams' OR v LIKE '%/create')) OR (k = '2.g.ev' AND (v LIKE '%|lab:%' OR v LIKE '%|tl:%' OR v LIKE '%|ros:%' OR v LIKE '%|tm:%' OR v LIKE '%|plan:%' OR v LIKE '%|card:%'))) GROUP BY d, k, v").bind(nyDay(Date.now() - 120 * 864e5), nyDay(Date.now() - 120 * 864e5)),
       db.prepare('SELECT k, v FROM meta'),
       db.prepare('SELECT COUNT(*) AS n FROM xdev'),
-      db.prepare("SELECT k, v, SUM(n) AS n FROM ins WHERE k IN ('2.uw', '2.um') AND d >= ? GROUP BY k, v").bind(nyDay(Date.now() - 75 * 864e5)),
+      db.prepare("SELECT k, v, SUM(n) AS n FROM ins WHERE k IN ('2.uw', '2.um', '2.g.uw', '2.g.um') AND d >= ? GROUP BY k, v").bind(nyDay(Date.now() - 75 * 864e5)),
       db.prepare('SELECT SUM(n) AS n FROM ins WHERE d = ?').bind(nyDay()),
       db.prepare('SELECT SUM(n) AS n FROM ins WHERE d = ?').bind(yday),
+      db.prepare("SELECT d, substr(v, 2, instr(substr(v, 2) || '/', '/') - 1) AS s, SUM(n) AS n FROM ins WHERE d >= ? AND k = '2.pv' GROUP BY d, s").bind(prev0),
     ]);
     const meta = {}; for (const r of mt.results) meta[r.k] = r.v;
     const prev = {}, cur = {}; for (const r of p2.results) (prev[r.k] = prev[r.k] || {})[r.v] = r.n; for (const r of c2.results) (cur[r.k] = cur[r.k] || {})[r.v] = r.n;
-    const dly = d2.results.concat(pvd.results.map(r => ({ d: r.d, k: '2.pv', v: '*', n: r.n })));
-    const uniq = { week: {}, month: {} }; for (const r of wk.results) uniq[r.k === '2.uw' ? 'week' : 'month'][r.v] = r.n;
+    const dly = d2.results.concat(pvd.results.map(r => ({ d: r.d, k: '2.pv', v: '*', n: r.n })), pvg.results.map(r => ({ d: r.d, k: '2.pvg', v: r.s || '', n: r.n })));
+    const uniq = { week: {}, month: {}, gweek: {}, gmonth: {} }; for (const r of wk.results) uniq[{ '2.uw': 'week', '2.um': 'month', '2.g.uw': 'gweek', '2.g.um': 'gmonth' }[r.k]][r.v] = r.n;
     const w = x => Math.round(((x.results[0] || {}).n || 0) * 1.15);   // each counted thing is one database write, plus ~15% for the all-time counters
     return json({ ok: true, days, since, first: (first.results[0] || {}).d || null, today: nyDay(), data: by, daily: daily.results, allTime,
-      v2: { from: prev0, cur0, end, daily: dly, prev, cur, uniq, tools: tl.results, week: isoWeek(nyDay()), v2start: meta.v2start || null, xstart: meta.xstart || null, devices: (nx.results[0] || {}).n || 0, writes: { today: w(wt), yesterday: w(wy), limit: 100000 } } }, 200, CORS);
+      v2: { from: prev0, cur0, end, daily: dly, prev, cur, uniq, tools: tl.results, week: isoWeek(nyDay()), v2start: meta.v2start || null, gstart: meta.gstart || null, xstart: meta.xstart || null, devices: (nx.results[0] || {}).n || 0, writes: { today: w(wt), yesterday: w(wy), limit: 100000 } } }, 200, CORS);
   }
   if (p === 'feedback') {
     if (req.method === 'POST') {
@@ -605,7 +623,7 @@ async function seoApi(p, req, env, url, db, ctx) {
   return json({ ok: false }, 404, CORS);
 }
 
-const WWREC = /^\/(?:wuwa\/(?:weapons|echoes|sonata|materials|sources|enemies|shops|farm)|silverpalace\/(?:motives|implements|epiphanies|catalysts|materials|enemies|farming))\/[^/]+\/?$/;
+const WWREC = /^\/wuwa\/(weapons|echoes|sonata|materials|sources|enemies|shops|farm)\/[^/]+\/?$/;
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -613,8 +631,7 @@ export default {
       const res = await api(req, env, url, ctx);
       const out = new Response(res.body, res); out.headers.set('x-robots-tag', 'noindex, nofollow'); return out;
     }
-    /* Silver Palace records follow the same rule (silverpalace/<kind>/<id>/index.html, written while the game is switched on).
-       Task 09A: every WuWa record has a page of its own (wuwa/<kind>/<id>/index.html). An address under those folders with no
+    /* Task 09A: every WuWa record has a page of its own (wuwa/<kind>/<id>/index.html). An address under those folders with no
        page is not a real record: answer 404 (the site still shows its own "not here" page, marked noindex) instead of the
        single-page fallback's 200, so search engines never take it for a real page. */
     if (WWREC.test(url.pathname)) {

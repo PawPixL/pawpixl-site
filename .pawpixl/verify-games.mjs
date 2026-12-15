@@ -5,7 +5,7 @@
 //     match the manifest exactly: same files, same git file ids. A file changed, added or removed by anything other than that game's publish is caught.
 // Reads files only. No network, no secrets.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-const ROOT = process.argv[2] || '.'; const GAMES = ['genshin', 'wuwa', 'silverpalace']; const errs = []; const notes = [];
+const ROOT = process.argv[2] || '.'; const GAMES = ['genshin', 'wuwa']; const errs = []; const notes = [];
 const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
 for (const g of GAMES) {
   const dir = path.join(ROOT, 'content', g); const files = walk(dir); let named = 0;

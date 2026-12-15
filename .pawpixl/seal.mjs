@@ -4,7 +4,7 @@
 // Prints what changed since the previous manifest, writes content/<game>/manifest.json and appends to content/<game>/seal-log.json.
 // The Studio's own publishes do this automatically; this is for emergency edits and legitimate non-Studio updates.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-const [game, reason, ROOT = '.'] = process.argv.slice(2); const GAMES = ['genshin', 'wuwa', 'silverpalace'];
+const [game, reason, ROOT = '.'] = process.argv.slice(2); const GAMES = ['genshin', 'wuwa'];
 if (!GAMES.includes(game) || !reason || reason.trim().length < 4) { console.log('Usage: node .pawpixl/seal.mjs <' + GAMES.join('|') + '> "<reason, at least 4 characters>"'); process.exit(2) }
 const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
 const rel = f => path.relative(ROOT, f).split(path.sep).join('/'); const mp = `content/${game}/manifest.json`, lp = `content/${game}/seal-log.json`;
