@@ -209,7 +209,12 @@ const json = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), { statu
 const bump = (db, k) => db.prepare('INSERT INTO counters (k, n) VALUES (?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1').bind(k);
 
 /* ---------------- The Paw Post ---------------- */
-const TOPICS = { schedule: 'Stream schedule', builds: 'New character builds', guides: 'Endgame guides (Abyss, Theater, Stygian)' };
+/* [key, group, label, what the emails call it, game it needs switched on]. "builds" and "guides" have always been Genshin's, so people who
+   signed up before the other games were added keep exactly what they chose; nobody is added to a new topic without ticking it. */
+const TOPICL = [['schedule', 'All games', 'Stream schedule', 'Stream schedule'],
+  ['builds', 'Genshin Impact', 'New and updated builds', 'Genshin Impact builds'], ['guides', 'Genshin Impact', 'Endgame guides (Abyss, Theater, Stygian)', 'Genshin Impact endgame guides'],
+  ['wuwa-builds', 'Wuthering Waves', 'New and updated builds', 'Wuthering Waves builds', 'wuwa'], ['sp-builds', 'Silver Palace', 'New and updated builds', 'Silver Palace builds', 'silverpalace']];
+const TOPICS = Object.fromEntries(TOPICL.map(t => [t[0], t[3]]));
 const DAILY = 95;                     // stay under Resend's free 100 a day
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -223,7 +228,7 @@ async function siteInfo(env, origin) {
   const n = s.news || {};
   const url = String(s.url || origin).replace(/\/+$/, '');
   let host = 'localhost'; try { host = new URL(url).host.replace(/^www\./, ''); } catch (e) {}
-  return { name: s.name || 'PawPixl', url, from: n.from || ((s.name || 'PawPixl') + ' <updates@' + host + '>'), title: n.title || 'The Paw Post', accent: '#18c9a0' };
+  return { name: s.name || 'PawPixl', url, from: n.from || ((s.name || 'PawPixl') + ' <updates@' + host + '>'), title: n.title || 'The Paw Post', accent: '#18c9a0', live: (s.games || []).filter(g => g && g.status === 'live').map(g => g.id) };
 }
 async function used(db) { const r = await db.prepare('SELECT n FROM sendlog WHERE day = ?').bind(today()).first(); return r ? r.n : 0; }
 async function note(db, n) { if (n > 0) await db.prepare('INSERT INTO sendlog (day, n) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET n = n + ?').bind(today(), n, n).run(); }
@@ -262,7 +267,7 @@ function issueHtml(info, b, sub) {
 }
 function page(info, title, body) {
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + ' · ' + esc(info.name) + '</title><meta name="robots" content="noindex">'
-    + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080a14;color:#eef0f7;font:16px/1.5 Poppins,Segoe UI,system-ui,sans-serif;padding:16px}.c{max-width:460px;width:100%;background:#121628;border:1px solid #262c45;border-radius:18px;padding:26px}h1{font-size:22px;margin:0 0 8px}a{color:#8ff5d6}label{display:flex;gap:10px;align-items:center;margin:10px 0}button{margin-top:14px;background:#18c9a0;color:#062019;border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer}.m{color:#9aa3bd;font-size:13px}</style></head>'
+    + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080a14;color:#eef0f7;font:16px/1.5 Poppins,Segoe UI,system-ui,sans-serif;padding:16px}.c{max-width:460px;width:100%;background:#121628;border:1px solid #262c45;border-radius:18px;padding:26px}h1{font-size:22px;margin:0 0 8px}a{color:#8ff5d6}label{display:flex;gap:10px;align-items:center;margin:10px 0}button{margin-top:14px;background:#18c9a0;color:#062019;border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer}.m{color:#9aa3bd;font-size:13px}fieldset{border:0;margin:14px 0 0;padding:0}legend{font-size:13px;font-weight:700;color:#9aa3bd;padding:0}</style></head>'
     + '<body><div class="c">' + body + '</div></body></html>', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 async function sendConfirm(env, info, email, tok, topics) {
@@ -350,7 +355,7 @@ async function news(req, env, url, ctx) {
     }
     const have = cleanTopics(s.topics);
     return page(info, 'Your emails', '<h1>' + esc(info.title) + '</h1><p class="m">' + esc(s.email) + '</p><form method="post">'
-      + Object.entries(TOPICS).map(([k, v]) => '<label><input type="checkbox" name="topic" value="' + k + '"' + (have.includes(k) ? ' checked' : '') + '> ' + esc(v) + '</label>').join('')
+      + [...new Set(TOPICL.map(t => t[1]))].map(g => { const L = TOPICL.filter(t => t[1] === g && (!t[4] || info.live.includes(t[4]) || have.includes(t[0]))); return L.length ? '<fieldset><legend>' + esc(g) + '</legend>' + L.map(t => '<label><input type="checkbox" name="topic" value="' + t[0] + '"' + (have.includes(t[0]) ? ' checked' : '') + '> ' + esc(t[2]) + '</label>').join('') + '</fieldset>' : ''; }).join('')
       + '<button>Save</button></form><p class="m"><a href="?t=' + esc(encodeURIComponent(t)) + '&u=1">Unsubscribe from everything</a></p>');
   }
 
@@ -600,7 +605,7 @@ async function seoApi(p, req, env, url, db, ctx) {
   return json({ ok: false }, 404, CORS);
 }
 
-const WWREC = /^\/wuwa\/(weapons|echoes|sonata|materials|sources|enemies|shops|farm)\/[^/]+\/?$/;
+const WWREC = /^\/(?:wuwa\/(?:weapons|echoes|sonata|materials|sources|enemies|shops|farm)|silverpalace\/(?:motives|implements|epiphanies|catalysts|materials|enemies|farming))\/[^/]+\/?$/;
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -608,7 +613,8 @@ export default {
       const res = await api(req, env, url, ctx);
       const out = new Response(res.body, res); out.headers.set('x-robots-tag', 'noindex, nofollow'); return out;
     }
-    /* Task 09A: every WuWa record has a page of its own (wuwa/<kind>/<id>/index.html). An address under those folders with no
+    /* Silver Palace records follow the same rule (silverpalace/<kind>/<id>/index.html, written while the game is switched on).
+       Task 09A: every WuWa record has a page of its own (wuwa/<kind>/<id>/index.html). An address under those folders with no
        page is not a real record: answer 404 (the site still shows its own "not here" page, marked noindex) instead of the
        single-page fallback's 200, so search engines never take it for a real page. */
     if (WWREC.test(url.pathname)) {
