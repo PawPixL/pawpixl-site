@@ -9,9 +9,9 @@
  "gver": "7.3",
  "kits": {
   "on": true,
-  "n": 129,
-  "at": "2026-11-16T02:49:20.294Z",
-  "src": "genshin-db 5.2.15"
+  "n": 131,
+  "at": "2026-12-16T06:56:31.550Z",
+  "src": "genshin-db 5.2.15 + game 7.3 release tables"
  },
  "teamlab": {
   "on": true,
@@ -26,8 +26,8 @@
  "voices": {
   "on": true,
   "n": 100,
-  "items": 752,
-  "at": "2026-11-16T02:49:20.294Z",
+  "items": 865,
+  "at": "2026-12-16T06:56:31.550Z",
   "lang": "en"
  },
  "secBg": {
