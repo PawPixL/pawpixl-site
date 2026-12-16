@@ -1,9 +1,9 @@
 {
  "game": "genshin",
  "db": {
-  "on": true,
-  "v": "2026-11-07",
-  "src": "genshin-db 5.2.15"
+  "on": false,
+  "v": "2026-12-16",
+  "src": "genshin-db 5.2.15 + game 7.3 release tables"
  },
  "gsv": "",
  "gver": "7.3",
