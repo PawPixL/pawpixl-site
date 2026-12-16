@@ -1,7 +1,7 @@
 {
  "game": "genshin",
  "db": {
-  "on": false,
+  "on": true,
   "v": "2026-12-16",
   "src": "genshin-db 5.2.15 + game 7.3 release tables"
  },
