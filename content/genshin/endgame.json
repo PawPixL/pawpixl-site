@@ -1,7 +1,7 @@
 {
  "format": "pawpixl-endgame/1",
  "v": 1,
- "updated": "2026-11-15T02:34:58.622Z",
+ "updated": "2026-12-19T04:26:13.954Z",
  "items": {
   "abyss": {
    "mode": "rule",
@@ -23,6 +23,13 @@
      "end": "2026-12-14T17:00",
      "name": "",
      "ver": "",
+     "conf": "confirmed"
+    },
+    {
+     "start": "2026-12-23T23:25",
+     "end": "2026-12-25T23:25",
+     "name": "",
+     "ver": "7.3",
      "conf": "confirmed"
     }
    ]

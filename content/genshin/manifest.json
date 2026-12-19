@@ -1,7 +1,7 @@
 {
  "v": 1,
  "game": "genshin",
- "at": "2026-12-19T00:34:37.110Z",
+ "at": "2026-12-19T04:26:19.805Z",
  "files": {
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.t.webp": "353b97be0016cbdbf9e6521877334b31e292b71b",
   "content/genshin/abyss/spiral-abyss-floor-12-7-2-nov-2026-nov-16-dec-15-2026/261120-010224/en-1.webp": "3c029835611f00546f7e9647c565bf3b777f228b",
@@ -7291,7 +7291,7 @@
   "content/genshin/db/weapons.ja.json": "c7abbbb15cd31bb8a6c8b0412fd3f9f12eaf4f8a",
   "content/genshin/db/weapons.json": "d1a86cb841c5e7aaeb849011f71e701b76ae97b5",
   "content/genshin/db/weapons.zh.json": "a153fa75c66583aa11aea8f0f60bb145c683751b",
-  "content/genshin/endgame.json": "8fd686be5d10b285f9ed26320dba5d4653f4fe82",
+  "content/genshin/endgame.json": "f18ddeaa7e09c460d5e4d32164c3f1f8bf397f3c",
   "content/genshin/g/aino.json": "563299c530887fdd45b2a07696c41b0dadd56028",
   "content/genshin/g/albedo.json": "ab1992840ffd93a48b33921d7ef7c7fe0266f836",
   "content/genshin/g/alhaitham.json": "093e5a5af5df5bfa63521d109d38fd106f1fdbe1",
