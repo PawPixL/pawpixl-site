@@ -389,8 +389,8 @@ function ptName(c,n,cw,np0){for(let np=np0;np>=CMIN;np--){Fc(c,700,np,BODY);cons
 const about=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e5?Math.round(v/1e3)+'K':(v/1e3).toFixed(1)+'K';
 /* the estimated team total: the number, then what it is. Always said to be an estimate. Returns its height */
 const eTotH=(c,s)=>Math.max(CMIN,15*s)+12*s+62*s;
-function eTotal(c,E,x,y,w,s,col){const lp=Math.max(CMIN,15*s);cLabel(c,'Team damage',x,y+lp,lp,col);const t='≈ '+about(E.v),px=62*s,by=y+lp+12*s+px*.86;Fc(c,400,px,DISP);c.fillStyle='#fff';c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,x,by);const nx=x+c.measureText(t).width+18*s,np=Math.max(CMIN,17*s);
- if(nx+60*s<x+w){cText(c,'One rotation, estimated',nx,by-np*1.35,np,700,INK,x+w-nx);cText(c,'Real numbers will differ',nx,by,np,500,MUT,x+w-nx)}return eTotH(c,s)}
+function eTotal(c,E,x,y,w,s,col){const lp=Math.max(CMIN,15*s);cLabel(c,'Team damage',x,y+lp,lp,col);const S=E.secs||20,t='≈ '+about(E.v/S),px=62*s,by=y+lp+12*s+px*.86;Fc(c,400,px,DISP);c.fillStyle='#fff';c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,x,by);const ux=x+c.measureText(t).width+9*s,uq=Math.max(CMIN,30*s);Fc(c,400,uq,DISP);c.fillText('DPS',ux,by);const nx=ux+c.measureText('DPS').width+20*s,np=Math.max(CMIN,17*s);
+ if(nx+60*s<x+w){Fc(c,700,np,BODY);const L1=about(E.v)+' in one rotation',sm=c.measureText(L1).width>x+w-nx||c.measureText('Estimate, real numbers differ').width>x+w-nx;cText(c,sm?about(E.v)+' total':L1,nx,by-np*1.35,np,700,INK,x+w-nx);cText(c,sm?'Estimate':'Estimate, real numbers differ',nx,by,np,500,MUT,x+w-nx)}return eTotH(c,s)}
 /* each member's share as one bar, in their element's colour */
 function eBar(c,E,M,x,y,w,h){const A=M.map(m=>({m,p:((E.A.find(a=>a.key===m.k)||{}).v||0)/(E.v||1)})).filter(q=>q.p>.004),g=4,tw=w-g*(A.length-1);let xx=x;A.forEach(q=>{const bw=Math.max(h,tw*q.p),z=Math.min(bw,x+w-xx);rr(c,xx,y,z,h,h/2);c.fillStyle=(q.m.cols||['#889','#aab'])[1];c.fill();xx+=bw+g})}
 const eShare=(E,k)=>Math.round(((E.A.find(a=>a.key===k)||{}).v||0)/(E.v||1)*100)+'%';

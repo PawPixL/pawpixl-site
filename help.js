@@ -84,7 +84,7 @@ const D={reviewed:'26 November 2026',
    'My Build cards use what you saved in My Roster. Guide Example cards use PawPixl’s example build and say so on the card.',
    'Missing equipment is never invented. The card says once what is not saved yet, and a character with little saved gets a shorter card.',
    'Individual artifact pieces appear only when you saved all their details. Otherwise the card shows your summary and says so.',
-   'The team damage number is an estimate of one typical rotation. Your real numbers will differ.']},
+   'Team damage shows DPS (damage per second) and the total for one typical rotation. Both are estimates. Your real numbers will differ.']},
   {k:'guide',t:'Before you share',i:[
    'Cards are made in your browser. Nothing is uploaded until you choose to post the image yourself.',
    'Cards show character, build and team details only, plus pawpixl.com. PawPixl does not add your UID, name or email. Anything you type onto a card, such as a team name, becomes part of the image, so only add what you are happy to share.',
