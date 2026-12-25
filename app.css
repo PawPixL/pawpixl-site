@@ -3603,3 +3603,44 @@ html:not([lang=en]) .rv{flex-wrap:wrap;gap:6px 22px}html[dir=rtl] .lh h2{text-al
 
 /* team damage: DPS beside the rotation total */
 .wt-two{display:flex;gap:10px 28px;margin:8px 0 14px}.wt-two p{flex:1 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:3px;color:var(--mut);font-size:14px;line-height:1.35}.wt-two p+p{border-inline-start:1px solid var(--line2);padding-inline-start:28px}.wt-two strong{font:400 clamp(34px,5vw,50px)/1.12 var(--display);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.wt-two p:first-child span{color:#fff;font-weight:700}@media(max-width:480px){.wt-two{gap:10px 16px}.wt-two p+p{padding-inline-start:16px}}
+
+/* Genshin Team Lab, laid out like the WuWa one: compact team and its damage on the left, the detail on the right */
+.tl-hd .eyebrow{margin:0 0 4px}
+.tl-hd h1{font:400 clamp(30px,3.4vw,40px)/1 var(--display);text-transform:uppercase}
+.tl-ws.v2.full>.tl-team,.gt-tot,.tl-ws.v2.full #tn,.tl-ws.v2.full>.tl-ins{position:relative;overflow:hidden}
+.tl-ws.v2.full>.tl-team{overflow:visible}
+.gt-tot::before,.tl-ws.v2.full #tn::before,.tl-ws.v2.full>.tl-ins::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--e1),transparent)}
+.gt-tot h3{font:400 22px/1.1 'Lilita One',var(--body);color:#fff}
+.tl-ws.v2.full>.tl-numw,.tl-ws.v2.full #tl-num{display:contents}
+.tl-ws.v2.full .gt-tot,.tl-ws.v2.full #tn{margin:0;min-width:0;padding:18px;border:1px solid var(--line);border-radius:20px;align-self:start}
+.tl-ws.v2.full #tn{background:var(--glass)}
+.tl-ws.v2.full .gt-tot{border-color:var(--line2)}
+.tl-ws.v2.full .tl-slot.act{border-color:#f6c75c;box-shadow:0 0 0 1px #f6c75c}
+.tl-ws.v2.full .tl-slot.act .tl-role{color:#f6c75c}
+.tl-ws.v2.full .gt-tot{grid-area:tot}.tl-ws.v2.full #tn{grid-area:hit}.tl-ws.v2.full #tl-num:not(:has(#tn)){grid-area:hit;display:block}.tl-ws.v2.full>.tl-numw>.tl-saved{grid-area:sav}
+@media (max-width:900px){.tl-ws.v2.full{grid-template-areas:"team" "cmp" "gal" "tot" "hit" "ins" "sav"}}
+@media (min-width:901px){
+ .tl-ws.v2.full{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"cmp cmp" "gal gal" "team hit" "tot hit" "tot ins" "sav ins";grid-template-rows:auto auto auto 1fr auto auto;gap:16px;align-items:start}
+ .tl-ws.v2.full>.tl-cmpw:empty{display:none}
+ .tl-ws.v2.full>.tl-team{padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--glass)}
+ .tl-ws.v2.full .tl-slots{gap:10px}
+ .tl-ws.v2.full .tl-slot{border-radius:16px;box-shadow:none;overflow:visible}
+ .tl-ws.v2.full .tl-slotb{min-height:0;padding:0 6px 8px;align-items:center;justify-content:flex-start;gap:3px;text-align:center}
+ .tl-ws.v2.full .tl-slotb .tl-art,.tl-ws.v2.full .tl-slotb .tl-meta,.tl-ws.v2.full .tl-slotb .tl-var,.tl-ws.v2.full .tl-slotb .tl-st .own,.tl-ws.v2.full .tl-bv.card,.tl-ws.v2.full .tl-cons{display:none}
+ .tl-ws.v2.full .tl-slotb:has(.tl-art) .tl-pic.big,.tl-ws.v2.full .tl-slotb .tl-pic.big{display:block;width:calc(100% + 12px);height:auto;aspect-ratio:1;margin:0 -6px 6px;border:0;border-radius:15px 15px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--el) 34%,#0c101d),color-mix(in srgb,var(--el) 12%,#0c101d));box-shadow:none;overflow:hidden}
+ .tl-ws.v2.full .tl-slotb .tl-pic.big img{width:100%;height:100%;object-fit:cover;border-radius:0}
+ .tl-ws.v2.full .tl-slotb>b{font:600 14.5px/1.25 var(--body);text-transform:none;letter-spacing:0;text-align:center}
+ .tl-ws.v2.full .tl-slotb .tl-role{padding:0;border:0;background:none;font:500 12px/1.3 var(--body);color:var(--mut);text-align:center}
+ .tl-ws.v2.full .tl-st{justify-content:center;margin:2px 0 0}.tl-ws.v2.full .tl-st i{padding:0 7px;font-size:11px;text-align:center}.tl-ws.v2.full .tl-st .lg{display:none}.tl-ws.v2.full .tl-st .sm{display:inline}
+ .tl-ws.v2.full .tl-slotb .tl-wpn{display:none}
+ .tl-ws.v2.full .tl-slotb>b{overflow-wrap:normal;hyphens:auto}
+ .tl-ws.v2.full .tl-slot{display:flex;flex-direction:column}
+ .tl-ws.v2.full .tl-slot .tl-step{display:flex;justify-content:space-between;align-items:center;gap:2px;margin-top:auto;padding:0 6px 8px}
+ .tl-ws.v2.full .tl-slot .tl-step button{appearance:none;cursor:pointer;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid color-mix(in srgb,var(--el) 55%,transparent);background:rgba(0,0,0,.28);color:#fff;font:700 16px/1 var(--body)}
+ .tl-ws.v2.full .tl-slot .tl-step button:disabled{opacity:.35;cursor:default}
+ .tl-ws.v2.full .tl-slot .tl-step button:not(:disabled):hover{border-color:var(--el);background:color-mix(in srgb,var(--el) 22%,transparent)}
+ .tl-ws.v2.full .tl-slot .tl-step .tl-lv{min-width:24px;text-align:center;font:700 14px/1 var(--body)}
+ .tl-ws.v2.full .tl-rm{width:36px;height:36px;top:0;right:0;border:0;background:radial-gradient(circle,rgba(9,12,24,.8) 0 12px,transparent 12.6px);font-size:12px}
+ .tl-ws.v2.full .tl-menu .tl-bv.menu{display:flex}
+}
+@media (min-width:901px) and (max-width:1120px){.tl-ws.v2.full{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.tl-ws.v2.full>.tl-team{padding:14px}.tl-ws.v2.full .tl-slots{gap:8px}.tl-ws.v2.full .tl-slotb>b{font-size:13px}.tl-ws.v2.full .tl-slot .tl-step{padding:0 4px 6px}}
