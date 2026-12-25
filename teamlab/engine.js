@@ -183,7 +183,7 @@ function make(D){const tags=(D.tags&&D.tags.chars)||{},roster=D.roster||[],RX=D.
   out.changed.filter(x=>x.type==='cons').forEach(x=>{const lo=Math.min(x.from,x.to),hi=Math.max(x.from,x.to),up=x.to>x.from,team=[],own=[];for(let lv=lo+1;lv<=hi;lv++){const S=consStep(x.key,lv);if(S.team.length)team.push('C'+lv+' ('+S.team.join(' and ')+')');else own.push('C'+lv)}
    x.team=team;x.own=own;x.detail=(team.length?(up?'Adds for the team: ':'Removes from the team: ')+team.join(', ')+'. ':'')+(own.length?own.join(', ')+(own.length>1?' change ':' changes ')+nm(x.key)+'’s own performance (damage, talent levels or comfort), not what teammates get.':'')});
   /* damage: stated plainly as not calculated */
-  out.sections.damage.push({k:'limit',text:'Each character’s own hits are estimated for both setups in “What your teammates add”, with the buffs you select. Those are single hits, not team damage, a rotation or a reaction count, so neither setup gets a total here.'});
+  out.sections.damage.push({k:'limit',text:'Each character’s own hits are estimated for both setups in “Damage with this team”, with the buffs you select. Those are single hits, not team damage, a rotation or a reaction count, so neither setup gets a total here.'});
   out.unsupported=['A team total or team DPS: only single hits are estimated','How often a reaction happens','How long each buff lasts (uptime)','Energy needs for a rotation','Rolled artifact substats of guide builds: an example is used, not real pieces'];
   /* a short plain-language read, made only from the differences found above */
   const E=out.explain,swaps=out.changed.filter(x=>x.type==='swap'),cons=out.changed.filter(x=>x.type==='cons');if(!out.changed.length)E.push('The two setups are the same.');

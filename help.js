@@ -45,9 +45,9 @@ const D={reviewed:'26 November 2026',
    'The damage of each listed attack against a level-90 enemy with 10% resistance, with and without CRIT, and the average.',
    'Weapon and artifact-set effects and character abilities that have been reviewed by hand from the game text. Effects with a condition are switches you turn on or off.',
    'Reactions you pick: Vaporize and Melt, Aggravate and Spread, and the damage of reactions such as Swirl or Overloaded.']},
-  {k:'how',t:'Baseline, suggested assumptions and maximums',i:[
-   'Baseline: always-on stats and effects only. Conditional effects are off, there is no reaction and no teammate buff.',
-   '“Use suggested assumptions” switches on the conditions PawPixl’s guide usually expects for this kind of build. It is a starting guess, not a verified fight. “Reset to Baseline” turns them off again.',
+  {k:'how',t:'Combat effects, suggestions and maximums',i:[
+   'With no combat effect on you see always-on stats and effects only. Conditional effects are off, there is no reaction and no teammate buff.',
+   '“Use suggested” switches on the conditions PawPixl’s guide usually expects for this kind of build. It is a starting guess, not a verified fight. “Turn off” switches them off again.',
    'Some switches have stacks. When an effect is at the top of its range, Build Lab says it is a maximum conditional example: the ceiling, not what every fight reaches.',
    'Accessible, Balanced and Premium suggest equipment and substat quality from practical to high-investment. What you set by hand is only replaced if you agree.']},
   {k:'limit',t:'Modelled hits, not a rotation',i:[
@@ -68,6 +68,10 @@ const D={reviewed:'26 November 2026',
   {k:'how',t:'Conditions are switches',i:[
    'Most team buffs need something to happen first, such as using a Burst. Team Lab shows them as switches. “Turn all on” assumes they are all active at the same time, which is the best case.',
    'Setup A and Setup B let you pin one team, change something, and compare the same character’s hits.']},
+  {k:'total',t:'Team damage is an estimate',i:[
+   'The total adds up what a typical rotation lands for all four characters, using your saved builds and PawPixl’s guide builds for the rest.',
+   'How often each attack lands was measured in gcsim, the community’s open-source Genshin simulator. Your real numbers will differ with timing, energy, dodging and the enemy.',
+   'Use it to compare builds on the same team, not to rank teams.']},
   {k:'limit',t:'The three-hit comparison is not team DPS',i:[
    'Comparisons use the same three attacks of one character, alone and with the team’s calculated effects. They show how much the team boosts those hits.',
    'They do not add up everyone’s damage, and they are not damage per second or a rotation. Reactions are not counted in the card comparison.',
@@ -75,17 +79,17 @@ const D={reviewed:'26 November 2026',
   {k:'guide',t:'Saved and example builds',i:[
    'For characters you own, Team Lab uses your saved build. Anything missing is filled in from the Guide Example and labelled.',
    'Save team keeps the line-up in My Teams. Share makes a card you can download.']}]},
- create:{name:'Create a Graphic',path:'/genshin/create',tut:'create-graphic',rel:['roster','teamlab'],lead:'Create a Graphic turns your builds and teams into images to share.',groups:[
+ create:{name:'Make a Card',path:'/genshin/create',tut:'',rel:['roster','teamlab'],lead:'Make a Card turns your builds and teams into images to share.',groups:[
   {k:'how',t:'What each card shows',i:[
    'My Build cards use what you saved in My Roster. Guide Example cards use PawPixl’s example build and say so on the card.',
    'Missing equipment is never invented. The card says once what is not saved yet, and a character with little saved gets a shorter card.',
    'Individual artifact pieces appear only when you saved all their details. Otherwise the card shows your summary and says so.',
-   'Team Breakdown values are modelled estimates of the same three hits alone and with the team. They are not team DPS.']},
+   'The team damage number is an estimate of one typical rotation. Your real numbers will differ.']},
   {k:'guide',t:'Before you share',i:[
    'Cards are made in your browser. Nothing is uploaded until you choose to post the image yourself.',
    'Cards show character, build and team details only, plus pawpixl.com. PawPixl does not add your UID, name or email. Anything you type onto a card, such as a team name, becomes part of the image, so only add what you are happy to share.',
-   'Download PNG works everywhere. Copy image depends on your browser; if it does not work, download instead.']},
-  {k:'limit',t:'Browser and card limits',i:['Copy image is not available in some browsers (often on phones). Download PNG always works.','Custom Preview builds from Build Lab cannot be made into cards yet.']}]}
+   'Download works everywhere. Share and Copy depend on your browser; if one does not work, download instead.']},
+  {k:'limit',t:'Browser and card limits',i:['Custom Preview builds from Build Lab cannot be made into cards yet.']}]}
  ,
  upgrades:{name:'Your Next Upgrades',path:'/genshin/roster',tut:'next-upgrades',rel:['roster','lab'],lead:'Open a character in My Roster to see what to work on next, based on your saved build and the PawPixl guide build you pick.',groups:[
   {k:'how',t:'Where each suggestion comes from',i:[
@@ -107,7 +111,7 @@ const D={reviewed:'26 November 2026',
   ['Fill it in your way','Tap the characters you own. Add details by hand, fill them in from your in-game Character Showcase with your UID, or import a GOOD file. Skip anything you like; empty stays empty.','/genshin/roster','Add characters'],
   ['Build Lab and Your Next Upgrades','Build Lab opens your saved build so you can try changes without touching it. Open a character in My Roster to see Your Next Upgrades: what to work on next, and why.','/genshin/lab','Open Build Lab'],
   ['Team Lab','Put four characters together, mark who you own, and see what each teammate adds and what is only described.','/genshin/teamlab','Open Team Lab'],
-  ['Create a Graphic','Turn a saved build or a team into an image to share. Guide Examples are labelled, and missing gear is never invented.','/genshin/create','Make a graphic']],
+  ['Make a Card','Turn a saved build or a team into an image to share. Guide Examples are labelled, and missing gear is never invented.','/genshin/create','Make a card']],
   note:'The more accurate your roster, the more useful the rest becomes. When something is missing, PawPixl says so or shows a labelled Guide Example instead.'},
  planned:['The list of abilities that are not calculated yet is reviewed over time, and this page updates as they are added.'],
  good:{title:'Help me get my file',steps:[
@@ -214,7 +218,7 @@ async function play(id,opt){css();opt=opt||{};const TT=await tuts(),t=TT[id];if(
 /* ---------- getting started: optional, remembered, and restartable from the Help Center ---------- */
 const ONB='pp.onb';function onbSet(v){try{localStorage.setItem(ONB,v)}catch(e){}}
 async function tour(){css();const H=await data(),TT=await tuts(),St=H.start,n=St.steps.length;let i=0;let dl=document.getElementById('hp-tour');if(dl)dl.remove();dl=document.createElement('dialog');dl.id='hp-tour';dl.className='hp-tour';dl.setAttribute('aria-labelledby','hp-tour-h');document.body.appendChild(dl);trap(dl);
- const names=['My Roster','Fill it in','Build Lab · Upgrades','Team Lab','Create a Graphic'];
+ const names=['My Roster','Fill it in','Build Lab · Upgrades','Team Lab','Make a Card'];
  const draw=()=>{const s=St.steps[i];dl.innerHTML='<div class="hp-in"><div class="hp-top"><h2 id="hp-tour-h">'+esc(St.title)+'</h2><button class="hp-x" type="button" aria-label="Close" data-t="x">✕</button></div><div class="dots" aria-hidden="true">'+St.steps.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>'+
   '<div class="step">Step '+(i+1)+' of '+n+'</div><h3>'+esc(s[0])+'</h3><p class="bodyt" aria-live="polite">'+esc(s[1])+'</p><div class="flow" aria-hidden="true">'+names.map((x,k)=>(k?'<b>→</b>':'')+'<span class="'+(k===i?'on':'')+'">'+esc(x)+'</span>').join('')+'</div>'+(i===n-1?'<p class="hp-note">'+esc(St.note)+'</p>':'')+
   '<div class="hp-acts">'+(i>0?'<button class="hp-b" type="button" data-t="back">Back</button>':'')+(i<n-1?'<button class="hp-b pri" type="button" data-t="next">Next</button>':'<button class="hp-b pri" type="button" data-t="done">Finish</button>')+'<a class="hp-b txt" href="'+esc(s[2])+'" data-t="go">'+esc(s[3])+'</a>'+(live(TT[St.tut])?'<button class="hp-b txt" type="button" data-t="watch">Watch the video instead</button>':'')+'</div><p class="hp-meta">You can start this tour again any time from the Help Center.</p></div>';

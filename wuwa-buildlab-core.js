@@ -55,17 +55,36 @@ const defMult = (lv, enemyLv, ignorePct) => { const k = 800 + 8 * lv, d = Math.m
 const resMult = resPct => { const r = (resPct || 0) / 100; return r < 0 ? 1 - r / 2 : r < 0.8 ? 1 - r : 1 / (1 + 5 * r); };
 /* which level of a skill a line uses: the roster's Forte levels; lines have 20 levels in the data, Resonators reach 10 */
 const skillLevel = (levels, kind) => Math.max(1, Math.min(10, +((levels || {})[kind === 'circuit' ? 'forte' : kind]) || 1));
+/* ---------- Negative Status and Tune / Hack damage ----------
+   Neither uses ATK, Crit or DMG Bonus.
+   Negative Status = the game's own value for the Resonator's level (ABN, 3,674 at Lv 90) x the status's rate for its stacks
+                     x (1 + Amplify aimed at that status or at all damage) x DEF multiplier x RES multiplier
+     The per-stack rates are the community's measured tables (four public calculators agree to the digit).
+   Tune Break, Tune Rupture, Tune Concord and Hack = 10,027 (Lv 90 Resonator against a boss) x the skill's rate
+                     x (1 + Tune Break Boost / 100) x DEF multiplier x RES multiplier; Tune Concord ignores DEF.
+     Checked against a published Aemeath Starburst of 29,682: this gives 29,681. Only the Lv 90 value is known, so below
+     Lv 90 these lines stay "not calculated". */
+const ABN = [11,11,12,12,13,14,14,15,15,16,17,17,18,19,20,20,21,22,23,24,27,31,35,38,42,45,49,53,56,60,63,65,68,70,73,75,78,80,83,85,99,114,128,143,157,172,186,200,215,229,245,259,275,290,305,320,335,350,365,380,443,505,568,630,693,755,818,880,943,1005,1105,1205,1305,1405,1505,1605,1705,1805,1905,2005,2171,2338,2505,2672,2839,3006,3173,3340,3507,3674,3715,3755,3796,3837,3878,3919,3959,4000,4041,4082], TUNE90 = 10027;
+const STATUS = {
+  frazzle: { n: 'Spectro Frazzle', el: 'Spectro', r: [3000, 5439, 7878, 10317, 12756, 15195, 17634, 20073, 22512, 24951, 33268, 41585, 49902] },
+  erosion: { n: 'Aero Erosion', el: 'Aero', r: [4500, 11250, 22500, 33750, 45000, 56250, 67500, 78750, 90000] },
+  burst: { n: 'Fusion Burst', el: 'Fusion', r: [8400, 15229, 22058, 28888, 35717, 42546, 49375, 56204, 63034, 69863, 93150, 116438, 139726] },
+  flare: { n: 'Electro Flare', el: 'Electro', r: [5000, 9065, 13130, 17195, 21260, 25325, 29390, 33455, 37520, 41585, 55447, 69308, 83170] },
+  chafe: { n: 'Glacio Chafe', el: 'Glacio', r: [2450, 4442, 6434, 8426, 10417, 12409, 14401, 16393, 18385, 20377, 27169, 33961, 40753] } };
 /* tot = sheet().total; opt = { lv, enemyLv, res, defIgnore, amplify, allBonus } ; returns every line of every skill */
 function damage(S, tot, levels, opt) {
   opt = opt || {}; const lv = opt.lv || 90, eLv = opt.enemyLv == null ? 90 : opt.enemyLv, res0 = opt.res == null ? 10 : opt.res, cr = Math.max(0, Math.min(100, tot.crit_rate || 0)) / 100, cd = (tot.crit_damage || 150) / 100;
-  const dmOf = t => defMult(lv, eLv, (opt.defIgnore || 0) + (tot.defig_all || 0) + (tot['defig_' + t.t] || 0)), rmOf = t => resMult(res0 - (tot['resig_' + String(t.el).toLowerCase()] || 0)), ampOf = t => 1 + ((opt.amplify || 0) + (tot.amp_all || 0) + (tot['amp_' + t.t] || 0) + (tot['amp_' + String(t.el).toLowerCase()] || 0)) / 100;
+  const dmOf = t => defMult(lv, eLv, (opt.defIgnore || 0) + (tot.defig_all || 0) + (tot['defig_' + t.t] || 0)), rmOf = t => resMult(res0 - (tot['resig_' + String(t.el).toLowerCase()] || 0)), ampOf = (t, la) => 1 + ((opt.amplify || 0) + (tot.amp_all || 0) + (tot['amp_' + t.t] || 0) + (tot['amp_' + String(t.el).toLowerCase()] || 0) + la) / 100;
   return (S || []).map(sk => { const L = sk.max > 1 ? skillLevel(levels, sk.kind) : 1;
-    return { id: sk.id, n: sk.n, kind: sk.kind, level: L, rows: sk.rows.map(r => { let non = 0, heal = 0, isHeal = false, hits = 0, unclear = false; const types = new Set();
-      const lm = 1 + (((opt.lineMult || {})[sk.id + '|' + r.n]) || 0) / 100;
+    return { id: sk.id, n: sk.n, kind: sk.kind, level: L, rows: sk.rows.map(r => { const own = r.terms[0] && (r.terms[0].t === 'other' ? 'tune' : r.terms[0].t === 'status' ? 'status' : ''); if (own === 'tune' && lv !== 90) return { n: r.n, tune: true }; let non = 0, heal = 0, isHeal = false, hits = 0, unclear = false; const types = new Set();
+      const lm = 1 + (((opt.lineMult || {})[sk.id + '|' + r.n]) || 0) / 100, la = (opt.lineAmp || {})[sk.id + '|' + r.n] || 0, lcd = ((opt.lineCd || {})[sk.id + '|' + r.n] || 0) / 100, lb = (opt.lineBonus || {})[sk.id + '|' + r.n] || 0, all = 1 + (tot.total_damage || 0) / 100;
+      if (own) { let v = 0; r.terms.forEach(t => { const rate = (t.rate[L - 1] || 0) / 10000 * lm * t.x; hits += t.x;
+          v += own === 'tune' ? TUNE90 * rate * (1 + (tot.tbb || 0) / 100) * (/Concord/.test(r.n) ? 1 : dmOf(t)) * rmOf(t) : (ABN[lv - 1] || 0) * rate * (1 + ((opt.amplify || 0) + (tot.amp_all || 0) + (tot['amp_' + t.s] || 0)) / 100) * dmOf(t) * rmOf(t); });
+        v *= all; return { n: r.n, own, non: v, crit: v, avg: v, hits, type: own }; }
       r.terms.forEach(t => { const stat = tot[t.stat] || 0, rate = (t.rate[L - 1] || 0) / 10000 * (t.heal ? 1 : lm);
         if (t.heal) { isHeal = true; heal += ((t.flat ? t.flat[L - 1] : 0) + stat * rate) * (1 + (tot.healing_bonus || 0) / 100) * t.x; return; }
-        const bonus = 1 + ((tot[ELKEY[t.el]] || 0) + (tot[TYPEKEY[t.t]] || 0) + (tot.all_damage_bonus || 0) + (opt.allBonus || 0)) / 100; non += stat * rate * bonus * ampOf(t) * dmOf(t) * rmOf(t) * t.x; hits += t.x; types.add(t.t); if (t.t === 'unclear') unclear = true; });
-      return isHeal ? { n: r.n, heal } : { n: r.n, non, crit: non * cd, avg: non * (1 + cr * (cd - 1)), hits, type: [...types].join('/'), unclear }; }) }; });
+        const bonus = 1 + ((tot[ELKEY[t.el]] || 0) + (tot[TYPEKEY[t.t]] || 0) + (tot.all_damage_bonus || 0) + (opt.allBonus || 0) + lb) / 100; non += stat * rate * bonus * all * ampOf(t, la + (t.also ? tot['amp_' + t.also] || 0 : 0)) * dmOf(t) * rmOf(t) * t.x; hits += t.x; types.add(t.t); if (t.t === 'unclear') unclear = true; });
+      return isHeal ? { n: r.n, heal } : { n: r.n, non, crit: non * (cd + lcd), avg: non * (1 + cr * (cd + lcd - 1)), hits, type: [...types].join('/'), unclear }; }) }; });
 }
 /* ---------- Sonata sets ----------
    sets = [{ id, n }] (pieces worn); sw = { 'setId:index': stacks switched on }. Returns what the sets add for the wearer and
@@ -130,6 +149,6 @@ function sheetWithSets(D, SON, b, WP, KIT, noPerm) {
   return out;
 }
 /* how the game shows a stat: whole numbers and one-decimal percentages, rounded down */
-const show = (stat, v) => BASE3.includes(stat) ? String(Math.floor(v + 1e-6)) : (Math.floor(v * 10 + 1e-6) / 10).toFixed(1) + '%';
-return { partsOf, CAPS, rankFor, baseAt, weaponAt, echoMain, echoFixed, treeBonus, sheet, setEffects, weaponEffects, kitEffects, sheetWithSets, show, enemyDef, defMult, resMult, skillLevel, damage, ELKEY, TYPEKEY };
+const show = (stat, v) => BASE3.includes(stat) || stat === 'tbb' ? String(Math.floor(v + 1e-6)) : (Math.floor(v * 10 + 1e-6) / 10).toFixed(1) + '%';
+return { partsOf, CAPS, rankFor, baseAt, weaponAt, echoMain, echoFixed, treeBonus, sheet, setEffects, weaponEffects, kitEffects, sheetWithSets, show, enemyDef, defMult, resMult, skillLevel, damage, STATUS, ELKEY, TYPEKEY };
 });

@@ -31,7 +31,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&a
 const $ = id => document.getElementById(id), num = n => Math.round(n).toLocaleString('en-US');
 function load() { let s = {}; try { s = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {} return { sel: s.sel && typeof s.sel === 'object' ? s.sel : {}, have: s.have && typeof s.have === 'object' ? s.have : {} }; }
 function save() { try { localStorage.setItem(PKEY, JSON.stringify(ST)); } catch (e) {} }
-const DEF = () => ({ asc: 6, t: [10, 10, 10] });
+const DEF = () => ({ asc: 6, t: [8, 8, 8] }); /* level 8 is the site's talent goal; anyone can pick higher */
 const goalOf = id => { const g = ST.sel[id] || {}, d = DEF(); return { asc: g.asc >= 0 && g.asc <= 6 ? g.asc : d.asc, t: [0, 1, 2].map(i => Array.isArray(g.t) && g.t[i] >= 1 && g.t[i] <= 10 ? g.t[i] : d.t[i]) }; };
 const mine = id => C.roster()[C.rosKey(id)] || null;
 const face = c => C.face(c.n, c.el, 'sm');

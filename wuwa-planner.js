@@ -54,17 +54,17 @@ const clean = n => String(n || '').replace(/^"|"$/g, '');
 function roster() { try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); return (j && j.resonators) || {}; } catch (e) { return {}; } }
 function load() { let s = {}; try { s = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) {} return { sel: s.sel && typeof s.sel === 'object' ? s.sel : {}, have: s.have && typeof s.have === 'object' ? s.have : {} }; }
 function save() { try { localStorage.setItem(PKEY, JSON.stringify(ST)); } catch (e) {} }
-const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a><a href="/wuwa/create" data-link>Graphics</a><a href="/wuwa/planner" data-link aria-current="page">Planner</a>' + (window.PPWuwaLabOn && window.PPWuwaLabOn() ? '<a href="/wuwa/buildlab" data-link>Build Lab <small class=\"pp-tag\">Beta</small></a>' + '<a href=\"/wuwa/teamlab\" data-link class=\"pp-soon\">Team Lab <small class=\"pp-tag\">Soon</small></a>' : '') + '</nav>';
+const tools = () => '<nav class="pp-tools" aria-label="Your tools"><a href="/wuwa/roster" data-link>My Roster</a><a href="/wuwa/teams" data-link>My Teams</a>' + (window.PPWuwaLabOn && window.PPWuwaLabOn() ? '<a href="/wuwa/buildlab" data-link>Build Lab <small class=\"pp-tag\">Beta</small></a>' + '<a href=\"/wuwa/teamlab\" data-link>Team Lab <small class=\"pp-tag\">Beta</small></a>' : '') + '<a href="/wuwa/planner" data-link aria-current="page">Planner</a><a href="/wuwa/create" data-link>Cards</a></nav>';
 const head = id => { const u = C.headSrc(id, D.A); return u ? '<img src="' + esc(u) + '" alt="" loading="lazy">' : '<span class="wp-ph">' + esc((D.RX[id] || { n: '?' }).n[0]) + '</span>'; };
 const mpic = id => D.A['mats/' + id] ? '<img src="' + esc(C.B + 'art/mats/' + id + '.webp') + '" alt="" loading="lazy">' : '<span class="wp-ph">' + esc(clean((D.MX[id] || { n: '?' }).n)[0]) + '</span>';
-const goalOf = id => Object.assign({ level: 90, forte: 10, nodes: true, weapon: '', echoes: false }, ST.sel[id] || {});
+const goalOf = id => Object.assign({ level: 90, forte: 8, nodes: true, weapon: '', echoes: false }, ST.sel[id] || {});
 
 async function page(ctx) {
   C = ctx; const [R, M, A, SRC, W, ER] = await Promise.all([C.db('resonators'), C.db('materials'), C.art(), C.get('db/material-sources.json').catch(() => ({ list: [] })), C.db('weapons'), C.get('db/echo-rules.json').catch(() => null)]);
   D = { R: R.slice().sort((a, b) => a.n.localeCompare(b.n)), RX: Object.fromEntries(R.map(r => [r.id, r])), MX: Object.fromEntries(M.map(m => [m.id, m])), A, SX: Object.fromEntries((SRC.list || []).map(x => [x.id, x.sources || []])), W: W || [], WX: Object.fromEntries((W || []).map(w => [w.id, w])), U: (ER && ER.upgrade) || null };
   ST = load(); Object.keys(ST.sel).forEach(id => { if (!D.RX[id]) delete ST.sel[id]; });
   /* arriving from a guide (/wuwa/planner?c=lily): that Resonator joins the plan */
-  { let c = ''; try { c = new URLSearchParams(location.search).get('c') || ''; } catch (e) {} if (/^[a-z0-9-]{1,60}$/.test(c) && D.RX[c] && !ST.sel[c]) { ST.sel[c] = { level: 90, forte: 10, nodes: true }; save(); } }
+  { let c = ''; try { c = new URLSearchParams(location.search).get('c') || ''; } catch (e) {} if (/^[a-z0-9-]{1,60}$/.test(c) && D.RX[c] && !ST.sel[c]) { ST.sel[c] = { level: 90, forte: 8, nodes: true }; save(); } }
   await Promise.all(Object.keys(ST.sel).map(facts));
   C.theme(); C.nav('roster'); C.meta('WuWa Farming Planner · what to farm for your Resonators', 'Pick your Wuthering Waves Resonators and a goal. See every material you still need and where to get it. Free, from the game data.');
   return tools() + '<section class="ww-plan"><div class="shead"><div><div class="eyebrow">Wuthering Waves</div><h1 class="disp" style="font-size:clamp(40px,6vw,64px)">Farming Planner</h1><p class="muted" style="margin:6px 0 0">Pick who you’re building and how far. See exactly what is left to farm.</p></div></div><div id="wpl"></div></section>';
@@ -125,13 +125,13 @@ function picker(forId) {
   if (d.open && $('wp-dlg-g')) { $('wp-dlg-g').innerHTML = grid; return; }
   d.innerHTML = '<div class="wp-dlg-h"><b>' + (PICK ? 'Change the Resonator' : 'Choose a Resonator') + '</b><input type="search" id="wp-dlg-q" placeholder="Search" aria-label="Search Resonators" value="' + esc(d._q || '') + '"><button type="button" class="btn" id="wp-dlg-x">Close</button></div><div id="wp-dlg-g">' + grid + '</div>';
   if (!d.open) d.showModal(); const qi = $('wp-dlg-q'); qi.oninput = () => { d._q = qi.value; picker(PICK); }; $('wp-dlg-x').onclick = () => d.close();
-  d.onclick = async e => { if (e.target === d) return d.close(); const b = e.target.closest('[data-wp-set]'); if (!b || b.disabled) return; const id = b.dataset.wpSet; if (PICK && PICK !== id) { ST.sel[id] = Object.assign({}, ST.sel[PICK] || { level: 90, forte: 10, nodes: true }, { weapon: '' }); delete ST.sel[PICK]; } else if (!ST.sel[id]) ST.sel[id] = { level: 90, forte: 10, nodes: true }; d._q = ''; d.close(); await facts(id); save(); draw(); };
+  d.onclick = async e => { if (e.target === d) return d.close(); const b = e.target.closest('[data-wp-set]'); if (!b || b.disabled) return; const id = b.dataset.wpSet; if (PICK && PICK !== id) { ST.sel[id] = Object.assign({}, ST.sel[PICK] || { level: 90, forte: 8, nodes: true }, { weapon: '' }); delete ST.sel[PICK]; } else if (!ST.sel[id]) ST.sel[id] = { level: 90, forte: 8, nodes: true }; d._q = ''; d.close(); await facts(id); save(); draw(); };
 }
 function after() {
   const el = $('wpl'); if (!el) return; draw();
   el.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.wpPick != null) return picker(b.dataset.wpPick);
-    if (b.dataset.wpT) { const id = b.dataset.wpT; if (ST.sel[id]) delete ST.sel[id]; else { ST.sel[id] = { level: 90, forte: 10, nodes: true }; await facts(id); } save(); return draw(); }
+    if (b.dataset.wpT) { const id = b.dataset.wpT; if (ST.sel[id]) delete ST.sel[id]; else { ST.sel[id] = { level: 90, forte: 8, nodes: true }; await facts(id); } save(); return draw(); }
     if (b.dataset.wpAll) { const [l, f, n] = b.dataset.wpAll.split(',').map(Number); Object.keys(ST.sel).forEach(id => { ST.sel[id] = Object.assign(goalOf(id), { level: l, forte: f, nodes: !!n }); }); save(); return draw(); }
     if (b.id === 'wp-clear') { ST.have = {}; save(); return draw(); }
     if (b.id === 'wp-copy') { const T = el._T, L = Object.values(T.items).filter(it => it.id !== 'shell-credit').map(it => { const left = Math.max(0, it.q - (+ST.have[it.id] || 0)); return left ? left.toLocaleString('en-US') + ' × ' + clean((D.MX[it.id] || {}).n || it.id) : ''; }).filter(Boolean);
