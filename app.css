@@ -3644,3 +3644,6 @@ html:not([lang=en]) .rv{flex-wrap:wrap;gap:6px 22px}html[dir=rtl] .lh h2{text-al
  .tl-ws.v2.full .tl-menu .tl-bv.menu{display:flex}
 }
 @media (min-width:901px) and (max-width:1120px){.tl-ws.v2.full{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.tl-ws.v2.full>.tl-team{padding:14px}.tl-ws.v2.full .tl-slots{gap:8px}.tl-ws.v2.full .tl-slotb>b{font-size:13px}.tl-ws.v2.full .tl-slot .tl-step{padding:0 4px 6px}}
+
+/* lab columns: the column gap sets the spacing, so panels on the left and right start level and sit evenly */
+.lab-in>section,.lab-out>section,.lab-in>.panel,.lab-out>.panel{margin-block:0}
