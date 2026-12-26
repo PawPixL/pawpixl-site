@@ -754,7 +754,8 @@ async function wuwaPost(id){if(!/^[a-z0-9-]{1,40}$/.test(id||''))return false;co
    published schedule posts, with the WuWa header, menus and links (it never sends a WuWa visitor into the Genshin pages). */
 async function pWuwaSched(id){const W=await wuwaHost();const d=await loadGame('genshin').catch(()=>null),L=((d&&d.posts)||{}).schedule||[];
  const p=id?L.find(x=>x.id===decodeURIComponent(id)):L[0];if(!p)return pMissing();
- let h=await pPost('genshin','schedule',p.id,!id);h=h.split('/genshin/schedule').join('/wuwa/schedule');const gn=esc((gameMeta('genshin')||{}).name||'Genshin Impact');h=h.split(gn+' · ').join('Wuthering Waves · ');
+ let h=await pPost('genshin','schedule',p.id,!id);/* Share the schedule files. Only navigation belongs to WuWa. */
+ h=h.replace(/href="\/genshin\/schedule(?=[/"])/g,'href="/wuwa/schedule');const gn=esc((gameMeta('genshin')||{}).name||'Genshin Impact');h=h.split(gn+' · ').join('Wuthering Waves · ');
  if(W.theme)W.theme();nav('wuwa','',W.egBtn?{eg:W.egBtn()}:undefined);return h}
 async function pWuwaChar(parts){const W=await wuwaHost();const h=await pChar('wuwa',parts[2],parts[3]);if(W.theme)W.theme();if(W.egBtn)nav('wuwa','builds',{eg:W.egBtn()});return h}
 async function wuwaHost(){const q=new URLSearchParams(location.search).get('preview');try{if(q==='1')localStorage.setItem('pp.wuwapv','1');if(q==='0')localStorage.removeItem('pp.wuwapv')}catch(e){}
@@ -1058,7 +1059,7 @@ function liveUrl(){const L=S.site.live||{};if(L.url)return L.url;const so=(S.sit
 function paintLive(){const el=$('#livepill');if(!el)return;const L=liveState(),u=liveUrl();if(!L||!u||(S.site.live||{}).off){el.hidden=true;document.body.classList.remove('islive');navFit();return}
  el.hidden=false;el.href=u;el.className='livepill'+(L.live?' on':' soon');const mins=Math.max(1,Math.round((L.st-Date.now())/60e3));el.innerHTML='<i></i><span class="lvt">'+(L.live?'LIVE NOW':'Live in '+mins+' min')+'</span>';el.setAttribute('aria-label',(L.live?'Live now: ':'Starting soon: ')+L.what);el.title=(L.live?'Live now: ':'Starting soon: ')+L.what;document.body.classList.toggle('islive',!!L.live);navFit()}
 function upcoming(){const now=new Date(),ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),td=ds(now),tm=new Date(now);tm.setDate(tm.getDate()+1);const tmd=ds(tm);
- return streams().filter(s=>s.end>Date.now()).slice(0,5).map(s=>{const dt=new Date(s.d+'T12:00:00'),day=s.d===td?'Today':s.d===tmd?'Tomorrow':dt.toLocaleDateString(undefined,{weekday:'short'});return{today:s.d===td,day,time:s.time+(s.tzl?' '+s.tzl:''),what:s.what,url:s.url}})}
+ return streams().filter(s=>s.end>Date.now()).slice(0,1).map(s=>{const dt=new Date(s.d+'T12:00:00'),day=s.d===td?'Today':s.d===tmd?'Tomorrow':dt.toLocaleDateString(undefined,{weekday:'short'});return{today:s.d===td,day,time:s.time+(s.tzl?' '+s.tzl:''),what:s.what,url:s.url}})}
 function newsBar(s,noEg){/* Each page has its own announcement followed by the shared published stream schedule. */const U=s.ticker===false?[]:upcoming(),LV=liveState()||{},onAir=LV.live,eg=!noEg&&egtOn(),spB=supTop()?supBtn():'';if(!s.announcement&&!U.length)return spB?supStrip():'';
  /* the Endgame button sits still at the right end; the announcements keep scrolling inside their own clipped area */
  const egB='',wrap=h=>eg?'<div class="bwrap">'+h+'</div>':h;
@@ -1101,15 +1102,25 @@ function tickFit(){
  if(!banner.isConnected||banner.matches(':focus-within,.paused')||!site.games||!index.posts)return
  for(const key of ['announcement','ticker','live','genshinHome','wuwaHome','silverHome'])S.site[key]=site[key]
  if(S.games.genshin?.posts&&Array.isArray(index.posts.schedule))S.games.genshin.posts.schedule=index.posts.schedule
+ renderTicker(path,banner,site)
+ }catch{}finally{busy=false}
+ }
+ function renderTicker(path,banner,site){
  const game=path==='/wuwa'?'wuwaHome':path==='/silverpalace'?'silverHome':path?'genshinHome':''
  const own=game&&game!=='genshinHome'
  const announcement=game?(site[game]?.announcement??(own?'':site.announcement)):site.announcement
  const temp=document.createElement('template')
  temp.innerHTML=newsBar({...S.site,announcement},own)
  const next=temp.content.querySelector('.banner')
- if(next&&next.querySelector('.ttrack')?.textContent!==banner.querySelector('.ttrack')?.textContent)banner.replaceWith(next)
- }catch{}finally{busy=false}
+ if(!next){banner.hidden=true;return}
+ banner.hidden=false
+ if(next.textContent!==banner.textContent)banner.replaceWith(next)
  }
+ setInterval(()=>{
+ if(document.hidden||!S.site||busy)return
+ const banner=document.querySelector('.banner .ttrack')?.closest('.banner')
+ if(banner&&!banner.matches(':focus-within,.paused'))renderTicker(location.pathname.replace(/\/+$/,''),banner,S.site)
+ },10000)
  document.addEventListener('visibilitychange',refreshNews);addEventListener('pageshow',refreshNews);addEventListener('focus',refreshNews)
 }
 function tickPause(bn,on){if(!bn)return;bn.classList.toggle('paused',on);const b=bn.querySelector('[data-tpause]');if(b){b.setAttribute('aria-pressed',String(on));b.textContent=on?tt('Play the news'):tt('Pause the news')}}
