@@ -300,12 +300,32 @@ async function pump(env, info, issueId) {
 }
 async function guessKey(req) { try { const ip = req.headers.get('cf-connecting-ip') || ''; if (!ip) return null; const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pp-guess:' + ip)))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); return new Request('https://pawpixl-cache.invalid/guess/' + h + '/' + Math.floor(Date.now() / 900e3)); } catch (e) { return null; } }
 async function authed(req, env) { const h = req.headers.get('authorization') || ''; return !!env.NEWS_KEY && await safeEq(h, 'Bearer ' + env.NEWS_KEY); }
+// Only replay read-only reports. Never replay newsletter or account writes.
+async function insightRows(db, queries, group) {
+  try {
+    const rows = await db.batch(queries);
+    if (rows.length === queries.length && rows.every(r => Array.isArray(r.results))) return rows;
+  } catch (err) {
+    if (/quota|daily limit|exceeded.*limit/i.test(String(err))) throw new Error('insights-limit');
+  }
+  const rows = [];
+  for (const q of queries) {
+    try {
+      const row = await q.all();
+      if (!Array.isArray(row.results)) throw new Error();
+      rows.push(row);
+    } catch {
+      throw new Error('insights-' + group + '-' + (rows.length + 1));
+    }
+  }
+  return rows;
+}
 async function news(req, env, url, ctx) {
   const p = url.pathname.slice('/api/news/'.length), db = env.DB;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (!db) return json({ ok: false, error: 'no-database' }, 503, CORS);
   await init(db);
-  const info = await siteInfo(env, url.origin);
+  const info = p === 'insights' ? null : await siteInfo(env, url.origin);
 
   if (p === 'subscribe') {
     if (req.method !== 'POST') return json({ ok: false }, 405);
@@ -408,13 +428,13 @@ async function news(req, env, url, ctx) {
     const days = Math.max(1, Math.min(400, +url.searchParams.get('days') || 30));
     /* visits are saved under Eastern-time days, so the range starts on an Eastern-time day too (UTC is a day ahead every evening) */
     const since = nyDay(Date.now() - (days - 1) * 864e5);
-    const [tot, daily, first, allc, cnt] = await db.batch([
+    const [tot, daily, first, allc, cnt] = await insightRows(db, [
       db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? GROUP BY k, v').bind(since),
       db.prepare("SELECT d, k, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('visits', 'views') GROUP BY d, k ORDER BY d").bind(since),
       db.prepare('SELECT MIN(d) AS d FROM ins'),
       db.prepare('SELECT c, n FROM countries'),
       db.prepare('SELECT k, n FROM counters'),
-    ]);
+    ], 'totals');
     const allTime = { countries: {}, totals: {} }; for (const r of allc.results) allTime.countries[r.c] = r.n; for (const r of cnt.results) allTime.totals[r.k] = r.n;
     const by = {}; for (const r of tot.results) (by[r.k] = by[r.k] || {})[r.v] = r.n;
     /* counting v2: every day of this range and the one before it (for the comparison), the previous range's guides and
@@ -423,7 +443,7 @@ async function news(req, env, url, ctx) {
     const end = days === 1 ? nyDay() : nyDay(Date.now() - 864e5), endT = Date.parse(end + 'T12:00:00Z');
     const cur0 = nyDay(endT - (days - 1) * 864e5), prev0 = nyDay(endT - (2 * days - 1) * 864e5), yday = nyDay(Date.now() - 864e5);
     const KS = "('2.pv', '2.land', '2.src', '2.nav', '2.ev', '2.vt', '2.u', '2.eng', '2.pick', '2.pickcat', '2.pickfrom')";
-    const [d2, p2, c2, pvd, tl, mt, nx, wk, wt, wy] = await db.batch([
+    const [d2, p2, c2, pvd, tl, mt, nx, wk, wt, wy] = await insightRows(db, [
       db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('2.vt', '2.u', '2.eng', '2.nav', '2.ev', 'visits', 'views') GROUP BY d, k, v ORDER BY d").bind(prev0),
       db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? AND d < ? AND k IN ' + KS + ' GROUP BY k, v').bind(prev0, cur0),
       db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? AND d <= ? AND k IN ' + KS + ' GROUP BY k, v').bind(cur0, end),
@@ -434,7 +454,7 @@ async function news(req, env, url, ctx) {
       db.prepare("SELECT k, v, SUM(n) AS n FROM ins WHERE k IN ('2.uw', '2.um') AND d >= ? GROUP BY k, v").bind(nyDay(Date.now() - 75 * 864e5)),
       db.prepare('SELECT SUM(n) AS n FROM ins WHERE d = ?').bind(nyDay()),
       db.prepare('SELECT SUM(n) AS n FROM ins WHERE d = ?').bind(yday),
-    ]);
+    ], 'details');
     const meta = {}; for (const r of mt.results) meta[r.k] = r.v;
     const prev = {}, cur = {}; for (const r of p2.results) (prev[r.k] = prev[r.k] || {})[r.v] = r.n; for (const r of c2.results) (cur[r.k] = cur[r.k] || {})[r.v] = r.n;
     const dly = d2.results.concat(pvd.results.map(r => ({ d: r.d, k: '2.pv', v: '*', n: r.n })));
@@ -669,7 +689,10 @@ async function api(req, env, url, ctx) {
       try { return await meApi(req, env, url, ctx); } catch (e) { return json({ ok: false, error: 'server' }, 500); }
     }
     if (url.pathname.startsWith('/api/news/')) {
-      try { return await news(req, env, url, ctx); } catch (e) { return json({ ok: false, error: 'server' }, 500, CORS); }
+      try { return await news(req, env, url, ctx); } catch (e) {
+        if (url.pathname === '/api/news/insights' && /^insights-(limit|(totals|details)-[0-9]+)$/.test(e?.message))
+          return json({ ok: false, error: e.message }, 503, CORS);
+         return json({ ok: false, error: 'server' }, 500, CORS); }
     }
     if (url.pathname === '/api/feedback') {
       if (req.method !== 'POST' || !env.DB) return json({ ok: false }, 405);
