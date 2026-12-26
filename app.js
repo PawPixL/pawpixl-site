@@ -746,7 +746,7 @@ document.addEventListener('click',e=>{const t=e.target&&e.target.closest;if(!t)r
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const pop=document.getElementById('gpickPop');if(pop&&!pop.hidden){pop.hidden=true;const bb=document.getElementById('gpickBtn');if(bb){bb.setAttribute('aria-expanded','false');bb.focus()}}});
 let WWJS=null;function wuwaJS(){if(window.PPWuwa)return Promise.resolve(window.PPWuwa);if(WWJS)return WWJS;WWJS=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wuwa.js?v='+encodeURIComponent(S.ver||'');s.onload=()=>ok(window.PPWuwa);s.onerror=()=>{WWJS=null;no(new Error('wuwa'))};document.head.appendChild(s)});return WWJS}
 let SPJS=null;function silverJS(){if(window.PPSilver)return Promise.resolve(window.PPSilver);if(SPJS)return SPJS;SPJS=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/silverpalace.js?v='+encodeURIComponent(S.ver||'');s.onload=()=>ok(window.PPSilver);s.onerror=()=>{SPJS=null;no(new Error('silverpalace'))};document.head.appendChild(s)});return SPJS}
-async function pSilver(parts){const q=new URLSearchParams(location.search).get('preview');try{if(q==='1')localStorage.setItem('pp.sppv','1');if(q==='0')localStorage.removeItem('pp.sppv')}catch(e){}gpickPaint();if(!spOn())return pMissing();window.PPHost=Object.assign(window.PPHost||{},{meta,esc,site:()=>S.site,navSilver:(cur,opt)=>nav('silverpalace',cur,opt),loadSched:()=>loadGame('genshin').catch(()=>{}),gameHome:pGameHome,newsBar:x=>newsBar(x,true,/^\s*silver palace/i),wireNews,bnrShow,gTag,tt,viewerHTML,wireViewer,kitOwn});const W=await silverJS();return W.page(parts)}
+async function pSilver(parts){const q=new URLSearchParams(location.search).get('preview');try{if(q==='1')localStorage.setItem('pp.sppv','1');if(q==='0')localStorage.removeItem('pp.sppv')}catch(e){}gpickPaint();if(!spOn())return pMissing();window.PPHost=Object.assign(window.PPHost||{},{meta,esc,site:()=>S.site,navSilver:(cur,opt)=>nav('silverpalace',cur,opt),loadSched:()=>loadGame('genshin').catch(()=>{}),gameHome:pGameHome,newsBar:x=>newsBar(x,true),wireNews,bnrShow,gTag,tt,viewerHTML,wireViewer,kitOwn});const W=await silverJS();return W.page(parts)}
 async function pWuwa(parts){const W=await wuwaHost();return W?W.page(parts):pMissing()}
 /* Wuthering Waves guides that were published as card slides open in the same guide page Genshin uses (pChar) */
 async function wuwaPost(id){if(!/^[a-z0-9-]{1,40}$/.test(id||''))return false;const W=await wuwaHost();if(!W)return false;const d=await loadGame('wuwa').catch(()=>null);return!!(d&&d.posts&&((d.posts.builds||{})[id]||((d.roster||[]).some(r=>r.id===id)&&Object.keys(d.posts.builds||{}).length&&!(()=>{try{return localStorage.getItem('pp.wuwapv')==='1'}catch(e){return false}})())))}
@@ -758,7 +758,7 @@ async function pWuwaSched(id){const W=await wuwaHost();const d=await loadGame('g
  if(W.theme)W.theme();nav('wuwa','',W.egBtn?{eg:W.egBtn()}:undefined);return h}
 async function pWuwaChar(parts){const W=await wuwaHost();const h=await pChar('wuwa',parts[2],parts[3]);if(W.theme)W.theme();if(W.egBtn)nav('wuwa','builds',{eg:W.egBtn()});return h}
 async function wuwaHost(){const q=new URLSearchParams(location.search).get('preview');try{if(q==='1')localStorage.setItem('pp.wuwapv','1');if(q==='0')localStorage.removeItem('pp.wuwapv')}catch(e){}
- gpickPaint();if(!wuwaOn())return null;window.PPHost=Object.assign(window.PPHost||{},{meta,esc,site:()=>S.site,gameDD,nav:(cur,opt)=>nav('wuwa',cur,opt),/* the stream schedule is the same for every game: the WuWa homepage reads it from the same small index the shared homepage uses */loadSched:()=>loadGame('genshin').catch(()=>{}),gameHome:pGameHome,newsBar:x=>newsBar(x,true,/^\s*(wuthering waves|wuwa)/i),wireNews,bnrShow,gTag,tt,lang:()=>S.lang,/* WuWa Make a Card: the same private cards folder as the Genshin creator, always under a wuwa- file name *//* My WuWa Roster in the account: its own table (wuwa_roster), one row per player. Nothing here reads or writes the Genshin roster. */wuwaAccount:{user:async()=>{try{if(AUTHREADY)await AUTHREADY}catch(e){}return S.user&&S.sb?S.user.id:null},load:async()=>{const{data,error}=await S.sb.from('wuwa_roster').select('data,updated_at').maybeSingle();if(error)throw error;return data||null},save:async doc=>{const{data,error}=await S.sb.from('wuwa_roster').upsert({user_id:S.user.id,data:doc},{onConflict:'user_id'}).select('updated_at').single();if(error)throw error;return data.updated_at}},wuwaDiscord:{state:async()=>{try{if(AUTHREADY)await AUTHREADY}catch(e){}if(!S.user||!S.sb)return'out';const{data}=await S.sb.from('discord_links').select('discord_id').maybeSingle();return data?'linked':'unlinked'},send:async(bl,name)=>{if(!/^wuwa-[a-z0-9-]{1,60}$/.test(name))throw new Error('name');const{error}=await S.sb.storage.from('cards').upload(S.user.id+'/'+name+'.png',bl,{upsert:true,contentType:'image/png',cacheControl:'60'});if(error)throw error}}});return await wuwaJS()}
+ gpickPaint();if(!wuwaOn())return null;window.PPHost=Object.assign(window.PPHost||{},{meta,esc,site:()=>S.site,gameDD,nav:(cur,opt)=>nav('wuwa',cur,opt),/* the stream schedule is the same for every game: the WuWa homepage reads it from the same small index the shared homepage uses */loadSched:()=>loadGame('genshin').catch(()=>{}),gameHome:pGameHome,newsBar:x=>newsBar(x,true),wireNews,bnrShow,gTag,tt,lang:()=>S.lang,/* WuWa Make a Card: the same private cards folder as the Genshin creator, always under a wuwa- file name *//* My WuWa Roster in the account: its own table (wuwa_roster), one row per player. Nothing here reads or writes the Genshin roster. */wuwaAccount:{user:async()=>{try{if(AUTHREADY)await AUTHREADY}catch(e){}return S.user&&S.sb?S.user.id:null},load:async()=>{const{data,error}=await S.sb.from('wuwa_roster').select('data,updated_at').maybeSingle();if(error)throw error;return data||null},save:async doc=>{const{data,error}=await S.sb.from('wuwa_roster').upsert({user_id:S.user.id,data:doc},{onConflict:'user_id'}).select('updated_at').single();if(error)throw error;return data.updated_at}},wuwaDiscord:{state:async()=>{try{if(AUTHREADY)await AUTHREADY}catch(e){}if(!S.user||!S.sb)return'out';const{data}=await S.sb.from('discord_links').select('discord_id').maybeSingle();return data?'linked':'unlinked'},send:async(bl,name)=>{if(!/^wuwa-[a-z0-9-]{1,60}$/.test(name))throw new Error('name');const{error}=await S.sb.storage.from('cards').upload(S.user.id+'/'+name+'.png',bl,{upsert:true,contentType:'image/png',cacheControl:'60'});if(error)throw error}}});return await wuwaJS()}
 function setTheme(el){const c=EL[el]||EL[(S.site&&S.site.accent)||'Hydro']||EL.Hydro;const r=document.documentElement.style;r.setProperty('--e0',c[0]);r.setProperty('--e1',c[1]);r.setProperty('--e2',c[2])}
 /* every post across a game as a flat list, newest first */
 function allPosts(gid){const g=S.games[gid];if(!g)return[];const out=[];
@@ -1057,9 +1057,9 @@ function liveState(){const now=Date.now();for(const s of streams()){if(now>=s.st
 function liveUrl(){const L=S.site.live||{};if(L.url)return L.url;const so=(S.site.socials||[]);const tw=so.find(x=>x.type==='twitch'&&x.url)||so.find(x=>(x.type==='tiktok'||x.type==='youtube')&&x.url);return tw?tw.url:''}
 function paintLive(){const el=$('#livepill');if(!el)return;const L=liveState(),u=liveUrl();if(!L||!u||(S.site.live||{}).off){el.hidden=true;document.body.classList.remove('islive');navFit();return}
  el.hidden=false;el.href=u;el.className='livepill'+(L.live?' on':' soon');const mins=Math.max(1,Math.round((L.st-Date.now())/60e3));el.innerHTML='<i></i><span class="lvt">'+(L.live?'LIVE NOW':'Live in '+mins+' min')+'</span>';el.setAttribute('aria-label',(L.live?'Live now: ':'Starting soon: ')+L.what);el.title=(L.live?'Live now: ':'Starting soon: ')+L.what;document.body.classList.toggle('islive',!!L.live);navFit()}
-function upcoming(only){const now=new Date(),ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),td=ds(now),tm=new Date(now);tm.setDate(tm.getDate()+1);const tmd=ds(tm);
- return streams().filter(s=>s.end>Date.now()&&(!only||only.test(s.what))).slice(0,5).map(s=>{const dt=new Date(s.d+'T12:00:00'),day=s.d===td?'Today':s.d===tmd?'Tomorrow':dt.toLocaleDateString(undefined,{weekday:'short'});return{today:s.d===td,day,time:s.time+(s.tzl?' '+s.tzl:''),what:s.what,url:s.url}})}
-function newsBar(s,noEg,only){/* noEg: leave out the Genshin endgame timers (the WuWa homepage). only: matches a game's name, to list just that game's streams (the WuWa and Silver Palace homepages) */const U=s.ticker===false?[]:upcoming(only),LV=(liveState()||{}),onAir=LV.live&&(!only||only.test(LV.what)),eg=!noEg&&egtOn(),spB=supTop()?supBtn():'';if(!s.announcement&&!U.length)return spB?supStrip():'';
+function upcoming(){const now=new Date(),ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),td=ds(now),tm=new Date(now);tm.setDate(tm.getDate()+1);const tmd=ds(tm);
+ return streams().filter(s=>s.end>Date.now()).slice(0,5).map(s=>{const dt=new Date(s.d+'T12:00:00'),day=s.d===td?'Today':s.d===tmd?'Tomorrow':dt.toLocaleDateString(undefined,{weekday:'short'});return{today:s.d===td,day,time:s.time+(s.tzl?' '+s.tzl:''),what:s.what,url:s.url}})}
+function newsBar(s,noEg){/* Each page has its own announcement followed by the shared published stream schedule. */const U=s.ticker===false?[]:upcoming(),LV=liveState()||{},onAir=LV.live,eg=!noEg&&egtOn(),spB=supTop()?supBtn():'';if(!s.announcement&&!U.length)return spB?supStrip():'';
  /* the Endgame button sits still at the right end; the announcements keep scrolling inside their own clipped area */
  const egB='',wrap=h=>eg?'<div class="bwrap">'+h+'</div>':h;
  if(!s.announcement&&!U.length)return wrap('<div class="panel banner egt-only"><span class="chip">Endgame</span><div class="tview"><div class="ttrack"><span class="ti">Spiral Abyss, Imaginarium Theater and Stygian Onslaught timers</span></div></div>'+spB+egB+'</div>');
@@ -1072,12 +1072,46 @@ function newsBar(s,noEg,only){/* noEg: leave out the Genshin endgame timers (the
 /* the news loop is two copies of the news side by side. When the news was shorter than the strip, both copies were on screen
    at once and the same announcement showed twice. Each copy now gets blank space after it so it is at least as wide as the
    strip, and the scroll time grows with it so the speed stays the same. Badge, text, stars and colours are unchanged. */
-function tickFit(){document.querySelectorAll('.banner.tick').forEach(bn=>{const v=bn.querySelector('.tview'),t=bn.querySelector('.ttrack');if(!v||!t||!v.clientWidth)return;const key=v.clientWidth+'|'+t.querySelectorAll('.ti').length;if(bn.dataset.fit===key)return;
- t.querySelectorAll('.tsp').forEach(x=>x.remove());const v0=parseFloat(bn.dataset.dur0||getComputedStyle(v).getPropertyValue('--dur'))||0;const half=t.scrollWidth/2,need=Math.ceil(v.clientWidth-half);
- if(need>0){const mk=()=>{const i=document.createElement('i');i.className='tsp';i.setAttribute('aria-hidden','true');i.style.cssText='flex:none;display:inline-block;width:'+need+'px';return i};const d=t.querySelector('.dup');if(d){d.before(mk());t.appendChild(mk())}
-  if(v0){bn.dataset.dur0=v0;v.style.setProperty('--dur',(v0*(t.scrollWidth/2)/half).toFixed(2)+'s')}}
- bn.dataset.fit=v.clientWidth+'|'+t.querySelectorAll('.ti').length})}
-{let tf=0;const go=()=>{clearTimeout(tf);tf=setTimeout(tickFit,80)};new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(x=>x.nodeType===1&&(x.matches('.banner.tick')||x.querySelector&&x.querySelector('.banner.tick')))))go()}).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',go);addEventListener('load',go)}
+function tickFit(){
+ document.querySelectorAll('.banner.tick').forEach(bn=>{
+ const v=bn.querySelector('.tview'),t=bn.querySelector('.ttrack')
+ if(!v||!t||!v.clientWidth)return
+ t.querySelectorAll('.tsp').forEach(x=>x.remove())
+ const gap=parseFloat(getComputedStyle(t).columnGap)||0,need=Math.ceil(v.clientWidth-t.scrollWidth/2-gap)
+ if(need>0){
+ const mk=()=>{const i=document.createElement('i');i.className='tsp';i.setAttribute('aria-hidden','true');i.style.cssText='flex:none;display:inline-block;width:'+need+'px';return i}
+ const d=t.querySelector('.dup');if(d){d.before(mk());t.appendChild(mk())}
+ }
+ v.style.setProperty('--dur',(t.scrollWidth/2/32).toFixed(3)+'s')
+ })
+}
+{let tf=0;const go=()=>{clearTimeout(tf);tf=setTimeout(tickFit,80)}
+ new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(x=>x.nodeType===1&&(x.matches('.banner.tick')||x.querySelector('.banner.tick')))))go()}).observe(document.documentElement,{childList:true,subtree:true})
+ addEventListener('resize',go);addEventListener('load',go);document.fonts?.ready.then(go);document.fonts?.addEventListener('loadingdone',go)
+}
+// Refresh only the news strip when returning to an already-open page.
+{
+ let busy=false,last=0
+ async function refreshNews(){
+ const path=location.pathname.replace(/\/+$/,''),banner=document.querySelector('.banner .ttrack')?.closest('.banner')
+ if(!['','/genshin','/genshin/home','/wuwa','/silverpalace'].includes(path)||!banner||!S.site||busy||document.hidden||Date.now()-last<30000)return
+ busy=true;last=Date.now()
+ try{
+ const [site,index]=await Promise.all([getJSON('/content/site.json'),getJSON('/content/genshin/index-lite.json')])
+ if(!banner.isConnected||banner.matches(':focus-within,.paused')||!site.games||!index.posts)return
+ for(const key of ['announcement','ticker','live','genshinHome','wuwaHome','silverHome'])S.site[key]=site[key]
+ if(S.games.genshin?.posts&&Array.isArray(index.posts.schedule))S.games.genshin.posts.schedule=index.posts.schedule
+ const game=path==='/wuwa'?'wuwaHome':path==='/silverpalace'?'silverHome':path?'genshinHome':''
+ const own=game&&game!=='genshinHome'
+ const announcement=game?(site[game]?.announcement??(own?'':site.announcement)):site.announcement
+ const temp=document.createElement('template')
+ temp.innerHTML=newsBar({...S.site,announcement},own)
+ const next=temp.content.querySelector('.banner')
+ if(next&&next.querySelector('.ttrack')?.textContent!==banner.querySelector('.ttrack')?.textContent)banner.replaceWith(next)
+ }catch{}finally{busy=false}
+ }
+ document.addEventListener('visibilitychange',refreshNews);addEventListener('pageshow',refreshNews);addEventListener('focus',refreshNews)
+}
 function tickPause(bn,on){if(!bn)return;bn.classList.toggle('paused',on);const b=bn.querySelector('[data-tpause]');if(b){b.setAttribute('aria-pressed',String(on));b.textContent=on?tt('Play the news'):tt('Pause the news')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tpause]');if(b){const bn=b.closest('.banner');tickPause(bn,!bn.classList.contains('paused'));return}const v=e.target.closest('.banner.tick .tview');if(v&&!e.target.closest('a')){const bn=v.closest('.banner');tickPause(bn,!bn.classList.contains('paused'))}})
 /* home: find a character's build straight away, with Build Lab as the second step (same finder as the game hub page) */
