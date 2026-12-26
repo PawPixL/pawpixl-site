@@ -301,25 +301,37 @@ async function pump(env, info, issueId) {
 async function guessKey(req) { try { const ip = req.headers.get('cf-connecting-ip') || ''; if (!ip) return null; const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pp-guess:' + ip)))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); return new Request('https://pawpixl-cache.invalid/guess/' + h + '/' + Math.floor(Date.now() / 900e3)); } catch (e) { return null; } }
 async function authed(req, env) { const h = req.headers.get('authorization') || ''; return !!env.NEWS_KEY && await safeEq(h, 'Bearer ' + env.NEWS_KEY); }
 // Only replay read-only reports. Never replay newsletter or account writes.
+function insightLimit(err) {
+  const text=String(err)
+  const hit=/daily row (read|write) limit/i.exec(text)
+  if(hit)return 'insights-limit-'+hit[1].toLowerCase()
+  return /daily (?:read |write |row |usage )?limit|daily quota|quota exceeded/i.test(text)?'insights-limit':''
+}
 async function insightRows(db, queries, group) {
-  try {
-    const rows = [];
-    for(let i=0;i<queries.length;i+=3) rows.push(...await db.batch(queries.slice(i,i+3)));
-    if (rows.length === queries.length && rows.every(r => Array.isArray(r.results))) return rows;
-  } catch (err) {
-    if (/daily (?:read |write |row |usage )?limit|daily quota|quota exceeded/i.test(String(err))) throw new Error('insights-limit');
-  }
-  const rows = [];
-  for (const q of queries) {
+  const rows = []
+  for(let i=0;i<queries.length;i+=3){
+    const part=queries.slice(i,i+3)
     try {
-      const row = await q.all();
-      if (!Array.isArray(row.results)) throw new Error();
-      rows.push(row);
-    } catch {
-      throw new Error('insights-' + group + '-' + (rows.length + 1));
+      const result=await db.batch(part)
+      if(result.length===part.length && result.every(r=>Array.isArray(r.results))){
+        rows.push(...result)
+        continue
+      }
+    } catch(err) {
+      if(insightLimit(err))throw new Error(insightLimit(err))
+    }
+    // Replay only the failed group of reads. Earlier groups are complete.
+    for(const query of part){
+      try {
+        const row=await query.all()
+        if(!Array.isArray(row.results))throw new Error()
+        rows.push(row)
+      } catch(err){
+        throw new Error(insightLimit(err)||'insights-'+group+'-'+(rows.length+1))
+      }
     }
   }
-  return rows;
+  return rows
 }
 async function news(req, env, url, ctx) {
   const p = url.pathname.slice('/api/news/'.length), db = env.DB;
@@ -426,20 +438,23 @@ async function news(req, env, url, ctx) {
     } catch (e) { return json({ ok: false, error: e.message }, 200, CORS); }
   }
   if (p === 'insights') {
+    if(url.searchParams.get('probe')==='1')return json({ok:true},200,CORS);
     const days = Math.max(1, Math.min(400, +url.searchParams.get('days') || 30));
     /* visits are saved under Eastern-time days, so the range starts on an Eastern-time day too (UTC is a day ahead every evening) */
     const since = nyDay(Date.now() - (days - 1) * 864e5);
     if (url.searchParams.get('dashboard') === '1') {
-      const today = nyDay(), start = new Date(Date.parse(today+'T12:00:00Z')-6*864e5).toISOString().slice(0,10);
+      const today = nyDay();
       const [visits,pages] = await insightRows(db,[
-        db.prepare("SELECT d,k,SUM(n) AS n FROM ins WHERE d >= ? AND d <= ? AND k='2.vt' GROUP BY d,k").bind(start,today),
+        db.prepare("SELECT d,k,SUM(n) AS n FROM ins WHERE d IN (?,?,?,?,?,?,?) AND k='2.vt' GROUP BY d,k").bind(...Array.from({length:7},(_,i)=>new Date(Date.parse(today+'T12:00:00Z')-i*864e5).toISOString().slice(0,10))),
         db.prepare("SELECT v,n FROM ins WHERE d=? AND k='2.pv'").bind(today)
       ],'details');
       return json({ok:true,dashboard:true,today,v2:{daily:visits.results,cur:{'2.pv':Object.fromEntries(pages.results.map(r=>[r.v,r.n]))}}},200,CORS);
     }
+    const dates = "(WITH RECURSIVE days(day) AS (SELECT ? UNION ALL SELECT date(day,'+1 day') FROM days WHERE day < ?) SELECT day FROM days)"
+    const through=nyDay()
     const [tot, daily, first, allc, cnt] = await insightRows(db, [
       db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? GROUP BY k, v').bind(since),
-      db.prepare("SELECT d, k, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('visits', 'views') GROUP BY d, k ORDER BY d").bind(since),
+      db.prepare("SELECT d, k, SUM(n) AS n FROM ins WHERE d IN " + dates + " AND k IN ('visits', 'views') GROUP BY d, k ORDER BY d").bind(since,through),
       db.prepare('SELECT MIN(d) AS d FROM ins'),
       db.prepare('SELECT c, n FROM countries'),
       db.prepare('SELECT k, n FROM counters'),
@@ -452,15 +467,16 @@ async function news(req, env, url, ctx) {
     const end = days === 1 ? nyDay() : nyDay(Date.now() - 864e5), endT = Date.parse(end + 'T12:00:00Z');
     const cur0 = nyDay(endT - (days - 1) * 864e5), prev0 = nyDay(endT - (2 * days - 1) * 864e5), yday = nyDay(Date.now() - 864e5);
     const KS = "('2.pv', '2.land', '2.src', '2.nav', '2.ev', '2.vt', '2.u', '2.eng', '2.pick', '2.pickcat', '2.pickfrom')";
+    // Use the existing (d,k,v) key for sparse series instead of scanning all dimensions.
     const [d2, p2, c2, pvd, tl, mt, nx, wk, wt, wy] = await insightRows(db, [
-      db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('2.vt', '2.u', '2.eng', '2.nav', '2.ev', 'visits', 'views') GROUP BY d, k, v ORDER BY d").bind(prev0),
-      db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? AND d < ? AND k IN ' + KS + ' GROUP BY k, v').bind(prev0, cur0),
-      db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? AND d <= ? AND k IN ' + KS + ' GROUP BY k, v').bind(cur0, end),
-      db.prepare("SELECT d, SUM(n) AS n FROM ins WHERE d >= ? AND k = '2.pv' GROUP BY d").bind(prev0),
-      db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('page', '2.pv', '2.ev') AND (v LIKE '%/lab' OR v LIKE '%/teamlab' OR v LIKE '%/roster' OR v LIKE 'lab:%' OR v LIKE 'tl:%' OR v LIKE 'ros:%') GROUP BY d, k, v").bind(nyDay(Date.now() - 120 * 864e5)),
+      db.prepare("SELECT d, k, v, n FROM ins WHERE d IN " + dates + " AND k IN ('2.vt', '2.u', '2.eng', '2.nav', '2.ev', 'visits', 'views') ORDER BY d,k,v").bind(prev0,through),
+      db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d IN ' + dates + ' AND k IN ' + KS + ' GROUP BY k, v').bind(prev0, nyDay(endT - days * 864e5)),
+      db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d IN ' + dates + ' AND k IN ' + KS + ' GROUP BY k, v').bind(cur0, end),
+      db.prepare("SELECT d, SUM(n) AS n FROM ins WHERE d IN " + dates + " AND k = '2.pv' GROUP BY d").bind(prev0,through),
+      db.prepare("SELECT d, k, v, SUM(n) AS n FROM ins WHERE d IN " + dates + " AND k IN ('page', '2.pv', '2.ev') AND (v LIKE '%/lab' OR v LIKE '%/teamlab' OR v LIKE '%/roster' OR v LIKE 'lab:%' OR v LIKE 'tl:%' OR v LIKE 'ros:%') GROUP BY d, k, v").bind(nyDay(Date.now() - 120 * 864e5),through),
       db.prepare('SELECT k, v FROM meta'),
       db.prepare('SELECT COUNT(*) AS n FROM xdev'),
-      db.prepare("SELECT k, v, SUM(n) AS n FROM ins WHERE k IN ('2.uw', '2.um') AND d >= ? GROUP BY k, v").bind(nyDay(Date.now() - 75 * 864e5)),
+      db.prepare("SELECT k, v, SUM(n) AS n FROM ins WHERE k IN ('2.uw', '2.um') AND d IN " + dates + " GROUP BY k, v").bind(nyDay(Date.now() - 75 * 864e5),through),
       db.prepare('SELECT SUM(n) AS n FROM ins WHERE d = ?').bind(nyDay()),
       db.prepare('SELECT SUM(n) AS n FROM ins WHERE d = ?').bind(yday),
     ], 'details');
@@ -699,7 +715,8 @@ async function api(req, env, url, ctx) {
     }
     if (url.pathname.startsWith('/api/news/')) {
       try { return await news(req, env, url, ctx); } catch (e) {
-        if (url.pathname === '/api/news/insights' && /^insights-(limit|(totals|details)-[0-9]+)$/.test(e?.message))
+        if(url.pathname === '/api/news/insights' && insightLimit(e))return json({ok:false,error:insightLimit(e)},503,CORS);
+        if (url.pathname === '/api/news/insights' && /^insights-(limit(?:-read|-write)?|(totals|details)-[0-9]+)$/.test(e?.message))
           return json({ ok: false, error: e.message }, 503, CORS);
          return json({ ok: false, error: 'server' }, 500, CORS); }
     }
