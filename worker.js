@@ -303,10 +303,11 @@ async function authed(req, env) { const h = req.headers.get('authorization') || 
 // Only replay read-only reports. Never replay newsletter or account writes.
 async function insightRows(db, queries, group) {
   try {
-    const rows = await db.batch(queries);
+    const rows = [];
+    for(let i=0;i<queries.length;i+=3) rows.push(...await db.batch(queries.slice(i,i+3)));
     if (rows.length === queries.length && rows.every(r => Array.isArray(r.results))) return rows;
   } catch (err) {
-    if (/quota|daily limit|exceeded.*limit/i.test(String(err))) throw new Error('insights-limit');
+    if (/daily (?:read |write |row |usage )?limit|daily quota|quota exceeded/i.test(String(err))) throw new Error('insights-limit');
   }
   const rows = [];
   for (const q of queries) {
@@ -428,6 +429,14 @@ async function news(req, env, url, ctx) {
     const days = Math.max(1, Math.min(400, +url.searchParams.get('days') || 30));
     /* visits are saved under Eastern-time days, so the range starts on an Eastern-time day too (UTC is a day ahead every evening) */
     const since = nyDay(Date.now() - (days - 1) * 864e5);
+    if (url.searchParams.get('dashboard') === '1') {
+      const today = nyDay(), start = new Date(Date.parse(today+'T12:00:00Z')-6*864e5).toISOString().slice(0,10);
+      const [visits,pages] = await insightRows(db,[
+        db.prepare("SELECT d,k,SUM(n) AS n FROM ins WHERE d >= ? AND d <= ? AND k='2.vt' GROUP BY d,k").bind(start,today),
+        db.prepare("SELECT v,n FROM ins WHERE d=? AND k='2.pv'").bind(today)
+      ],'details');
+      return json({ok:true,dashboard:true,today,v2:{daily:visits.results,cur:{'2.pv':Object.fromEntries(pages.results.map(r=>[r.v,r.n]))}}},200,CORS);
+    }
     const [tot, daily, first, allc, cnt] = await insightRows(db, [
       db.prepare('SELECT k, v, SUM(n) AS n FROM ins WHERE d >= ? GROUP BY k, v').bind(since),
       db.prepare("SELECT d, k, SUM(n) AS n FROM ins WHERE d >= ? AND k IN ('visits', 'views') GROUP BY d, k ORDER BY d").bind(since),
