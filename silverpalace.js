@@ -73,7 +73,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    Built by the same homepage builder as Genshin and WuWa (app.js pGameHome), with Silver Palace's own settings (site.json
    "silverHome"), guides, banners (content/silverpalace/banners.json) and button photos (site.secBg "silverpalace:…"). */
 let HOME=null,SPOFF=0;
-const newest=GI=>GI.slice().sort((a,b)=>String(b.cardsAt||b.reviewed||'').localeCompare(String(a.cardsAt||a.reviewed||'')));
+// Studio stores the card render time in base 36. Replacements retain the original guide date.
+function feedStamp(g){
+ const token=String(g.cardsV||'')
+ const ms=/^[0-9a-z]{8,9}$/i.test(token)?parseInt(token,36):0
+ return ms>=Date.UTC(2025,0,1)&&ms<=Date.now()+300000?new Date(ms).toISOString():String(g.cardsAt||g.reviewed||'')
+}
+const newest=GI=>GI.slice().sort((a,b)=>feedStamp(b).localeCompare(feedStamp(a)));
 const ownBg=k=>{const b=((H.site()||{}).secBg||{})['silverpalace:'+k];if(!b)return null;if(b.off)return{off:true};return b.img&&/^content\/games\/[a-z0-9._-]+\.(webp|jpg|jpeg|png)$/i.test(b.img)?b:null};
 const bgH=b=>'<span class="gbg" aria-hidden="true" style="opacity:'+(+b.op||.55)+'" data-fx="'+(+b.fx||.5)+'" data-fy="'+(+b.fy||.4)+'" data-tx="'+(+b.tx||.7)+'" data-ty="'+(+b.ty||.45)+'" data-z="'+(+b.z||1)+'"><img src="/'+esc(b.img)+'" alt="" decoding="async" onload="ppFitBg(this)"></span>';
 const artBg=id=>{const k='characters/'+id+(ART['characters/'+id+'-art']?'-art':'');return id&&ART[k]?bgH({img:'content/silverpalace/art/'+k+'.webp',fx:.5,fy:.15,tx:.72,ty:.42,z:1,op:.9}):''};
@@ -85,7 +91,7 @@ async function home(){const[GI,R,M,ND]=await Promise.all([guides(),db('character
  const bid=RM[W.buildsArt]?W.buildsArt:(RG[0]||{}).characterId||'detective',own=ownBg('builds'),bg=own?own.off?'':bgH(own):artBg(bid),c=EL[(RM[bid]||{}).el]||EL.Omni;
  const card='<a href="'+G+'builds" data-link class="game'+(bg?' hasbg':'')+'" style="--g0:'+c[0]+';--g1:#d9b36c">'+bg+'<span class="chip">Builds</span><div class="disp">Character Builds</div><div class="meta">'+GI.length+' build guide'+(GI.length===1?'':'s')+' · '+R.length+' characters</div></a>';
  const tiles='<div class="ptiles"><a class="labpromo" href="'+G+'motives" data-link>'+IC_DB+'<span><b>Silver Palace Database</b><small>Motives, Implements, Epiphanies, Catalysts &amp; materials</small></span><i aria-hidden="true">→</i></a><a class="labpromo" href="'+G+'farming" data-link>'+IC_FARM+'<span><b>Farming</b><small>Every stage and the materials it gives</small></span><i aria-hidden="true">→</i></a></div>';
- const tile=g=>{const t=thumb(g),im=t||(ART['characters/'+g.characterId+'-art']?B+'art/characters/'+g.characterId+'-art.webp':ART['characters/'+g.characterId]?B+'art/characters/'+g.characterId+'.webp':''),d=String(g.cardsAt||g.reviewed||'').slice(0,10);return'<div class="tilew"><a class="tile" href="'+G+'builds/'+esc(g.characterId)+'" data-link><div class="im'+(t?'':' ww-tim')+'"'+(im?' style="background-image:url(\''+im+'\')'+(t?'':';background-position:50% 4%')+'"':'')+'><span class="chip">Build</span>'+(g.status!=='published'?'<span class="chip pvc">Draft</span>':'')+'</div><div class="tx"><b>'+esc(g.n||(RM[g.characterId]||{}).n)+'</b><small>'+(d?esc(new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})):'')+'</small></div></a></div>'};
+ const tile=g=>{const t=thumb(g),im=t||(ART['characters/'+g.characterId+'-art']?B+'art/characters/'+g.characterId+'-art.webp':ART['characters/'+g.characterId]?B+'art/characters/'+g.characterId+'.webp':''),d=feedStamp(g).slice(0,10);return'<div class="tilew"><a class="tile" href="'+G+'builds/'+esc(g.characterId)+'" data-link><div class="im'+(t?'':' ww-tim')+'"'+(im?' style="background-image:url(\''+im+'\')'+(t?'':';background-position:50% 4%')+'"':'')+'><span class="chip">Build</span>'+(g.status!=='published'?'<span class="chip pvc">Draft</span>':'')+'</div><div class="tx"><b>'+esc(g.n||(RM[g.characterId]||{}).n)+'</b><small>'+(d?esc(new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})):'')+'</small></div></a></div>'};
  const C={gid:'silverpalace',
   site:()=>{const s=H.site()||{};return Object.assign({},s,{donate:null,announcement:String(W.announcement||'').slice(0,140),tagline:W.tagline||(H.gTag?H.gTag({id:'silverpalace'}):'')||'Silver Palace Builds Made Simple',bio:W.bio||String(s.bio||'').replace(/\bTravelers\b/g,'Detectives').replace(/\bTraveler\b/g,'Detective')})},
   start:()=>start('hub','Silver Palace Builds and Guides','Silver Palace build guides from PawPixl: Motives, Implements, Epiphanies, Catalysts and teams.'),

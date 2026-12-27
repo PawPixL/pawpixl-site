@@ -103,7 +103,13 @@ let BF={el:'',q:''};
    and Convene banners appear only after the owner enters them from the official announcement. */
 const WHDEF={tagline:'',bio:'',buildsArt:'',spotlight:true,bannersOn:true,banners:{phases:[]}};
 const wh=()=>{const s=(H.site&&H.site())||{};return Object.assign({},WHDEF,s.wuwaHome||{})};
-const reviewedSort=G=>G.slice().sort((a,b)=>String(b.reviewed||'').localeCompare(String(a.reviewed||'')));
+// Studio stores the card render time in base 36. Replacements retain the original guide date.
+function feedStamp(g){
+ const token=String(g.cardsV||'')
+ const ms=/^[0-9a-z]{8,9}$/i.test(token)?parseInt(token,36):0
+ return ms>=Date.UTC(2025,0,1)&&ms<=Date.now()+300000?new Date(ms).toISOString():String(g.cardsAt||g.reviewed||'')
+}
+const reviewedSort=G=>G.slice().sort((a,b)=>feedStamp(b).localeCompare(feedStamp(a)));
 let HOME=null,SPOFF=0;
 const artBg=(A,id,el)=>A['res/'+id+'-art']?'<span class="gbg" aria-hidden="true" style="opacity:.9" data-fx=".5" data-fy=".28" data-tx=".72" data-ty=".38" data-z="1"><img src="'+B+'art/res/'+esc(id)+'-art.webp" alt="" decoding="async" onload="ppFitBg(this)"></span>':'';
 /* the owner's own button photos, set in the Studio's button photo editor (site.secBg["wuwa:builds"], ["wuwa:<section id>"]).
@@ -134,7 +140,7 @@ async function home(){
  const TT=x=>(H.tt?H.tt(x):x),CPIC='<svg viewBox="0 0 46 46" class="cpk-svg" aria-hidden="true"><defs><linearGradient id="cpkgw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b6a0"/><stop offset="1" stop-color="#f2c45a"/></linearGradient></defs><rect x="6" y="2" width="34" height="42" rx="6" fill="#0d1224" stroke="url(#cpkgw)" stroke-width="2"/><circle cx="23" cy="15" r="6.5" fill="url(#cpkgw)"/><path d="M12.5 28.5h21M12.5 33.5h14M12.5 38.5h17" stroke="#e8ecf8" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><path d="M34 6.5l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#f2c45a"/></svg>';
  const side='<section class="gpeek cpeek mini"><a class="panel gpk" href="/wuwa/create" data-link data-home-create><div class="gpk-tx"><b>'+esc(TT('Create Your Own Build Card'))+'</b><span class="muted">'+esc(TT('Turn your favorite characters into personalized PawPixl graphics.'))+'</span></div><div class="gpk-im">'+CPIC+'</div></a></section>'+secs;
  const tiles='<div class="ptiles"><a class="labpromo" href="/wuwa/weapons" data-link>'+ICON_DB+'<span><b>WuWa Database</b><small>Weapons, Echoes, Sonata sets &amp; materials</small></span><i aria-hidden="true">→</i></a><a class="labpromo" href="/wuwa/sources" data-link>'+ICON_FARM+'<span><b>Farming</b><small>Where every ascension and Forte material drops</small></span><i aria-hidden="true">→</i></a></div>';
- const tile=g=>{const d=g.reviewed?fmt(g.reviewed):'',pc=pcard(g.id),im=pc||(A['res/'+g.id+'-art']?B+'art/res/'+g.id+'-art.webp':'');return'<div class="tilew"><a class="tile" href="/wuwa/builds/'+esc(g.id)+'" data-link><div class="im'+(pc?'':' ww-tim')+'"'+(im?' style="background-image:url(\''+im+'\')"':'')+'><span class="chip">Build</span>'+(g.status!=='published'?'<span class="chip pvc">Preview</span>':'')+'</div><div class="tx"><b>'+esc(g.n)+'</b><small>'+esc(d)+'</small></div></a></div>'};
+ const tile=g=>{const d=fmt(feedStamp(g).slice(0,10)),pc=pcard(g.id),im=pc||(A['res/'+g.id+'-art']?B+'art/res/'+g.id+'-art.webp':'');return'<div class="tilew"><a class="tile" href="/wuwa/builds/'+esc(g.id)+'" data-link><div class="im'+(pc?'':' ww-tim')+'"'+(im?' style="background-image:url(\''+im+'\')"':'')+'><span class="chip">Build</span>'+(g.status!=='published'?'<span class="chip pvc">Preview</span>':'')+'</div><div class="tx"><b>'+esc(g.n)+'</b><small>'+esc(d)+'</small></div></a></div>'};
  const C={
   gid:'wuwa',
   /* WuWa has its own announcement (Studio > Website > WuWa homepage); the site-wide one is Genshin's and never shows here */

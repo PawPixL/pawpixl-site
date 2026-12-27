@@ -762,8 +762,14 @@ async function wuwaHost(){const q=new URLSearchParams(location.search).get('prev
  gpickPaint();if(!wuwaOn())return null;window.PPHost=Object.assign(window.PPHost||{},{meta,esc,site:()=>S.site,gameDD,nav:(cur,opt)=>nav('wuwa',cur,opt),/* the stream schedule is the same for every game: the WuWa homepage reads it from the same small index the shared homepage uses */loadSched:()=>loadGame('genshin').catch(()=>{}),gameHome:pGameHome,newsBar:x=>newsBar(x,true),wireNews,bnrShow,gTag,tt,lang:()=>S.lang,/* WuWa Make a Card: the same private cards folder as the Genshin creator, always under a wuwa- file name *//* My WuWa Roster in the account: its own table (wuwa_roster), one row per player. Nothing here reads or writes the Genshin roster. */wuwaAccount:{user:async()=>{try{if(AUTHREADY)await AUTHREADY}catch(e){}return S.user&&S.sb?S.user.id:null},load:async()=>{const{data,error}=await S.sb.from('wuwa_roster').select('data,updated_at').maybeSingle();if(error)throw error;return data||null},save:async doc=>{const{data,error}=await S.sb.from('wuwa_roster').upsert({user_id:S.user.id,data:doc},{onConflict:'user_id'}).select('updated_at').single();if(error)throw error;return data.updated_at}},wuwaDiscord:{state:async()=>{try{if(AUTHREADY)await AUTHREADY}catch(e){}if(!S.user||!S.sb)return'out';const{data}=await S.sb.from('discord_links').select('discord_id').maybeSingle();return data?'linked':'unlinked'},send:async(bl,name)=>{if(!/^wuwa-[a-z0-9-]{1,60}$/.test(name))throw new Error('name');const{error}=await S.sb.storage.from('cards').upload(S.user.id+'/'+name+'.png',bl,{upsert:true,contentType:'image/png',cacheControl:'60'});if(error)throw error}}});return await wuwaJS()}
 function setTheme(el){const c=EL[el]||EL[(S.site&&S.site.accent)||'Hydro']||EL.Hydro;const r=document.documentElement.style;r.setProperty('--e0',c[0]);r.setProperty('--e1',c[1]);r.setProperty('--e2',c[2])}
 /* every post across a game as a flat list, newest first */
+// Studio stores the card render time in base 36. Replacements retain the original guide date.
+function feedStamp(g){
+ const token=String(g.cardsV||'')
+ const ms=/^[0-9a-z]{8,9}$/i.test(token)?parseInt(token,36):0
+ return ms>=Date.UTC(2025,0,1)&&ms<=Date.now()+300000?new Date(ms).toISOString():String(g.cardsAt||g.reviewed||'')
+}
 function allPosts(gid){const g=S.games[gid];if(!g)return[];const out=[];
- Object.entries(g.posts.builds||{}).forEach(([k,c])=>{const v=(c.versions||[])[0];if(v)out.push({gid,sec:'builds',key:k,title:c.title,el:c.el,v,date:v.date,url:'/'+gid+'/builds/'+k,nofeed:!!c.nofeed})});
+ Object.entries(g.posts.builds||{}).forEach(([k,c])=>{const v=(c.versions||[])[0];if(v)out.push({gid,sec:'builds',key:k,title:c.title,el:c.el,v,date:(gid==='silverpalace'||gid==='wuwa')?feedStamp({cardsV:String(v.id||'').replace(/^v/,''),cardsAt:v.date}):v.date,url:'/'+gid+'/builds/'+k,nofeed:!!c.nofeed})});
  SORDER.slice(1).forEach(sec=>(g.posts[sec]||[]).forEach((p,i)=>out.push({gid,sec,key:p.id,title:ttl(p),el:p.el,v:p,date:p.date,url:'/'+gid+'/'+sec+'/'+p.id,latest:i===0,nofeed:!!p.nofeed})));
  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
 const isNew=iso=>S.seen?new Date(iso)>new Date(S.seen):(Date.now()-new Date(iso))<7*864e5;
@@ -1137,12 +1143,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-egt-open]'
 let WWIX=null;
 /* shared PawPixl homepage (Dec 2026): creator hero with the stream schedule, socials beside The Paw Post, the news ticker,
    and two equal game cards. Genshin's own pages are not touched; its tools, banners and guides stay inside Genshin. */
-function wuwaCard(){const g=(S.site.games||[]).find(x=>x.id==='wuwa')||{id:'wuwa',name:'Wuthering Waves'},ix=WWIX||{guides:[]},n=(ix.guides||[]).length,top=(ix.guides||[]).slice().sort((a,b)=>String(b.reviewed||'').localeCompare(String(a.reviewed||'')))[0];
+function wuwaCard(){const g=(S.site.games||[]).find(x=>x.id==='wuwa')||{id:'wuwa',name:'Wuthering Waves'},ix=WWIX||{guides:[]},n=(ix.guides||[]).length,top=(ix.guides||[]).slice().sort((a,b)=>feedStamp(b).localeCompare(feedStamp(a)))[0];
  const bg=gameBg(g)||(top?{img:'content/wuwa/art/res/'+top.resonatorId+'-art.webp',fx:.5,fy:.22,tx:.72,ty:.45,z:1.05,op:.6}:null);
  return'<a href="/wuwa" data-link data-game="wuwa" class="game ww-game'+(bg?' hasbg':'')+'" style="--g0:#19c4b0;--g1:#d8b56a">'+bgHTML(bg)+'<span class="chip">'+(g.status==='live'?'Live':'Preview')+'</span><div class="disp">'+esc(g.name||'Wuthering Waves')+'</div><div class="meta">'+(n?n+' Resonator guide'+(n===1?'':'s'):'Resonator guides on the way')+' · weapons · Echoes</div></a>'}
 /* the Silver Palace button: its own photo from the Studio (Website > Button photos), or the newest guide's character until one is added */
 let SPIX=null;
-function silverCard(){const g=(S.site.games||[]).find(x=>x.id==='silverpalace')||{id:'silverpalace'},L=((SPIX||{}).guides||[]).filter(x=>x.status==='published'||g.status!=='live'),n=L.length,top=L.slice().sort((a,b)=>String(b.cardsAt||'').localeCompare(String(a.cardsAt||'')))[0],own=g.bg&&g.bg.off?null:gameBg(g);
+function silverCard(){const g=(S.site.games||[]).find(x=>x.id==='silverpalace')||{id:'silverpalace'},L=((SPIX||{}).guides||[]).filter(x=>x.status==='published'||g.status!=='live'),n=L.length,top=L.slice().sort((a,b)=>feedStamp(b).localeCompare(feedStamp(a)))[0],own=g.bg&&g.bg.off?null:gameBg(g);
  const bg=g.bg&&g.bg.off?null:own||{img:'content/silverpalace/art/characters/'+((top||{}).characterId||'detective')+'-art.webp',fx:.5,fy:.15,tx:.72,ty:.42,z:1,op:.8};
  return'<a href="/silverpalace" data-link data-game="silverpalace" class="game sp-game'+(bg?' hasbg':'')+'" style="--g0:#4f46e5;--g1:#b794ff">'+bgHTML(bg)+'<span class="chip">'+(g.status==='live'?'Live':'Preview')+'</span><div class="disp">'+esc(g.name||'Silver Palace')+'</div><div class="meta">'+(n?n+' character guide'+(n===1?'':'s'):'Character guides on the way')+' · Motives · bosses</div></a>'}
 /* Task 10A: the homepage's title names the live games, the same title the Studio writes into the homepage file (the page looks the same) */
