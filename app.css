@@ -3647,3 +3647,7 @@ html:not([lang=en]) .rv{flex-wrap:wrap;gap:6px 22px}html[dir=rtl] .lh h2{text-al
 
 /* lab columns: the column gap sets the spacing, so panels on the left and right start level and sit evenly */
 .lab-in>section,.lab-out>section,.lab-in>.panel,.lab-out>.panel{margin-block:0}
+
+.pp-tip{font:500 13px/1.55 var(--body);text-align:center;color:var(--muted,#b9b7cd);margin:12px auto;padding:0 10px;max-width:52ch}
+.pp-tip a{color:#f4d491;font-weight:600;white-space:nowrap}
+@media(max-width:560px){.banner .sup-btn{width:auto;height:40px;padding:0 9px;font-size:12px;gap:4px}.banner .sup-btn span{position:static;width:auto;height:auto;clip:auto;overflow:visible}.banner .sup-btn .sup-ic{width:15px;height:15px}}
