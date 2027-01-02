@@ -307,7 +307,10 @@ function wireEd(ed) {
   const f = ed.querySelector('.cv-x'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
 }
 function after(m) {
-  if (!$('ros')) return; panel(); syncStart(() => { panel(); });
+  if (!$('ros')) return; panel();
+  const focus=new URLSearchParams(location.search).get('c');
+  let pendingFocus=focus; const openFocus=()=>{if(pendingFocus&&X.R[focus]&&own(focus)==='own'){pendingFocus=null;openEd(focus);}};
+  openFocus(); syncStart(() => { panel(); openFocus(); });
   m.addEventListener('click', e => {
     const t = e.target.closest('[data-wrv],[data-wid],[data-wown],[data-wr],[data-wimp],[data-wimpx]'); if (!t) return;
     if (t.dataset.wrv) { TAB = t.dataset.wrv; panel(); return; }
@@ -368,5 +371,67 @@ function afterTeams(m) {
     if (b.dataset.trec) { const t = REC.find(x => x.uid === b.dataset.trec); if (!t) return; if (DOC.teams.some(x => x.from === t.from)) { said('Already in My Teams'); return; } const c = RC.cleanTeam(Object.assign({}, t, { uid: RC.uid('t') }), X); if (c) { DOC.teams.push(c); save('Saved to My Teams ✓'); tdraw(); } }
   });
 }
-window.PPWuwaRosterUI = { page, after, teams, afterTeams, _doc: () => DOC };
+async function upgrades(ctx) {
+  await setup(ctx); C.theme(); C.nav('roster'); C.meta('WuWa Upgrades', 'Compare saved Resonators with PawPixl guides.');
+  let doc = DOC;
+  if (C.account) {
+    // Read the same snapshot the roster would adopt, without syncing from this view.
+    try {
+      const uid=await C.account.user(), m=mark(), mine=uid && m?.u===uid;
+      if (uid && (isEmpty(doc)||mine) && !(mine&&m.dirty)) {
+        const row=await C.account.load();
+        if(row && (isEmpty(doc)||row.updated_at!==m?.at)) doc=RC.clean(row.data,X);
+      }
+    } catch (_) {}
+  }
+  const owned = id => doc.resonators[id]?.own === 'own', list = D.R.filter(r => owned(r.id));
+  const pic = p => D.A[p] ? C.B + 'art/' + p + '.webp' : '';
+  const face = r => ({k:r.id, n:r.n, el:r.el, ic:head(r.id), tone:EL2[r.el] || ['#456','#9df'], owned:owned(r.id)});
+  const guides = new Map(), pending = list.filter(r => D.G.some(g => g.id === r.id));
+  await Promise.all(Array.from({length:Math.min(6,pending.length)}, async () => {
+    while (pending.length) {
+      const id = pending.shift().id;
+      try { const g = await ctx.get('guides/'+id+'.json'); if (g.resonatorId === id) guides.set(id,g); } catch (_) {}
+    }
+  }));
+  const teams = [], q = new URLSearchParams(location.search);
+  const people = list.map(r => {
+    const k=r.id, x=doc.resonators[k], g=guides.get(k), guide=g?'/wuwa/builds/'+k:'', variants=g?.builds || [];
+    const b=(q.get('c')===k && variants.find(v=>v.id===q.get('b'))) || variants.find(v=>v.default) || variants[0];
+    const T=[], add=(priority,t,why,pic='',src='guide')=>T.push({priority,t,why,pic,src});
+    const w=doc.weapons.find(y=>y.uid===x.weapon), echoes=(x.echoes||[]).map(u=>doc.echoes.find(y=>y.uid===u)).filter(Boolean);
+    const main=echoes.find(e=>e.uid===x.mainEcho) || echoes[0], counts=new Map();
+    for(const e of echoes) if(e.set) { if(!counts.has(e.set)) counts.set(e.set,new Set()); counts.get(e.set).add(e.id); }
+    const sets=echoes.length ? [...counts].map(([id,s])=>({id,n:s.size})) : x.echoSum?.sets||[];
+    for(const problem of RC.checkLoadout(x,doc,X,k)) add(10,'Check your loadout',problem,'','tip');
+    const weapons=b?.weapons || [], rank=weapons.findIndex(v=>v.weaponId===w?.id);
+    const opt=weapons.find((v,i)=>(rank<0||i<rank)&&X.W[v.weaponId]?.wt===r.wt&&doc.weapons.some(a=>a.id===v.weaponId&&!RC.holder(doc,'w',a.uid)));
+    if(opt) add(9,(w?'Compare ':'Try ')+X.W[opt.weaponId].n,'You have a spare copy. Other characters may suggest the same weapon. '+(w?'Currently using '+wName(w)+'. ':'')+(opt.note||''),pic('weapons/'+opt.weaponId));
+    else if(!w) add(7,'Save your weapon','Select the weapon you use in My Roster to compare your options.','','tip');
+    else if(w.lv && w.lv<90) add(3,'Level '+wName(w)+' · Lv '+w.lv,'Check the next ascension in the planner before spending materials.',pic('weapons/'+w.id),'tip');
+    const options=(b?.echoBuilds||[]).filter(v=>v.sonataSets?.length);
+    const fits=v=>v.sonataSets.every(s=>sets.some(y=>y.id===s.sonataId&&y.n>=s.pieces));
+    const matches=v=>[v.mainEchoId,...(v.altMainEchoIds||[])].includes(main?.id);
+    const target=options.find(v=>fits(v)&&matches(v))||options.find(fits)||options.find(matches)||options[0];
+    if(!echoes.length&&!x.echoSum) add(6,'Add your Echoes','Save individual Echoes or import totals to check your Sonata bonuses.','','tip');
+    if(target&&!fits(target)&&(!x.echoSum||echoes.length||sets.length)) add(5,target.sonataSets.map(s=>sName(s.sonataId)+' ×'+s.pieces).join(' + '),target.notes||'Compare this combination with the sets on your saved build. Different Echoes count toward each bonus.');
+    if(target&&main&&!matches(target)&&X.E[target.mainEchoId]) add(5,'Try '+X.E[target.mainEchoId].n,'Main Echo now · '+eName(main)+'. '+(target.mainEchoNote||''),pic('echoes/'+target.mainEchoId));
+    if(x.lv && x.lv<90) add(2,'Level '+r.n+' · Lv '+x.lv,'Check the next ascension and its materials in the planner.','','tip');
+    for(const [key,id,name] of [['basic_attack','basic','Basic Attack'],['resonance_skill','skill','Resonance Skill'],['forte_circuit','forte','Forte Circuit'],['resonance_liberation','liberation','Resonance Liberation'],['intro_skill','intro','Intro Skill']]){
+      const p=g?.fortePriority?.[key],lv=x.forte?.[id];
+      if(p?.priority==='primary'&&lv&&lv<(p.targetLevel||10)) add(4,name+' · Lv '+lv,p.note||'A priority talent in the guide. Check the next level before investing in lower priorities.');
+    }
+    for(const t of g?.recommendedTeams||[]){
+      const members=[k,...(t.teammates||[]).map(y=>y.resonatorId)];
+      if(members.length===3&&members.every(id=>X.R[id]))teams.push({m:members.map(id=>face(X.R[id])),title:t.title||r.n,url:guide});
+    }
+    return {...face(r),lv:x.lv,rank:x.chain==null?'':'S'+x.chain,art:pic('res/'+k+'-art')||head(k),T:T.sort((a,b)=>b.priority-a.priority),variants,variant:b?.id,
+      guide,plan:'/wuwa/planner?c='+k,planTitle:'Planner',lab:window.PPWuwaLabOn?.()?'/wuwa/buildlab?c='+k:'',
+      note:!g?'Guide unavailable.':!echoes.length?'Echo totals only. Add individual pieces for a fuller check.':'No further suggestions from these checks.',
+      gear:[['Weapon',w?wName(w)+' · Lv '+w.lv:'',w&&pic('weapons/'+w.id)],['Main Echo',main?eName(main):x.echoSum?'Totals only':'',main&&pic('echoes/'+main.id)],['Sonata',sets.map(s=>sName(s.id)+' ×'+s.n).join(' + ')],...echoes.filter(e=>e!==main).map(e=>['Echo · '+e.cost+' cost',eName(e),pic('echoes/'+e.id)])]};
+  });
+  return tools('foryou')+window.PPUpgrades('wuwa',people,teams);
+}
+
+window.PPWuwaRosterUI = { upgrades, page, after, teams, afterTeams, _doc: () => DOC };
 })();

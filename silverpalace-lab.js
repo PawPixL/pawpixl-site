@@ -133,10 +133,48 @@ function drawR() { const R = load().chars, q = FL.q.trim().toLowerCase(), L = X.
   $('spr-g').innerHTML = L.length ? (mine.length ? '<div class="rc-big">' + mine.map(c => cell(c, R[c.id])).join('') + '</div>' : '') + (rest.length ? (mine.length ? '<h3 class="rc-h">Everyone else <small>Tap to add</small></h3>' : '') + '<div class="rc-sm">' + rest.map(c => cell(c, R[c.id])).join('') + '</div>' : '') : '<p class="muted">No character matches.</p>'; }
 function sheet(id) { const c = X.C[id], r = load().chars[id], b = r.build, line = (k, x, t) => x ? '<li>' + pic(k, x, 'xs') + '<span><b>' + esc(x.n) + '</b><small>' + t + '</small></span></li>' : ''; dlg(c.n, '<div class="spl-lv"><div class="spl-who">' + face(c, 'sm') + '<span>' + esc(c.el + ' · ' + c.st) + '</span></div>' + STEP('lv', 'Level', [20, 40, 50, 60, 70, 80].map(n => [n, n]), r.lv) + STEP('psy', 'Psyche', rng(0, 6), r.psy) + (b ? '<ul class="spl-gear">' + line('motives', X.M[b.mot], 'Motive') + line('implements', X.S[b.set], 'Implement set') + line('epiphanies', X.E[b.epi], 'Epiphany') + '</ul>' : '') + '<div class="spl-done"><button type="button" class="btn" data-rm>I don’t own them</button><a class="btn go" href="/silverpalace/buildlab?c=' + id + '" data-link>' + (b ? 'Open in Build Lab' : 'Choose their gear') + '</a></div></div>', d => d.addEventListener('click', e => { const s = e.target.closest('[data-lv],[data-psy]'), R = load(), x = R.chars[id]; if (e.target.closest('a')) { B = null; return shut(); } if (e.target.closest('[data-rm]')) { const keep = JSON.stringify(R); delete R.chars[id]; said(save(R), c.n + ' removed.', keep); drawR(); return shut(true); } if (!s) return; const k = Object.keys(s.dataset)[0]; x[k] = +s.dataset[k]; said(save(R)); s.parentNode.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === s)); drawR(); })); }
 function said(good, t, undo) { const s = $('spr-said'); if (!s) return; s.classList.toggle('bad', !good); s.textContent = good ? t || 'Saved ✓' : 'Couldn’t save on this device.'; if (good && undo) { const u = document.createElement('button'); u.type = 'button'; u.className = 'flink'; u.textContent = 'Undo'; u.onclick = () => { try { localStorage.setItem(KEY, undo); } catch (e) {} drawR(); said(true, 'Put back ✓'); }; s.append(' ', u); } }
-function rosterAfter(m) { if (!$('spr-g')) return; drawR(); $('spr-q').oninput = e => { FL.q = e.target.value; drawR(); };
+function rosterAfter(m) { if (!$('spr-g')) return; drawR();
+  const focus=new URLSearchParams(location.search).get('c'); if(focus&&load().chars[focus]?.own)sheet(focus);
+  $('spr-q').oninput = e => { FL.q = e.target.value; drawR(); };
   m.querySelectorAll('[data-rel]').forEach(b => { b.onclick = () => { FL.el = FL.el === b.dataset.rel ? '' : b.dataset.rel; m.querySelectorAll('[data-rel]').forEach(x => x.setAttribute('aria-pressed', x.dataset.rel === FL.el)); drawR(); }; });
   $('spr-g').onclick = e => { const b = e.target.closest('[data-rc]'); if (!b) return; const id = b.dataset.rc, R = load(); if ((R.chars[id] || {}).own) return sheet(id); R.chars[id] = Object.assign({ lv: 80, psy: 0 }, R.chars[id], { own: true }); said(save(R), X.C[id].n + ' added ✓'); drawR(); const n = document.querySelector('[data-rc="' + id + '"]'); if (n) n.focus({ preventScroll: true }); };
   $('spr-exp').onclick = () => { const u = URL.createObjectURL(new Blob([JSON.stringify(load(), null, 1)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = 'pawpixl-silver-palace-roster.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4e3); };
   $('spr-imp').onclick = () => $('spr-file').click(); $('spr-file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const j = JSON.parse(await f.text()); if (!j || j.game !== 'silverpalace' || !j.chars) throw 0; const now = load(), n = clean(j), keep = JSON.stringify(now); Object.assign(now.chars, n.chars); said(save(now), Object.keys(n.chars).length + ' characters imported ✓', keep); drawR(); } catch (x) { said(true, 'That isn’t a Silver Palace roster file. No change was made.'); $('spr-said').classList.add('bad'); } }; }
-window.PPSilverLab = { lab, roster, after: m => { shut(); labAfter(m); rosterAfter(m); }, _t: { starter, run, get B() { return B; } } };
+async function upgrades(ctx) {
+  await setup(ctx);
+  C.start('roster','Silver Palace Upgrades','Compare your saved builds with PawPixl guides.');
+  const chars=load().chars, teams=[];
+  const image=p=>C.has(p)?C.B+'art/'+p+'.webp':'';
+  const face=c=>({k:c.id,n:c.n,ic:image('characters/'+c.id)||C.art(c.id),el:c.el,tone:C.EL[c.el]||['#456','#9df'],owned:!!chars[c.id]?.own});
+  const people=X.CL.filter(c=>chars[c.id]?.own).map(c=>{
+    const k=c.id,r=chars[k],b=r.build,g=G[k],guide=g?'/silverpalace/builds/'+g.id:'',T=[],gear=[];
+    const add=(priority,t,why,pic='',src='guide')=>T.push({priority,t,why,pic,src});
+    if(!b) add(7,'Save a build in Build Lab','Choose your equipment and save it to compare against the guide.','','tip');
+    for(const [key,label,db,map] of [['mot','Motive','motives',X.M],['set','Implement set','implements',X.S],['epi','Epiphany','epiphanies',X.E]]){
+      const current=map[b?.[key]], choices=g?.[key==='set'?'sets':db]||[];
+      gear.push([label,current?.n,current&&image(db+'/'+current.id)]);
+      if(!b||choices.some(item=>item.id===current?.id))continue;
+      const opt=choices.find(item=>{
+        const obj=map[item.id];
+        if(!obj)return false;
+        if(key==='mot')return obj.idn===c.idn&&obj.get&&!/unconfirmed|confirming|unknown|not currently|unavailable/i.test(obj.get+' '+item.tag);
+        return key!=='epi'||epiFit(obj,c);
+      });
+      if(opt) add(6,(current?'Compare ':'Consider ')+map[opt.id].n,label+' · '+(current?'Currently using '+current.n+'. ':'')+(opt.why||opt.tag||''),image(db+'/'+opt.id));
+      else if(!current)add(4,'Check your '+label,'No selection saved for this slot. Review your options in Build Lab.','','tip');
+    }
+    const cats=(b?.cat||[]).map(id=>X.K[id]).filter(Boolean);
+    gear.push(['Catalysts',cats.map(x=>x.n).join(' · '),cats.length&&image('catalysts/'+cats[0].id)]);
+    if(b&&cats.length<3){
+      const next=g?.catalysts?.find(x=>X.K[x.id]&&!b.cat.includes(x.id));
+      if(next)add(4,'Consider '+X.K[next.id].n,'Catalyst · '+(next.why||next.tag||''),image('catalysts/'+next.id));
+    }
+    if(r.lv<80)add(2,'Level '+c.n+' · Lv '+r.lv,'Check the materials for your next Potential Break before farming.','','tip');
+    for(const t of g?.teams||[])if(t.m?.length===4&&t.m.every(id=>X.C[id]))teams.push({title:c.n+' · '+t.n,m:t.m.map(id=>face(X.C[id])),url:guide});
+    return {...face(c),art:C.art(k),lv:r.lv,rank:'P'+r.psy,guide,plan:guide?guide+'#materials':'',lab:'/silverpalace/buildlab?c='+k,T,gear,note:g?'No further suggestions from these checks.':'Guide unavailable.'};
+  });
+  return C.pv()+tools('foryou')+window.PPUpgrades('silverpalace',people,teams);
+}
+
+window.PPSilverLab = { upgrades, lab, roster, after: m => { shut(); labAfter(m); rosterAfter(m); }, _t: { starter, run, get B() { return B; } } };
 })();

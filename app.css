@@ -3704,3 +3704,27 @@ html:not([lang=en]) .rv{flex-wrap:wrap;gap:6px 22px}html[dir=rtl] .lh h2{text-al
 @media(max-width:650px){.up-title{min-height:0}.up-rows summary{font-size:13px}.up-jump button{min-width:0}}
 
 #adv .up-card[hidden]{display:none}#adv .up-find{display:block;margin:0 0 17px;width:min(100%,380px);padding:11px 15px;background:#101725;border:1px solid #43536b;color:white;font:inherit;border-radius:12px}#adv .up-find::placeholder{color:#b5c2d8}.up-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+
+.up-detail{display:grid;grid-template-columns:minmax(240px,35%) minmax(0,1fr);overflow:hidden;background:linear-gradient(125deg,color-mix(in srgb,var(--tone) 25%,#0d1222),#101421 65%)}
+.up-splash{position:relative;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 50%,transparent),transparent 72%)}
+.up-splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.up-main{padding:clamp(16px,3vw,36px);min-width:0;overflow-wrap:anywhere}
+.up-main h1{font-size:clamp(36px,5vw,62px);line-height:1.1;margin:8px 0 18px}
+.up-main .eyebrow{color:var(--shine)}
+.up-main .up-rows{padding:0;background:#070b1733;border-radius:12px;padding-inline:14px}
+.up-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.up-actions .btn{font-size:14px;min-height:44px}
+.up-equip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.up-equip>div{display:flex;align-items:center;gap:10px;background:#070b1766;border:1px solid #ffffff18;border-radius:12px;padding:12px;font-size:14px}
+.up-equip img{width:46px;height:46px;object-fit:contain}
+.up-equip small,.up-party small,.up-status{display:block;color:#b4c1d6}
+.up-party{padding:16px;text-decoration:none;color:inherit}.up-party .up-team{margin:10px 0;flex-wrap:wrap}
+.up-status{padding:0 16px;font-size:14px}
+@media(max-width:700px){.up-detail{grid-template-columns:100%}.up-splash{height:180px}.up-actions .btn{flex:1 1 115px;text-align:center;padding:8px}}
+
+#adv h3{margin:24px 0 12px;line-height:1.3}
+#adv .up-main h3{margin-top:20px}
+#adv .up-selected{background:var(--shine);color:#0b1120}
+.up-splash-silverpalace img{object-fit:cover;object-position:50% 10%}
+@media(max-width:700px){.up-splash-silverpalace img{object-position:50% 8%}}
+.sp-pad#materials{scroll-margin-top:86px}
