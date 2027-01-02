@@ -3651,3 +3651,56 @@ html:not([lang=en]) .rv{flex-wrap:wrap;gap:6px 22px}html[dir=rtl] .lh h2{text-al
 .pp-tip{font:500 13px/1.55 var(--body);text-align:center;color:var(--muted,#b9b7cd);margin:12px auto;padding:0 10px;max-width:52ch}
 .pp-tip a{color:#f4d491;font-weight:600;white-space:nowrap}
 @media(max-width:560px){.banner .sup-btn{width:auto;height:40px;padding:0 9px;font-size:12px;gap:4px}.banner .sup-btn span{position:static;width:auto;height:auto;clip:auto;overflow:visible}.banner .sup-btn .sup-ic{width:15px;height:15px}}
+
+/* Genshin · roster upgrade recommendations */
+#adv .up-intro{margin:-4px 0 16px;color:#bac6d9;font-size:14px}
+.up-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.up-card{overflow:hidden;border-radius:18px;border:1px solid color-mix(in srgb,var(--tone) 30%,#303443);background:#101421;color:#f3f6ff;min-width:0}
+.up-card:focus-within,.up-card:hover{border-color:var(--shine)}
+.up-title,.up-face,.up-links,.up-team,.up-jump{display:flex;align-items:center}
+.up-title{padding:14px 16px;gap:13px;background:linear-gradient(110deg,color-mix(in srgb,var(--tone) 32%,#101421),transparent 98%);text-decoration:none;color:inherit}
+.up-title strong{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.up-title small{display:block;font-weight:600;color:color-mix(in srgb,var(--shine) 68%,white);margin-top:5px;font-size:13px}
+.up-title>span:last-child{margin-inline-start:auto;font:28px/1 sans-serif;color:var(--shine)}
+.up-face{isolation:isolate;position:relative;justify-content:center;overflow:hidden;flex:none;width:68px;aspect-ratio:1;border-radius:15px;background:linear-gradient(150deg,var(--tone),#20253b);border:1px solid var(--shine);font-weight:700;color:#fff}
+.up-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:linear-gradient(150deg,var(--tone),#20253b)}
+.up-rows{padding:0 15px;margin:0;list-style:none}
+.up-rows li+li{border-top:1px solid #ffffff15}
+.up-rows summary,.up-more>summary,.up-review>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 0;font:600 14px/1.4 var(--body);overflow-wrap:anywhere}
+.up-rows summary::-webkit-details-marker,.up-more>summary::-webkit-details-marker,.up-review>summary::-webkit-details-marker{display:none}
+.up-rows summary:after,.up-more>summary:after,.up-review>summary:after{content:"";flex:none;width:7px;height:7px;border:solid #a9b6c9;border-width:0 2px 2px 0;margin:0 4px 3px auto;transform:rotate(45deg)}
+.up-rows [open]>summary:after,.up-more[open]>summary:after,.up-review[open]>summary:after{transform:rotate(225deg);margin-top:5px}
+.up-num{color:#aab8cc;font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.up-rows li:first-child .up-num,.up-rows summary:hover,.up-note b{color:#ffce70}
+.up-note{padding:0 5px 14px 25px;font-size:13px;line-height:1.55;color:#c1cde0}
+.up-links{border-top:1px solid #ffffff17;justify-content:space-between;padding:0 15px}
+.up-links a,.up-back,.up-more>summary,.up-review>summary{color:#8adfff;text-decoration:none;font-size:14px;font-weight:600;display:flex;align-items:center;min-height:44px}
+.up-links a:last-child:not(:first-child){color:#ced6e6}
+.up-links a:hover,.up-back:hover{text-decoration:underline}
+.up-more>summary{width:fit-content;margin:10px auto}
+.up-team{gap:6px;margin-bottom:6px}
+.up-team .up-face{width:44px;border-radius:10px}
+#adv .adv-team{padding:14px;background:#111625}
+#adv .adv-team:hover{border-color:#85dfff}
+#rosEd .cv-body{gap:16px}
+#rosEd .up-review,#rosEd .cv-kit,#rosEd .nu-good{border:1px solid #ffffff1f;border-radius:14px;padding:14px;background:#ffffff04}
+#rosEd .up-review{padding:0 14px}
+#rosEd .up-review .up-rows{padding:0}
+.up-jump{gap:5px;border-radius:14px;border:1px solid var(--line);padding:4px;background:#080c16}
+.up-jump button{border:0;background:transparent;font:600 13px/1.2 var(--body);color:#d4dbec;flex:1;padding:6px;min-height:42px;cursor:pointer;border-radius:10px}
+.up-jump button:hover,.up-jump button:focus-visible{background:var(--e2);color:#0a1120}
+#rosEd .nu-slot{text-transform:uppercase;letter-spacing:.09em;font-size:11px;margin-bottom:8px}
+#rosEd .nu-foot .nu-a{padding:9px 13px;border:1px solid #ffffff26;border-radius:11px;min-height:42px;text-decoration:none;background:#ffffff08}
+#rosEd .nu-foot .nu-a:first-child{background:var(--e2);color:#0d1220}
+#rosEd .nu-foot .nu-a:hover{border-color:var(--e2)}
+#rosEd .nu-item .nu-why{font-size:14px}
+#rosEd .nu-later,#rosEd .nu-note,#rosEd .nu-scope{font-size:13px;line-height:1.55}
+@media(max-width:600px){.up-grid{gap:12px}.up-face{width:58px}.up-title strong{font-size:17px}#rosEd .up-jump button{font-size:12px;padding:4px}#rosEd .cv-art{height:min(42vw,190px)}}
+.up-num{flex:none;white-space:nowrap}.up-w{width:32px;height:32px;flex:none;border-radius:8px;background:#ffffff12}
+.up-weapon{width:50px;height:50px;float:inline-end;margin-inline-start:8px;border-radius:12px;background:#ffffff10}
+#rosEd .nu-h h3{display:inline-block;margin-inline-end:8px}#rosEd .nu-h .hp-qw{display:inline-block;vertical-align:top}
+#rosEd .nu-h .nu-var{margin-top:12px}#rosEd .nu-item{overflow-wrap:anywhere}#rosEd .nu-foot .nu-a.strong:not(:first-child){color:white}
+.up-grid{align-items:stretch}.up-card{display:flex;flex-direction:column}.up-links{margin-top:auto}.up-title{min-height:96px}
+@media(max-width:650px){.up-title{min-height:0}.up-rows summary{font-size:13px}.up-jump button{min-width:0}}
+
+#adv .up-card[hidden]{display:none}#adv .up-find{display:block;margin:0 0 17px;width:min(100%,380px);padding:11px 15px;background:#101725;border:1px solid #43536b;color:white;font:inherit;border-radius:12px}#adv .up-find::placeholder{color:#b5c2d8}.up-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
